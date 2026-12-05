@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Treasure Hunter</title>
+<title>Card Hunter</title>
 <meta name="theme-color" content="#1d2b4f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -21,84 +21,158 @@ body{user-select:none;-webkit-user-select:none}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:auto}
 .screen.on{display:flex}
 .parch{background:radial-gradient(circle at 30% 20%,#fbf1d6,var(--parch) 55%,var(--parch2));}
-.wrap{padding:20px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-h1{font-size:34px;margin:6px 0 0;text-align:center;letter-spacing:.5px}
-h2{font-size:22px;margin:4px 0}
+.wrap{padding:16px 18px 24px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:32px;margin:4px 0 0;text-align:center;letter-spacing:.5px}
+h2{font-size:21px;margin:2px 0}
 p{margin:0;line-height:1.45}
 .small{font-size:14px;color:var(--muted)}
-.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.cardbox{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
 button{font-family:inherit;font-size:18px;font-weight:800;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;color:#fff;background:var(--sea);box-shadow:0 4px 0 rgba(0,0,0,.25);touch-action:manipulation}
 button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 button.gold{background:var(--gold);color:var(--ink)}
 button.green{background:var(--green)}
 button.red{background:var(--red)}
 button.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid rgba(29,43,79,.25)}
-button:disabled{opacity:.5}
+button.sm{font-size:15px;padding:10px 12px}
+button:disabled{opacity:.45}
 .row{display:flex;gap:10px;align-items:center}
 .row>*{flex:1}
-.status{min-height:22px;font-size:15px}
+.status{min-height:20px;font-size:15px}
 .err{color:#b3261e;font-weight:700}
 .ok{color:#1d7a4c;font-weight:700}
-
-/* start screen */
-.hunt-btn{display:flex;align-items:center;gap:14px;text-align:left;font-size:24px;padding:18px}
-.hunt-btn .em{font-size:44px}
-.hunt-btn small{display:block;font-size:15px;font-weight:600;opacity:.85}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0}
-.pill{font-size:14px;font-weight:800;background:rgba(29,43,79,.1);border-radius:99px;padding:6px 12px}
-
-/* hold button */
 .hold{position:relative;overflow:hidden}
 .hold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
+.ghost.hold .fill{background:rgba(29,43,79,.15)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0;gap:8px}
+.pill{font-size:14px;font-weight:800;background:rgba(29,43,79,.1);border-radius:99px;padding:6px 12px}
+label{font-weight:800;display:block;margin-bottom:6px}
+input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid rgba(29,43,79,.2);background:#fff;user-select:text;-webkit-user-select:text}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:10px}
+.toggle input{width:26px;height:26px;flex:0 0 auto}
+.areaRow{display:flex;align-items:center;gap:12px;margin-top:6px}
+.areaRow input[type=range]{flex:1;accent-color:var(--sea);height:30px}
+.areaRow b{min-width:70px;text-align:right;font-size:20px}
 
-/* hunt screen */
+/* players */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;color:var(--ink);border:3px solid transparent;border-radius:18px;padding:8px 12px;min-width:78px;box-shadow:0 3px 0 rgba(0,0,0,.12);font-size:15px}
+.chip .av{font-size:38px;line-height:1.1}
+.chip.on{border-color:var(--green);background:#e8f7ee}
+.chip.on::after{content:"✓";position:absolute;margin:-6px 0 0 54px;background:var(--green);color:#fff;border-radius:99px;width:22px;height:22px;font-size:14px;line-height:22px;text-align:center}
+.chip.add{border:3px dashed rgba(29,43,79,.3);background:transparent;box-shadow:none}
+.avgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.avgrid button{font-size:30px;padding:6px 0;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.1);border:3px solid transparent}
+.avgrid button.on{border-color:var(--green)}
+
+/* start */
+.hunt-btn{display:flex;align-items:center;gap:14px;text-align:left;font-size:23px;padding:16px}
+.hunt-btn .em{font-size:40px}
+.hunt-btn small{display:block;font-size:15px;font-weight:600;opacity:.85}
+.resume{background:linear-gradient(135deg,#24406e,#3a5f9e);color:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.resume .t{font-size:20px;font-weight:900}
+
+/* hunt */
 #hunt{background:var(--ink);color:#fff;transition:background 1s}
-#hunt .huntTop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
-#arrowBox{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:300px}
-#arrow{width:min(78vw,360px);height:min(78vw,360px);transition:transform .35s ease-out, opacity .4s}
+#hunt .huntTop{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:6px;flex-wrap:wrap}
+#hunters{font-size:26px}
+#arrowBox{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:250px}
+#arrow{width:min(70vw,330px);height:min(70vw,330px);transition:transform .35s ease-out, opacity .4s}
 #arrow.faded{opacity:.15}
 #closeMsg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.3)}
-#closeMsg .big{font-size:110px;animation:wob 1s infinite ease-in-out}
+#closeMsg .big{font-size:100px;animation:wob 1s infinite ease-in-out}
 @keyframes wob{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.12)}}
-#dist{font-size:84px;font-weight:900;text-align:center;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.25)}
-#dist small{font-size:40px}
-#temp{font-size:28px;font-weight:900;text-align:center;min-height:40px;margin-top:6px}
-#therm{height:22px;margin:10px 24px 0;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
-#therm div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5ab0ff,#ffd23f,#ff5b3a);transition:width .8s}
+#dist{font-size:80px;font-weight:900;text-align:center;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#dist small{font-size:38px}
+#temp{font-size:26px;font-weight:900;text-align:center;min-height:36px;margin-top:4px}
+.bar{height:18px;margin:8px 24px 0;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;position:relative}
+.bar div{height:100%;width:0;border-radius:99px;transition:width .8s}
+#therm div{background:linear-gradient(90deg,#5ab0ff,#ffd23f,#ff5b3a)}
+#speed div{background:linear-gradient(90deg,#ffe680,#ffd23f)}
+.barlbl{font-size:13px;font-weight:800;margin:8px 24px 0;display:flex;justify-content:space-between;opacity:.9}
 #hint{text-align:center;font-size:16px;opacity:.9;min-height:22px;padding:8px 20px 0}
-#huntBottom{display:flex;gap:10px;padding:16px}
-#huntBottom button{flex:1;font-size:16px;background:rgba(255,255,255,.16)}
+#huntBottom{display:flex;gap:8px;padding:14px}
+#huntBottom button{flex:1;font-size:14px;padding:12px 6px;background:rgba(255,255,255,.16)}
+#huntBottom #stopBtn{background:var(--gold);color:var(--ink)}
 .gps{font-size:13px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.15)}
-.gps.bad{background:#b3261e}
-.gps.meh{background:#b07a10}
-.gps.good{background:#1d7a4c}
+.gps.bad{background:#b3261e}.gps.meh{background:#b07a10}.gps.good{background:#1d7a4c}
+.gps.fire{background:#e4572e}
 
 /* found */
 #found{background:radial-gradient(circle at 50% 35%,#fff6d0,#f2b632 60%,#c9831a);text-align:center}
-#found .chest{font-size:120px;margin-top:20px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
-#prizeEm{font-size:110px;animation:pop .9s .4s both cubic-bezier(.2,1.6,.4,1)}
-#prizeName{font-size:32px;font-weight:900;padding:0 20px}
-#confetti{position:fixed;inset:0;pointer-events:none}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.bonus{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bonus span{background:rgba(255,255,255,.75);border-radius:99px;padding:6px 12px;font-weight:900;font-size:15px}
+#whoCard{font-size:22px;font-weight:900}
+.back{width:min(76vw,290px);aspect-ratio:5/7;margin:0 auto;border-radius:18px;background:repeating-linear-gradient(45deg,#24406e 0 14px,#2d4f86 14px 28px);border:8px solid #fffaf0;box-shadow:0 8px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:90px;color:#fff;animation:bob 1.6s infinite ease-in-out;cursor:pointer}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.reveal{animation:reveal .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes reveal{0%{transform:scale(.2) rotateY(90deg)}100%{transform:scale(1) rotateY(0)}}
+.tag{display:inline-block;font-weight:900;font-size:18px;border-radius:99px;padding:6px 14px;color:#fff;margin-bottom:8px}
 
-/* chest */
-.find{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.15)}
-.find .em{font-size:38px;width:52px;text-align:center}
-.find b{display:block;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
-.grid div{background:#fff;border-radius:14px;text-align:center;font-size:36px;padding:8px 0;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+/* trading card */
+.tcard{width:min(86vw,320px);margin:0 auto;border-radius:18px;padding:8px;background:var(--rc);box-shadow:0 8px 20px rgba(0,0,0,.3);text-align:left;position:relative}
+.tcard.legendary{background:linear-gradient(135deg,#f7d35c,#e0a000,#fff1a8,#e0a000,#f7d35c);background-size:300% 300%;animation:shine 3s linear infinite}
+.tcard.epic{background:linear-gradient(135deg,#b77be6,#7a35b8,#d6a8ff,#7a35b8);background-size:300% 300%;animation:shine 4s linear infinite}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.tc-in{background:#fffaf0;border-radius:12px;overflow:hidden}
+.tc-top{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;color:#fff;font-weight:900;font-size:14px;background:var(--cc)}
+.tc-art{font-size:84px;text-align:center;padding:10px 0;background:radial-gradient(circle,#fff 0%,color-mix(in srgb,var(--cc) 25%,#fff) 70%)}
+.tc-photo{position:relative;height:200px;background:color-mix(in srgb,var(--cc) 25%,#fff);display:flex;align-items:center;justify-content:center;font-size:84px;overflow:hidden}
+.tc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc-photo .em{position:absolute;left:8px;bottom:6px;font-size:30px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.tc-credit{font-size:10.5px;color:var(--muted);padding:3px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-credit a{color:inherit}
+.tc-info{margin:6px 12px 2px;background:color-mix(in srgb,var(--cc) 10%,#fff);border-radius:10px;padding:7px 9px;font-size:13.5px;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.tc-name{font-size:22px;font-weight:900;padding:8px 12px 2px;line-height:1.15}
+.tc-facts{margin:4px 0 0;padding:0 12px 0 28px;font-size:14px;line-height:1.35}
+.tc-facts li{margin-bottom:5px}
+.tc-stats{display:flex;flex-wrap:wrap;gap:6px;padding:6px 12px}
+.tc-stats span{background:color-mix(in srgb,var(--cc) 14%,#fff);border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700}
+.tc-foot{display:flex;justify-content:space-between;padding:6px 12px 9px;font-size:12px;font-weight:800;color:var(--muted)}
+.count{position:absolute;top:-10px;right:-8px;background:var(--red);color:#fff;font-weight:900;border-radius:99px;padding:4px 10px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
 
-/* parent */
+/* album */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.tabs button{flex:0 0 auto;font-size:15px;padding:8px 12px;background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(0,0,0,.1);border:3px solid transparent}
+.tabs button.on{border-color:var(--sea)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mcard{position:relative;border-radius:12px;border:4px solid var(--rc);background:color-mix(in srgb,var(--cc) 14%,#fffaf0);padding:6px 4px 8px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.mcard .e{font-size:40px;line-height:1.2}
+.mcard .ph{height:72px;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:4px;background:#fff}
+.mcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mcard .n{font-size:12px;font-weight:800;line-height:1.15;min-height:28px}
+.mcard.locked{border-color:#c9bfa5;background:#efe6cc;color:#a99c7c}
+.mcard.locked .e{font-size:34px;font-weight:900}
+.mcard .x{position:absolute;top:-8px;right:-6px;background:var(--red);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:2px 7px}
+.prog{height:14px;border-radius:99px;background:rgba(29,43,79,.12);overflow:hidden}
+.prog div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold))}
+
+/* quiz */
+.qcard{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 3px 0 rgba(0,0,0,.12);text-align:center}
+.qem{font-size:70px}
+.qtext{font-size:22px;font-weight:900;margin:6px 0 12px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts button{background:#fff;color:var(--ink);text-align:left;font-size:18px;border:3px solid rgba(29,43,79,.15)}
+.opts button.right{background:#d9f5e3;border-color:var(--green)}
+.opts button.wrong{background:#fde0d8;border-color:var(--red)}
+.speak{background:var(--sea);font-size:20px;padding:8px 14px}
+
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(10,15,30,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#modal.on{display:flex}
+#modalBox{background:var(--card);border-radius:20px;padding:18px;max-width:440px;width:100%;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+#modalBox.clear{background:transparent;padding:0}
+
+/* maps */
 #map,#setupMap{height:300px;border-radius:16px;overflow:hidden;z-index:0}
-label{font-weight:800;display:block;margin-bottom:6px}
-input[type=number],input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid rgba(29,43,79,.2);background:#fff;user-select:text;-webkit-user-select:text}
-textarea{height:220px;font-size:15px}
-.toggle{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
-.toggle input{width:26px;height:26px}
+#areaMap{flex:1;min-height:300px;z-index:0}
+#area{background:var(--parch)}
+#areaPanel{padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;background:var(--card);box-shadow:0 -3px 10px rgba(0,0,0,.15)}
+.seg{display:flex;background:rgba(29,43,79,.1);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;background:transparent;color:var(--ink);box-shadow:none;font-size:16px;padding:10px}
+.seg button.on{background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.vtx{width:22px;height:22px;border-radius:99px;background:#e4572e;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);position:absolute}
 .legend span{margin-right:12px;font-size:13px}
-.areaRow{display:flex;align-items:center;gap:12px;margin-top:10px}
-.areaRow input[type=range]{flex:1;accent-color:var(--sea);height:30px}
-.areaRow b{min-width:70px;text-align:right;font-size:20px}
 </style>
 </head>
 <body>
@@ -106,23 +180,24 @@ textarea{height:220px;font-size:15px}
 <!-- ============ SETUP ============ -->
 <section id="setup" class="screen parch">
   <div class="wrap">
-    <h1>🏴‍☠️ Treasure Hunter</h1>
-    <p style="text-align:center">First, a grown-up sets up the treasure area.</p>
-    <div class="card">
+    <h1>🃏 Card Hunter</h1>
+    <p style="text-align:center">First, a grown-up sets up the hunting area.</p>
+    <div class="cardbox">
       <h2>1. Where's home?</h2>
       <p class="small">Stand at home and tap the button, or tap your house on the map.</p>
-      <div class="row" style="margin-top:10px">
-        <button id="setHomeGps" class="gold">📍 Home is where I'm standing</button>
-      </div>
+      <button id="setHomeGps" class="gold" style="margin-top:10px;width:100%">📍 Home is where I'm standing</button>
       <div id="setupMap" style="margin-top:10px"></div>
       <p id="homeStatus" class="status small" style="margin-top:8px"></p>
-      <label style="margin-top:12px">Treasure area (distance from home)</label>
-      <div class="areaRow"><input type="range" class="areaSlider" min="500" max="5000" step="250"><b class="areaLbl">2 km</b></div>
-      <p class="small">Treasure is only ever hidden inside this circle. Bigger areas take longer to download.</p>
     </div>
-    <div class="card">
-      <h2>2. Get the map</h2>
-      <p class="small">Downloads the streets, footpaths and parks within <b class="areaLbl">2 km</b> of home from OpenStreetMap. Takes 10–60 seconds. You only need to do this once.</p>
+    <div class="cardbox">
+      <h2>2. Hunting area</h2>
+      <p class="small">Cards are only ever hidden inside this area.</p>
+      <p style="margin-top:8px;font-weight:800" class="areaText">⭕ 2 km circle around home</p>
+      <button class="ghost sm areaEdit" style="margin-top:8px;width:100%" disabled>✏️ Change area (circle or draw your own)</button>
+    </div>
+    <div class="cardbox">
+      <h2>3. Get the map</h2>
+      <p class="small">Downloads the streets, footpaths and parks in your area from OpenStreetMap. Takes 10–60 seconds.</p>
       <button id="download" class="green" style="margin-top:10px;width:100%" disabled>⬇️ Download map</button>
       <p id="dlStatus" class="status" style="margin-top:8px"></p>
     </div>
@@ -130,26 +205,54 @@ textarea{height:220px;font-size:15px}
   </div>
 </section>
 
+<!-- ============ AREA EDITOR ============ -->
+<section id="area" class="screen">
+  <div id="areaMap"></div>
+  <div id="areaPanel">
+    <div class="seg"><button data-mode="circle">⭕ Circle</button><button data-mode="poly">✏️ Draw my own</button></div>
+    <div id="circlePanel">
+      <div class="areaRow"><input type="range" id="areaSlider" min="500" max="5000" step="250"><b id="areaSliderLbl">2 km</b></div>
+    </div>
+    <div id="polyPanel" style="display:none">
+      <p class="small" id="polyHelp">Tap the map to put corners around the area. Drag a red dot to move it.</p>
+      <div class="row" style="margin-top:8px"><button class="ghost sm" id="polyUndo">↩️ Undo</button><button class="ghost sm" id="polyClear">🗑️ Clear</button></div>
+    </div>
+    <p id="areaMsg" class="status small"></p>
+    <div class="row"><button class="ghost" id="areaCancel">Cancel</button><button class="green" id="areaSave">✅ Save area</button></div>
+  </div>
+</section>
+
 <!-- ============ START ============ -->
 <section id="start" class="screen parch">
   <div class="topbar">
-    <span class="pill" id="chestCount">💰 0</span>
-    <button class="ghost hold" id="parentBtn" style="font-size:14px;padding:8px 12px">🔒 Grown-ups (hold)<span class="fill"></span></button>
+    <span class="pill">🃏 Card Hunter</span>
+    <button class="ghost hold sm" id="parentBtn" style="font-size:14px;padding:8px 12px">🔒 Grown-ups (hold)<span class="fill"></span></button>
   </div>
   <div class="wrap">
-    <h1>🏴‍☠️ Treasure Hunter</h1>
-    <p style="text-align:center;font-size:18px">Pick a hunt, follow the arrow, find the treasure!</p>
-    <button class="hunt-btn green" data-size="short"><span class="em">🐢</span><span>Short hunt<small>A quick little walk</small></span></button>
-    <button class="hunt-btn gold" data-size="medium"><span class="em">🐇</span><span>Medium hunt<small>A bit further</small></span></button>
-    <button class="hunt-btn red" data-size="long"><span class="em">🦅</span><span>Long hunt<small>A big adventure</small></span></button>
-    <button id="openChest" class="ghost" style="font-size:20px">💰 Our treasure chest</button>
+    <div id="resumeBox"></div>
+    <div class="cardbox" style="text-align:center">
+      <h2>Who's hunting?</h2>
+      <p class="small" style="margin-bottom:10px">Tap everyone who's coming. Each person gets a card.</p>
+      <div class="chips" id="playerChips"></div>
+    </div>
+    <div id="huntBtns" style="display:flex;flex-direction:column;gap:12px">
+      <button class="hunt-btn green" data-size="short"><span class="em">🐢</span><span>Short hunt<small>A quick little walk</small></span></button>
+      <button class="hunt-btn gold" data-size="medium"><span class="em">🐇</span><span>Medium hunt<small>A bit further</small></span></button>
+      <button class="hunt-btn red" data-size="long"><span class="em">🦅</span><span>Long hunt<small>A big adventure</small></span></button>
+    </div>
     <p id="startStatus" class="status err" style="text-align:center"></p>
+    <div class="row">
+      <button id="openAlbum" class="ghost" style="font-size:19px">📚 Cards</button>
+      <button id="openQuiz" class="ghost" style="font-size:19px">❓ Quiz</button>
+    </div>
   </div>
 </section>
 
 <!-- ============ HUNT ============ -->
 <section id="hunt" class="screen">
   <div class="huntTop">
+    <span id="hunters"></span>
+    <span class="gps fire" id="streakChip" style="display:none"></span>
     <span class="gps" id="gpsChip">GPS…</span>
     <span class="gps" id="compassChip">🧭 …</span>
   </div>
@@ -165,11 +268,15 @@ textarea{height:220px;font-size:15px}
   </div>
   <div id="dist">—</div>
   <div id="temp"></div>
-  <div id="therm"><div></div></div>
+  <div class="barlbl"><span>🌡️ How close</span></div>
+  <div class="bar" id="therm"><div></div></div>
+  <div class="barlbl"><span>⚡ Speed bonus</span><span id="speedTxt"></span></div>
+  <div class="bar" id="speed"><div></div></div>
   <div id="hint"></div>
   <div id="huntBottom">
-    <button class="hold" id="giveUpBtn">🔄 New spot (hold)<span class="fill"></span></button>
-    <button class="hold" id="huntParentBtn">🔒 Grown-up (hold)<span class="fill"></span></button>
+    <button id="stopBtn">⏸️ Stop for now</button>
+    <button class="hold" id="giveUpBtn">🔄 New spot<br>(hold)<span class="fill"></span></button>
+    <button class="hold" id="huntParentBtn">🔒 Grown-up<br>(hold)<span class="fill"></span></button>
   </div>
 </section>
 
@@ -177,103 +284,130 @@ textarea{height:220px;font-size:15px}
 <section id="found" class="screen">
   <canvas id="confetti"></canvas>
   <div class="wrap" style="align-items:center">
-    <div class="chest">💰</div>
-    <h1>YOU FOUND IT!</h1>
-    <div id="prizeEm">🎁</div>
-    <div id="prizeName">Treasure</div>
-    <p id="foundMeta" class="small" style="color:#5b4210"></p>
-    <button class="green" id="againBtn" style="width:100%;margin-top:10px">🗺️ Hunt again from here</button>
-    <button class="ghost" id="homeBtn" style="width:100%">🏠 Back to start</button>
+    <h1 style="margin-top:4px">YOU FOUND IT!</h1>
+    <div class="bonus" id="bonusChips"></div>
+    <div id="whoCard"></div>
+    <div id="revealArea" style="width:100%"></div>
+    <div id="foundBtns" style="width:100%;display:flex;flex-direction:column;gap:10px"></div>
   </div>
 </section>
 
-<!-- ============ CHEST ============ -->
-<section id="chest" class="screen parch">
+<!-- ============ ALBUM ============ -->
+<section id="album" class="screen parch">
   <div class="wrap">
-    <div class="row"><button class="ghost" id="chestBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">💰 Treasure chest</h2></div>
-    <div class="grid" id="chestGrid"></div>
-    <div class="card" id="chestList"></div>
+    <div class="row"><button class="ghost sm" id="albumBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">📚 Card collection</h2></div>
+    <div class="tabs" id="albumPlayers"></div>
+    <div class="cardbox" style="padding:12px">
+      <div class="row" style="justify-content:space-between"><b id="albumSum"></b><span class="small" id="albumDoubles" style="text-align:right"></span></div>
+      <div class="prog" style="margin-top:8px"><div id="albumProg"></div></div>
+      <div class="small" id="albumRar" style="margin-top:8px"></div>
+    </div>
+    <div class="tabs" id="albumCats"></div>
+    <div class="grid" id="albumGrid"></div>
   </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="screen parch">
+  <div class="wrap" id="quizWrap"></div>
 </section>
 
 <!-- ============ PARENT ============ -->
 <section id="parent" class="screen parch">
   <div class="wrap">
-    <div class="row"><button class="ghost" id="parentBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">🔒 Grown-ups</h2></div>
+    <div class="row"><button class="ghost sm" id="parentBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">🔒 Grown-ups</h2></div>
 
-    <div class="card">
+    <div class="cardbox">
       <h2>Map</h2>
       <div id="map"></div>
-      <p class="legend small" style="margin-top:6px"><span>🏠 home</span><span>🔵 you</span><span>❌ treasure</span><span>⭕ <span class="areaLbl" style="margin:0">2 km</span> area</span></p>
+      <p class="legend small" style="margin-top:6px"><span>🏠 home</span><span>🔵 you</span><span>❌ card</span><span>▢ area</span></p>
       <div class="row" style="margin-top:8px">
-        <button id="peekBtn" class="gold" style="font-size:15px">👀 Show treasure</button>
-        <button id="foundOverride" class="green" style="font-size:15px">✅ Mark as found</button>
+        <button id="peekBtn" class="gold sm">👀 Show card spot</button>
+        <button id="foundOverride" class="green sm">✅ Mark as found</button>
       </div>
       <p class="small" style="margin-top:8px">“Mark as found” is for when you're standing on it but GPS won't quite get there (under trees, near tall buildings).</p>
     </div>
 
-    <div class="card">
+    <div class="cardbox">
+      <h2>Hunting area</h2>
+      <p style="font-weight:800" class="areaText"></p>
+      <button class="ghost sm areaEdit" style="margin-top:8px;width:100%">✏️ Change area</button>
+      <p id="areaNote" class="small" style="margin-top:8px"></p>
+      <button id="areaDownload" class="green sm" style="display:none;width:100%;margin-top:8px">⬇️ Download map for this area</button>
+      <p id="areaDlStatus" class="status" style="margin-top:6px"></p>
+    </div>
+
+    <div class="cardbox">
+      <h2>Players</h2>
+      <div id="playerList" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>
+      <button id="addPlayer2" class="ghost sm" style="margin-top:10px;width:100%">＋ Add a player</button>
+    </div>
+
+    <div class="cardbox">
       <h2>Settings</h2>
       <label for="radius">Find distance (metres)</label>
       <input type="number" id="radius" min="2" max="30" step="1">
-      <p class="small" style="margin:6px 0 10px">Treasure on a footpath or in a park triggers at this distance. On a street (where the map line is the middle of the road) it's this plus 4 m, so the kids can stay on the footpath.</p>
+      <p class="small" style="margin:6px 0 10px">On a footpath or in a park the card is found at this distance. On a street (where the map line is the middle of the road) it's this plus 4 m, so the kids can stay on the footpath.</p>
       <div class="toggle"><span>🔊 Beeping when close</span><input type="checkbox" id="sound"></div>
       <div class="toggle"><span>📳 Vibrate when close</span><input type="checkbox" id="vibe"></div>
-      <div class="toggle"><span>🌳 Hide treasure in parks sometimes</span><input type="checkbox" id="parksOn"></div>
+      <div class="toggle"><span>🗣️ Read quiz questions out loud</span><input type="checkbox" id="readAloud"></div>
+      <div class="toggle"><span>🌳 Hide cards in parks sometimes</span><input type="checkbox" id="parksOn"></div>
       <div class="toggle"><span>🧪 Practice mode (tap map to move yourself)</span><input type="checkbox" id="practice"></div>
-      <label style="margin-top:10px">Treasure area (distance from home)</label>
-      <div class="areaRow"><input type="range" class="areaSlider" min="500" max="5000" step="250"><b class="areaLbl">2 km</b></div>
-      <p id="areaNote" class="small" style="margin-top:4px"></p>
-      <button id="areaDownload" class="green" style="display:none;width:100%;margin-top:8px;font-size:15px">⬇️ Download the bigger map</button>
-      <p id="areaDlStatus" class="status" style="margin-top:6px"></p>
-      <label for="sizes" style="margin-top:10px">Hunt lengths (walking metres)</label>
-      <div class="row small"><span>🐢</span><input type="text" id="szShort"><span>🐇</span><input type="text" id="szMedium"><span>🦅</span><input type="text" id="szLong"></div>
+      <label style="margin-top:10px">Hunt lengths (walking metres)</label>
+      <div class="row small"><span style="flex:0">🐢</span><input type="text" id="szShort"><span style="flex:0">🐇</span><input type="text" id="szMedium"><span style="flex:0">🦅</span><input type="text" id="szLong"></div>
       <p class="small" style="margin-top:4px">Format: min-max, e.g. 150-400</p>
     </div>
 
-    <div class="card">
-      <h2>Prizes</h2>
-      <p class="small">One per line. Start a line with an emoji and it becomes the picture. Prizes are drawn at random and won't repeat until every one has been found.</p>
-      <textarea id="prizes" style="margin-top:8px"></textarea>
-      <div class="row" style="margin-top:8px">
-        <button id="savePrizes" class="green" style="font-size:15px">💾 Save prizes</button>
-        <span id="prizeCount" class="small"></span>
-      </div>
+    <div class="cardbox">
+      <h2>Card photos</h2>
+      <p class="small">Photos come from Wikipedia and Wikimedia Commons, credited on each card. They download the first time a card is seen. Save them all now (about 8 MB) so they show even with no signal.</p>
+      <button id="savePhotos" class="green sm" style="width:100%;margin-top:10px">📷 Save all card photos</button>
+      <p id="photoStatus" class="status small" style="margin-top:6px"></p>
     </div>
 
-    <div class="card">
+    <div class="cardbox">
+      <h2>How rare cards work</h2>
+      <p class="small">Every card is Common, Uncommon, Rare, Epic or Legendary. Two things make the rare ones more likely:</p>
+      <p class="small" style="margin-top:6px">⚡ <b>Speed:</b> getting there quicker than normal walking pace. The bonus bar on the hunt screen drains as time passes.<br>🔥 <b>Streak:</b> finding cards one after another without stopping (each new hunt started within 15 minutes of the last find). Full bonus at 5 in a row. “Stop for now” ends the streak.</p>
+      <p class="small" style="margin-top:6px">With no bonus, legendaries come about 1 in 100. With both bonuses maxed out, about 1 in 15.</p>
+    </div>
+
+    <div class="cardbox">
       <h2>Home & map data</h2>
       <p id="mapInfo" class="small"></p>
-      <div class="row" style="margin-top:10px">
-        <button id="redoSetup" class="ghost" style="font-size:15px">🏠 Change home / re-download</button>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <button id="clearChest" class="ghost" style="font-size:15px">🧹 Empty treasure chest</button>
-      </div>
+      <button id="redoSetup" class="ghost sm" style="margin-top:10px;width:100%">🏠 Change home / re-download map</button>
       <p class="small" style="margin-top:10px">Map data © OpenStreetMap contributors (ODbL).</p>
     </div>
   </div>
 </section>
 
+<div id="modal"><div id="modalBox"></div></div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="engine.js"></script>
+<script src="cards.js"></script>
 <script>
 'use strict';
-const VERSION = '1.1.0';
+const VERSION = '2.1.0';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const { CATS, RARITY, CARDS, statQuestions, labels } = window.CH_CARDS;
+const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const RORDER = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
 
 /* ---------------- storage ---------------- */
-const LS = {
-  get(k, d) { try { const v = localStorage.getItem('th_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('th_' + k, JSON.stringify(v)); } catch (e) { console.warn('save failed', k, e); } }
-};
-const IDB = {
+const mkLS = pre => ({
+  get(k, d) { try { const v = localStorage.getItem(pre + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(pre + k, JSON.stringify(v)); } catch (e) { console.warn('save failed', k, e); } }
+});
+const LS = mkLS('ch_');
+const mkIDB = name => ({
   db: null,
   open() {
     if (this.db) return Promise.resolve(this.db);
     return new Promise((res, rej) => {
-      const r = indexedDB.open('treasure-hunter', 1);
+      const r = indexedDB.open(name, 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kv');
       r.onsuccess = () => { this.db = r.result; res(this.db); };
       r.onerror = () => rej(r.error);
@@ -281,62 +415,45 @@ const IDB = {
   },
   async get(k) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); },
   async set(k, v) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
-};
-
-const DEFAULT_PRIZES = `🪙 Golden pirate coin
-💎 Giant blue diamond
-👑 The lost king's crown
-🗝️ Rusty old skeleton key
-🦜 Talking parrot feather
-⚓ Tiny silver anchor
-🧭 Captain's compass
-🐚 Magic singing shell
-🔮 Fortune-telling crystal ball
-🗡️ Pirate's wooden sword
-🦴 Dinosaur tooth
-🐉 Dragon scale
-🥚 Mystery golden egg
-🌟 Fallen shooting star
-🌈 Jar of rainbow
-🍀 Four-leaf clover
-🦄 Unicorn horn
-🧪 Bubbling potion
-📜 Secret treasure map
-🏺 Ancient clay pot
-💍 Mermaid's ring
-🪐 Mini planet
-☄️ Space rock
-🦖 T-rex footprint
-🐢 Turtle's lucky shell
-🦋 Glass butterfly
-🎩 Magician's top hat
-🪄 Wizard's wand
-🛸 Lost alien badge
-🍯 Pot of honey
-🧸 Brave little teddy
-🏆 Champion's trophy
-🎖️ Explorer's medal
-🔭 Pirate spyglass
-🪶 Phoenix feather
-🐙 Octopus ink
-❄️ Snowflake that never melts
-🔥 Dragon's ember
-🌋 Volcano pebble
-🍭 Giant swirly lollipop`;
+});
+const IDB = mkIDB('card-hunter');
 
 const S = Object.assign({
-  radius: 5, sound: true, vibe: true, parksOn: true, practice: false,
+  radius: 5, sound: true, vibe: true, parksOn: true, practice: false, readAloud: true,
   sizes: { short: [150, 400], medium: [400, 800], long: [800, 1400] },
-  homeRadius: 2000
+  area: { type: 'circle', r: 2000 }
 }, LS.get('settings', {}));
 const saveSettings = () => LS.set('settings', S);
 
-let home = LS.get('home', null);          // {lat,lon}
-let mapStore = null, G = null;            // compact map + loaded graph
-let hunt = LS.get('hunt', null);          // {target, size, startedAt, prize?}
-let chest = LS.get('chest', []);          // [{prize, at, walk, kind}]
-let prizes = LS.get('prizes', null) || DEFAULT_PRIZES.split('\n');
-let bag = LS.get('bag', []);              // shuffled indexes left
+let home = LS.get('home', null);
+let players = LS.get('players', []);
+let selected = LS.get('selected', []);
+let hunt = LS.get('hunt', null);
+let session = LS.get('session', { streak: 0, lastFoundAt: 0 });
+let mapStore = null, G = null;
+const savePlayers = () => LS.set('players', players);
+const saveHunt = () => LS.set('hunt', hunt);
+const saveSession = () => LS.set('session', session);
+const playerById = id => players.find(p => p.id === id);
+
+/* ---------------- one-off move from Treasure Hunter ---------------- */
+async function migrate() {
+  if (LS.get('migrated', false)) return;
+  LS.set('migrated', true);
+  const old = mkLS('th_');
+  const oh = old.get('home', null);
+  if (!home && oh) { home = oh; LS.set('home', home); }
+  const os = old.get('settings', null);
+  if (os) {
+    ['radius', 'sound', 'vibe', 'parksOn', 'sizes'].forEach(k => { if (os[k] != null) S[k] = os[k]; });
+    if (os.homeRadius) S.area = { type: 'circle', r: os.homeRadius };
+    saveSettings();
+  }
+  try {
+    const m = await mkIDB('treasure-hunter').get('map');
+    if (m && !(await IDB.get('map'))) { m.center = m.center || m.home; await IDB.set('map', m); }
+  } catch (e) {}
+}
 
 /* ---------------- screens ---------------- */
 let current = null;
@@ -346,31 +463,155 @@ function show(id) {
   if (id === 'hunt') onHuntEnter(); else if (prev === 'hunt') onHuntLeave();
   if (id === 'parent') onParentEnter();
   if (id === 'start') renderStart();
-  if (id === 'chest') renderChest();
+  if (id === 'album') renderAlbum();
+  if (id === 'setup') { refreshAreaText(); initSetupMap(); }
+  window.scrollTo(0, 0);
 }
+function openModal(html, clear) { $('#modalBox').className = clear ? 'clear' : ''; $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); }
+function closeModal() { $('#modal').classList.remove('on'); $('#modalBox').innerHTML = ''; stopSpeech(); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 
 /* ---------------- hold-to-press ---------------- */
 function holdButton(el, ms, fn) {
+  if (!el.querySelector('.fill')) { el.classList.add('hold'); el.insertAdjacentHTML('beforeend', '<span class="fill"></span>'); }
   const fill = el.querySelector('.fill');
   let t0 = 0, raf = 0;
   const step = () => {
     const p = Math.min(1, (performance.now() - t0) / ms);
-    if (fill) fill.style.width = (p * 100) + '%';
+    fill.style.width = (p * 100) + '%';
     if (p >= 1) { stop(); fn(); return; }
     raf = requestAnimationFrame(step);
   };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; if (fill) fill.style.width = '0'; };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; fill.style.width = '0'; };
   el.addEventListener('pointerdown', e => { e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, stop));
   el.addEventListener('contextmenu', e => e.preventDefault());
 }
 
+/* ---------------- area ---------------- */
+const fmtKm = m => (m >= 1000 ? parseFloat((m / 1000).toFixed(2)) + ' km' : Math.round(m) + ' m');
+const isPoly = a => a && a.type === 'poly' && a.pts && a.pts.length >= 3;
+function areaCenter(a) {
+  a = a || S.area;
+  if (isPoly(a)) {
+    let la0 = 90, la1 = -90, lo0 = 180, lo1 = -180;
+    for (const [la, lo] of a.pts) { la0 = Math.min(la0, la); la1 = Math.max(la1, la); lo0 = Math.min(lo0, lo); lo1 = Math.max(lo1, lo); }
+    return { lat: (la0 + la1) / 2, lon: (lo0 + lo1) / 2 };
+  }
+  return home;
+}
+function areaRadius(a) {
+  a = a || S.area;
+  if (isPoly(a)) { const c = areaCenter(a); return Math.max(...a.pts.map(([la, lo]) => TH.dist(c.lat, c.lon, la, lo))); }
+  return a.r || 2000;
+}
+function inArea(la, lo) {
+  if (isPoly(S.area)) return TH.inPoly(la, lo, S.area.pts);
+  return !!home && TH.dist(home.lat, home.lon, la, lo) <= (S.area.r || 2000) - 15;
+}
+function distToArea(la, lo) {   // 0 when inside
+  if (inArea(la, lo)) return 0;
+  if (!isPoly(S.area)) return TH.dist(home.lat, home.lon, la, lo) - (S.area.r || 2000);
+  const kx = 111320 * Math.cos(la * Math.PI / 180), ky = 110574;
+  let best = Infinity; const P = S.area.pts;
+  for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length];
+    const ax = (a[1] - lo) * kx, ay = (a[0] - la) * ky, bx = (b[1] - lo) * kx, by = (b[0] - la) * ky;
+    const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L));
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return best;
+}
+function mapCovers() {
+  if (!mapStore) return false;
+  const c = areaCenter(), mc = mapStore.center || mapStore.home;
+  if (!c || !mc) return false;
+  return TH.dist(mc.lat, mc.lon, c.lat, c.lon) + areaRadius() <= mapStore.radius + 5;
+}
+function areaText() {
+  if (isPoly(S.area)) return `✏️ Your own area (${S.area.pts.length} corners, about ${fmtKm(areaRadius() * 2)} across)`;
+  return `⭕ ${fmtKm(S.area.r || 2000)} circle around home`;
+}
+function refreshAreaText() {
+  $$('.areaText').forEach(e => e.textContent = areaText());
+  $$('.areaEdit').forEach(b => b.disabled = !home);
+  const note = $('#areaNote'), btn = $('#areaDownload');
+  if (!note) return;
+  const need = !!home && !mapCovers();
+  note.className = 'small' + (need ? ' err' : '');
+  note.textContent = !mapStore ? 'No map downloaded yet.' : need ? 'The map you downloaded doesn\'t cover all of this area yet. Download it so cards can go anywhere in the area.' : '✅ Your downloaded map covers this area.';
+  btn.style.display = need ? 'block' : 'none';
+}
+function drawArea(map, layers, style) {
+  if (!map || !home) return;
+  if (isPoly(S.area)) layers.area = L.polygon(S.area.pts, Object.assign({ color: '#24406e', weight: 3, fillOpacity: 0.05 }, style)).addTo(map);
+  else layers.area = L.circle([home.lat, home.lon], Object.assign({ radius: S.area.r || 2000, color: '#24406e', weight: 3, fillOpacity: 0.05 }, style)).addTo(map);
+}
+
+// ---- area editor screen ----
+let aMap = null, aLayers = [], draft = null, areaReturn = 'setup';
+function openAreaEditor(from) {
+  areaReturn = from;
+  draft = JSON.parse(JSON.stringify(S.area));
+  if (!draft.r) draft.r = 2000;
+  if (!draft.pts) draft.pts = [];
+  show('area');
+  if (!window.L) { $('#areaMap').innerHTML = '<p style="padding:20px">The map needs internet.</p>'; return; }
+  if (!aMap) {
+    aMap = L.map('areaMap').setView([home.lat, home.lon], 14);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(aMap);
+    aMap.on('click', e => { if (draft.type !== 'poly') return; draft.pts.push([e.latlng.lat, e.latlng.lng]); drawDraft(); });
+  }
+  setTimeout(() => { aMap.invalidateSize(); drawDraft(true); }, 60);
+}
+function drawDraft(fit) {
+  if (!aMap) return;
+  aLayers.forEach(l => l.remove()); aLayers = [];
+  $$('#areaPanel .seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === draft.type));
+  $('#circlePanel').style.display = draft.type === 'circle' ? '' : 'none';
+  $('#polyPanel').style.display = draft.type === 'poly' ? '' : 'none';
+  aLayers.push(L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(aMap));
+  let msg = '';
+  if (draft.type === 'circle') {
+    $('#areaSlider').value = draft.r; $('#areaSliderLbl').textContent = fmtKm(draft.r);
+    const c = L.circle([home.lat, home.lon], { radius: draft.r, color: '#24406e', weight: 3, fillOpacity: 0.08 }).addTo(aMap);
+    aLayers.push(c);
+    if (fit) aMap.fitBounds(c.getBounds(), { padding: [10, 10] });
+  } else {
+    const P = draft.pts;
+    if (P.length >= 2) aLayers.push((P.length >= 3 ? L.polygon(P, { color: '#e4572e', weight: 3, fillOpacity: 0.1 }) : L.polyline(P, { color: '#e4572e', weight: 3 })).addTo(aMap));
+    P.forEach((pt, i) => {
+      const m = L.marker(pt, { draggable: true, icon: L.divIcon({ html: '<div class="vtx"></div>', className: '', iconSize: [0, 0] }) }).addTo(aMap);
+      m.on('drag', e => { const ll = e.target.getLatLng(); P[i] = [ll.lat, ll.lng]; if (aLayers[1] && aLayers[1].setLatLngs) aLayers[1].setLatLngs(P); });
+      m.on('dragend', () => drawDraft());
+      aLayers.push(m);
+    });
+    if (fit) { if (P.length >= 2) aMap.fitBounds(L.latLngBounds(P).pad(0.2)); else aMap.setView([home.lat, home.lon], 15); }
+    msg = P.length < 3 ? `Tap the map to add corners (${P.length} so far, need at least 3).` : `${P.length} corners. About ${fmtKm(areaRadius(draft) * 2)} across.`;
+  }
+  $('#areaMsg').textContent = msg;
+  $('#areaSave').disabled = draft.type === 'poly' && draft.pts.length < 3;
+}
+$$('#areaPanel .seg button').forEach(b => b.onclick = () => { draft.type = b.dataset.mode; drawDraft(true); });
+$('#areaSlider').addEventListener('input', e => { draft.r = +e.target.value; drawDraft(); });
+$('#areaSlider').addEventListener('change', () => drawDraft(true));
+$('#polyUndo').onclick = () => { draft.pts.pop(); drawDraft(); };
+$('#polyClear').onclick = () => { draft.pts = []; drawDraft(); };
+$('#areaCancel').onclick = () => show(areaReturn);
+$('#areaSave').onclick = () => {
+  if (draft.type === 'poly' && draft.pts.length < 3) return;
+  if (draft.type === 'poly' && areaRadius(draft) > 6000) { $('#areaMsg').innerHTML = '<span class="err">That\'s very big. Keep it under about 12 km across.</span>'; return; }
+  S.area = draft.type === 'poly' ? { type: 'poly', pts: draft.pts, r: draft.r } : { type: 'circle', r: draft.r, pts: draft.pts };
+  saveSettings();
+  if (hunt && hunt.target && !inArea(hunt.target.lat, hunt.target.lon)) { hunt.target = null; saveHunt(); }
+  show(areaReturn);
+  refreshAreaText();
+};
+$$('.areaEdit').forEach(b => b.onclick = () => openAreaEditor(current));
+
 /* ---------------- location ---------------- */
-let fixes = [];          // recent raw fixes
-let pos = null;          // smoothed {lat,lon,acc,t}
-let gpsCourse = null;
-let watchId = null;
-let simPos = null;
+let fixes = [], pos = null, gpsCourse = null, watchId = null, simPos = null;
 function startGps() {
   if (watchId != null || !navigator.geolocation) return;
   watchId = navigator.geolocation.watchPosition(onFix, err => {
@@ -378,8 +619,6 @@ function startGps() {
     if (err.code === 1) $('#hint').textContent = 'Location is blocked. Allow location for this site in Chrome settings.';
   }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
 }
-function stopGps() { if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; }
-// Average of the last ~3 s of fixes, weighted by accuracy and recency: smooths jitter without lagging much.
 function smooth() {
   if (!fixes.length) return;
   const now = Date.now(), last = fixes[fixes.length - 1];
@@ -393,19 +632,16 @@ function onFix(p) {
   if (S.practice && simPos) return;
   const c = p.coords;
   if (c.heading != null && !isNaN(c.heading) && c.speed > 0.6) gpsCourse = c.heading;
-  addFix(c.latitude, c.longitude, c.accuracy);
-}
-function addFix(lat, lon, acc) {
-  const t = Date.now();
-  fixes.push({ lat, lon, acc: Math.max(acc, 1), t });
+  fixes.push({ lat: c.latitude, lon: c.longitude, acc: Math.max(c.accuracy, 1), t: Date.now() });
   fixes = fixes.slice(-6);
   smooth();
   if (current === 'hunt') huntTick();
   if (current === 'parent') updateParentMap();
 }
+const here = () => (S.practice && simPos) ? simPos : pos;
 
 /* ---------------- compass ---------------- */
-let heading = null, headingSrc = null, lastOrientT = 0;
+let heading = null, lastOrientT = 0, absSeen = false, compassAsked = false;
 function screenAngle() { return (screen.orientation && screen.orientation.angle) || window.orientation || 0; }
 function onOrient(e, absoluteEvent) {
   let h = null;
@@ -414,23 +650,17 @@ function onOrient(e, absoluteEvent) {
   if (h == null || isNaN(h)) return;
   h = (h + 360) % 360;
   if (heading == null) heading = h;
-  else { // low-pass on the circle
-    let d = ((h - heading + 540) % 360) - 180;
-    heading = (heading + d * 0.25 + 360) % 360;
-  }
-  headingSrc = 'compass'; lastOrientT = Date.now();
+  else { const d = ((h - heading + 540) % 360) - 180; heading = (heading + d * 0.25 + 360) % 360; }
+  lastOrientT = Date.now();
 }
-let absSeen = false, compassAsked = false;
-// Android Chrome: 'deviceorientationabsolute' (true north). iPhone: webkitCompassHeading on 'deviceorientation'.
 window.addEventListener('deviceorientationabsolute', e => { absSeen = true; onOrient(e, true); });
 window.addEventListener('deviceorientation', e => { if (!absSeen) onOrient(e, false); });
-// Some browsers (iPhone) need permission, asked from a tap.
 function startCompass() {
   if (compassAsked) return;
   try {
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function')
       DeviceOrientationEvent.requestPermission().then(() => { compassAsked = true; }).catch(() => {});
-    } else compassAsked = true;
+    else compassAsked = true;
   } catch (e) {}
 }
 document.addEventListener('click', startCompass);
@@ -440,19 +670,20 @@ function currentHeading() {
   return { h: null, src: null };
 }
 
-/* ---------------- sound / vibe / wake ---------------- */
-let actx = null, beepTimer = 0, wake = null;
+/* ---------------- sound / speech / wake ---------------- */
+let actx = null, beepTimer = 0, wake = null, beepGap = null;
 function audio() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (actx && actx.state === 'suspended') actx.resume(); return actx; }
-function beep(freq, dur, vol) {
+function beep(freq, dur, vol, type) {
   const a = audio(); if (!a) return;
   const o = a.createOscillator(), g = a.createGain();
-  o.type = 'sine'; o.frequency.value = freq; g.gain.value = vol || 0.15;
+  o.type = type || 'sine'; o.frequency.value = freq;
   o.connect(g); g.connect(a.destination);
   const t = a.currentTime; g.gain.setValueAtTime(vol || 0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
   o.start(t); o.stop(t + dur);
 }
-function fanfare() { if (!S.sound) return; [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.25, 0.2), i * 140)); }
-let beepGap = null;
+function tune(notes, gap) { if (!S.sound) return; notes.forEach((f, i) => setTimeout(() => beep(f, 0.25, 0.2), i * (gap || 140))); }
+const fanfare = () => tune([523, 659, 784, 1047]);
+const bigFanfare = () => tune([523, 659, 784, 1047, 784, 1047, 1319], 120);
 function beepLoop() {
   clearTimeout(beepTimer);
   if (current !== 'hunt') return;
@@ -462,12 +693,30 @@ function beepLoop() {
 }
 async function keepAwake() { try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current === 'hunt') keepAwake(); });
+let voice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => /en[-_]AU/i.test(v.lang)) || vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.lang = voice ? voice.lang : 'en-AU'; u.rate = 0.92;
+  speechSynthesis.speak(u);
+}
+function stopSpeech() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+function cardSpeech(c) { const L = labels(c.cat); const lab = s => s.replace(/^\S+\s/, ''); return `${c.name}. ${RARITY[c.r].name} card. ${lab(L.lv)}: ${c.lv}. ${lab(L.ea)}: ${c.ea}. ${c.f.join(' ')}`; }
 
 /* ---------------- map data ---------------- */
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 async function downloadMap(st) {
   st = st || $('#dlStatus');
-  const q = TH.overpassQuery(home.lat, home.lon, S.homeRadius + 300); // a little extra so routes near the edge connect
+  const c = areaCenter(), R = areaRadius();
+  const q = TH.overpassQuery(c.lat, c.lon, R + 300);
   let json = null, lastErr = '';
   for (const url of OVERPASS) {
     st.className = 'status'; st.textContent = '⏳ Downloading from ' + new URL(url).host + '…';
@@ -483,72 +732,50 @@ async function downloadMap(st) {
   if (!json) { st.className = 'status err'; st.textContent = '❌ Couldn\'t download (' + lastErr + '). Check your internet and try again.'; return false; }
   st.textContent = '⚙️ Building walking map…';
   await new Promise(r => setTimeout(r, 30));
-  const store = TH.buildMap(json, home, S.homeRadius);
+  const store = TH.buildMap(json, c, R);
+  store.center = c;
   if (store.edges.length < 30) { st.className = 'status err'; st.textContent = '❌ Hardly any paths found there. Is home in the right spot?'; return false; }
   await IDB.set('map', store);
   mapStore = store; G = TH.loadGraph(store);
-  const km = Math.round(totalLen(G) / 100) / 10;
+  let km = 0; for (let e = 0; e < G.m; e++) km += G.el[e];
   st.className = 'status ok';
-  st.textContent = `✅ Got ${store.wayCount} streets & paths (${km} km to walk) and ${store.parks.length} park areas.`;
-  refreshArea();
+  st.textContent = `✅ Got ${store.wayCount} streets & paths (${Math.round(km / 100) / 10} km to walk) and ${store.parks.length} park areas.`;
+  refreshAreaText();
   return true;
 }
-function totalLen(g) { let s = 0; for (let e = 0; e < g.m; e++) s += g.el[e]; return s; }
 async function loadMap() {
   try { mapStore = await IDB.get('map'); } catch (e) { mapStore = null; }
-  if (mapStore && home) G = TH.loadGraph(mapStore);
+  if (mapStore) { mapStore.center = mapStore.center || mapStore.home; G = TH.loadGraph(mapStore); }
+}
+function emojiIcon(em, size) {
+  size = size || 30;
+  return L.divIcon({ html: `<div style="font-size:${size}px;line-height:1;transform:translate(-50%,-50%);position:absolute">${em}</div>`, className: '', iconSize: [0, 0] });
 }
 
-/* ---------------- treasure area size ---------------- */
-const fmtKm = m => (m >= 1000 ? parseFloat((m / 1000).toFixed(2)) + ' km' : m + ' m');
-function refreshArea() {
-  $$('.areaLbl').forEach(e => e.textContent = fmtKm(S.homeRadius));
-  $$('.areaSlider').forEach(e => e.value = S.homeRadius);
-  // Does the downloaded map cover the area?
-  const have = mapStore ? mapStore.radius : 0;
-  const needMore = !!(mapStore && S.homeRadius > have);
-  const note = $('#areaNote');
-  if (note) {
-    note.className = 'small' + (needMore ? ' err' : '');
-    note.textContent = !mapStore ? '' : needMore
-      ? `The map you downloaded only covers ${fmtKm(have)}. Download the bigger map to use the whole area (until then hunts stay inside ${fmtKm(have)}).`
-      : `Your map covers ${fmtKm(have)}, so no download needed.`;
-  }
-  const btn = $('#areaDownload'); if (btn) btn.style.display = needMore ? 'block' : 'none';
-  if (setupCircle) setupCircle.setRadius(S.homeRadius);
-  if (pLayers && pLayers.circle) pLayers.circle.setRadius(S.homeRadius);
-}
-$$('.areaSlider').forEach(el => {
-  el.addEventListener('input', () => { S.homeRadius = +el.value; refreshArea(); });
-  el.addEventListener('change', () => { S.homeRadius = +el.value; saveSettings(); refreshArea(); if (setupMap && setupCircle) setupMap.fitBounds(setupCircle.getBounds(), { padding: [10, 10] }); if (pMap && pLayers.circle) pMap.fitBounds(pLayers.circle.getBounds()); });
-});
-
-/* ---------------- setup screen ---------------- */
-let setupMap = null, setupMarker = null, setupCircle = null;
+/* ---------------- setup ---------------- */
+let setupMap = null, setupLayers = {};
 function initSetupMap() {
   if (!window.L) { $('#setupMap').innerHTML = '<p class="small" style="padding:12px">Map needs internet.</p>'; return; }
-  if (setupMap) { setTimeout(() => setupMap.invalidateSize(), 50); return; }
-  setupMap = L.map('setupMap', { zoomControl: true }).setView(home ? [home.lat, home.lon] : [-33.8688, 151.2093], home ? 14 : 11);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(setupMap);
-  setupMap.on('click', e => setHome(e.latlng.lat, e.latlng.lng, 'map'));
-  if (home) drawSetupHome();
+  if (!setupMap) {
+    setupMap = L.map('setupMap').setView(home ? [home.lat, home.lon] : [-33.8688, 151.2093], home ? 14 : 11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(setupMap);
+    setupMap.on('click', e => setHome(e.latlng.lat, e.latlng.lng, 'map'));
+  }
+  setTimeout(() => { setupMap.invalidateSize(); drawSetup(true); }, 60);
+  $('#download').disabled = !home;
 }
-function drawSetupHome() {
-  if (!setupMap) return;
-  if (setupMarker) setupMarker.remove(); if (setupCircle) setupCircle.remove();
-  setupMarker = L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(setupMap);
-  setupCircle = L.circle([home.lat, home.lon], { radius: S.homeRadius, color: '#24406e', weight: 2, fillOpacity: 0.05 }).addTo(setupMap);
-  setupMap.fitBounds(setupCircle.getBounds(), { padding: [10, 10] });
+function drawSetup(fit) {
+  if (!setupMap || !home) return;
+  Object.values(setupLayers).forEach(l => l.remove()); setupLayers = {};
+  setupLayers.home = L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(setupMap);
+  drawArea(setupMap, setupLayers);
+  if (fit) setupMap.fitBounds(setupLayers.area.getBounds(), { padding: [10, 10] });
 }
 function setHome(lat, lon, how) {
   home = { lat, lon }; LS.set('home', home);
   $('#homeStatus').innerHTML = `<span class="ok">✅ Home set${how === 'gps' ? ' from GPS' : ' from the map'}.</span> Tap the map to move it.`;
   $('#download').disabled = false;
-  drawSetupHome();
-}
-function emojiIcon(em, size) {
-  size = size || 30;
-  return L.divIcon({ html: `<div style="font-size:${size}px;line-height:1;transform:translate(-50%,-50%);position:absolute">${em}</div>`, className: '', iconSize: [0, 0] });
+  refreshAreaText(); drawSetup(true);
 }
 $('#setHomeGps').onclick = () => {
   $('#homeStatus').textContent = '⏳ Getting a good GPS fix…';
@@ -559,39 +786,132 @@ $('#setHomeGps').onclick = () => {
     if (!best || p.coords.accuracy < best.coords.accuracy) best = p;
     $('#homeStatus').textContent = `⏳ Accuracy ±${Math.round(best.coords.accuracy)} m…`;
     if (best.coords.accuracy <= 12 || n >= 8) { navigator.geolocation.clearWatch(id); setHome(best.coords.latitude, best.coords.longitude, 'gps'); }
-  }, err => { navigator.geolocation.clearWatch(id); $('#homeStatus').innerHTML = '<span class="err">Couldn\'t get location (' + err.message + '). Tap your house on the map instead.</span>'; },
+  }, err => { navigator.geolocation.clearWatch(id); $('#homeStatus').innerHTML = '<span class="err">Couldn\'t get location (' + esc(err.message) + '). Tap your house on the map instead.</span>'; },
   { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
 };
 $('#download').onclick = async () => {
   $('#download').disabled = true;
   const ok = await downloadMap();
   $('#download').disabled = false;
-  if (ok) { hunt = null; LS.set('hunt', null); $('#setupDone').style.display = 'block'; }
+  if (ok) { hunt = null; saveHunt(); $('#setupDone').style.display = 'block'; }
 };
 $('#setupDone').onclick = () => show('start');
 
+/* ---------------- players ---------------- */
+const AVATARS = ['🦁', '🐯', '🐼', '🐨', '🦊', '🐸', '🐵', '🦄', '🐲', '🦖', '🐙', '🦈', '🐬', '🦉', '🦋', '🐝', '🐞', '🐢', '🦘', '🐧', '🚀', '⭐', '🌈', '⚽'];
+function editPlayer(id) {
+  const p = id ? playerById(id) : null;
+  let av = p ? p.em : AVATARS[players.length % AVATARS.length];
+  openModal(`
+    <h2>${p ? 'Edit player' : 'New player'}</h2>
+    <label for="pName">Name</label>
+    <input type="text" id="pName" maxlength="16" value="${p ? esc(p.name) : ''}" placeholder="Name">
+    <label>Pick a picture</label>
+    <div class="avgrid">${AVATARS.map(a => `<button data-av="${a}" class="${a === av ? 'on' : ''}">${a}</button>`).join('')}</div>
+    <p id="pErr" class="status err"></p>
+    <div class="row"><button class="ghost" id="pCancel">Cancel</button><button class="green" id="pSave">Save</button></div>
+    ${p ? `<button class="ghost sm" id="pReset">🧹 Clear ${esc(p.name)}'s cards (hold)</button><button class="red sm" id="pDel">🗑️ Delete ${esc(p.name)} (hold)</button>` : ''}`);
+  $$('.avgrid button').forEach(b => b.onclick = () => { av = b.dataset.av; $$('.avgrid button').forEach(x => x.classList.toggle('on', x === b)); });
+  $('#pCancel').onclick = closeModal;
+  $('#pSave').onclick = () => {
+    const name = $('#pName').value.trim();
+    if (!name) { $('#pErr').textContent = 'Type a name first.'; return; }
+    if (p) { p.name = name; p.em = av; }
+    else { const np = { id: 'p' + Date.now().toString(36), name, em: av, cards: {}, log: [], quizBest: 0, quizPlays: 0 }; players.push(np); selected.push(np.id); LS.set('selected', selected); }
+    savePlayers(); closeModal(); renderStart(); if (current === 'parent') renderPlayerList();
+  };
+  if (p) {
+    holdButton($('#pReset'), 1500, () => { p.cards = {}; p.log = []; p.quizBest = 0; savePlayers(); closeModal(); if (current === 'parent') renderPlayerList(); });
+    holdButton($('#pDel'), 1500, () => {
+      players = players.filter(x => x.id !== p.id); selected = selected.filter(x => x !== p.id);
+      savePlayers(); LS.set('selected', selected);
+      if (hunt) { hunt.hunters = hunt.hunters.filter(x => x !== p.id); saveHunt(); }
+      closeModal(); renderStart(); if (current === 'parent') renderPlayerList();
+    });
+  }
+}
+const owned = p => Object.keys(p.cards).filter(k => p.cards[k] > 0).length;
+function renderPlayerList() {
+  $('#playerList').innerHTML = players.length ? players.map(p => `
+    <div class="row" style="background:#fff;border-radius:14px;padding:8px 10px">
+      <span style="flex:0 0 auto;font-size:30px">${p.em}</span>
+      <span><b>${esc(p.name)}</b><br><span class="small">${owned(p)} of ${CARDS.length} cards · quiz best ${p.quizBest || 0}/10</span></span>
+      <button class="ghost sm" style="flex:0 0 auto" data-edit="${p.id}">✏️</button>
+    </div>`).join('') : '<p class="small">No players yet.</p>';
+  $$('[data-edit]').forEach(b => b.onclick = () => editPlayer(b.dataset.edit));
+}
+$('#addPlayer2').onclick = () => editPlayer(null);
+
 /* ---------------- start screen ---------------- */
 function renderStart() {
-  $('#chestCount').textContent = '💰 ' + chest.length;
-  $('#startStatus').textContent = '';
+  selected = selected.filter(id => playerById(id));
+  $('#playerChips').innerHTML = players.map(p => `<button class="chip ${selected.includes(p.id) ? 'on' : ''}" data-pid="${p.id}" style="position:relative"><span class="av">${p.em}</span>${esc(p.name)}<span class="small">${owned(p)} card${owned(p) === 1 ? '' : 's'}</span></button>`).join('') +
+    `<button class="chip add" id="addPlayer"><span class="av">＋</span>Add player</button>`;
+  $$('[data-pid]').forEach(b => b.onclick = () => {
+    const id = b.dataset.pid;
+    selected = selected.includes(id) ? selected.filter(x => x !== id) : [...selected, id];
+    LS.set('selected', selected); renderStart();
+  });
+  $('#addPlayer').onclick = () => editPlayer(null);
+  const none = !selected.length;
+  $$('.hunt-btn').forEach(b => b.disabled = none);
+  $('#startStatus').textContent = !players.length ? 'Add a player to start hunting!' : none ? 'Tap who\'s hunting first.' : '';
+  // paused hunt
+  const rb = $('#resumeBox');
+  if (hunt && hunt.target) {
+    const who = hunt.hunters.map(id => playerById(id)).filter(Boolean);
+    const p = here();
+    const d = p ? Math.round(TH.dist(p.lat, p.lon, hunt.target.lat, hunt.target.lon)) : null;
+    rb.innerHTML = `<div class="resume"><div class="t">▶️ A card is still hidden!</div>
+      <div>${who.map(w => w.em + ' ' + esc(w.name)).join(' · ') || 'No players'}${d != null ? ` · about ${fmtKm(d)} away` : ''}</div>
+      <button class="gold" id="resumeBtn">▶️ Carry on hunting</button>
+      <button class="ghost sm" id="dropBtn" style="color:#fff;border-color:rgba(255,255,255,.4)">Start a new hunt instead (hold)</button></div>`;
+    $('#resumeBtn').onclick = () => resumeHunt();
+    holdButton($('#dropBtn'), 1200, () => { hunt = null; saveHunt(); renderStart(); });
+  } else rb.innerHTML = '';
 }
 $$('.hunt-btn').forEach(b => b.onclick = () => beginHunt(b.dataset.size));
-$('#openChest').onclick = () => show('chest');
+$('#openAlbum').onclick = () => { albumPlayer = selected[0] || (players[0] && players[0].id); show('album'); };
+$('#openQuiz').onclick = () => openQuiz(selected[0] || (players[0] && players[0].id));
 holdButton($('#parentBtn'), 1200, () => show('parent'));
 
+/* ---------------- hunt ---------------- */
+const STREAK_GAP = 15 * 60000;
+function activeMs() { return !hunt ? 0 : hunt.activeMs + (hunt.paused ? 0 : Date.now() - hunt.resumedAt); }
 function beginHunt(size) {
+  if (!selected.length) return;
   audio(); startCompass(); startGps();
-  hunt = { size, target: null, startedAt: Date.now() };
-  LS.set('hunt', hunt);
+  if (!session.lastFoundAt || Date.now() - session.lastFoundAt > STREAK_GAP) { session.streak = 0; saveSession(); }
+  hunt = { size, hunters: selected.slice(), target: null, activeMs: 0, resumedAt: Date.now(), paused: false, lastTick: Date.now() };
+  saveHunt();
   show('hunt');
 }
+function resumeHunt() {
+  audio(); startCompass(); startGps();
+  hunt.paused = false; hunt.resumedAt = Date.now(); hunt.lastTick = Date.now(); saveHunt();
+  show('hunt');
+}
+function stopForNow() {
+  if (!hunt) return show('start');
+  hunt.activeMs = activeMs(); hunt.paused = true; saveHunt();
+  session.streak = 0; saveSession();
+  show('start');
+}
+$('#stopBtn').onclick = () => {
+  const st = session.streak;
+  openModal(`<h2>⏸️ Stop for now?</h2><p>Your card will stay hidden in the same spot, ready for next time.</p>${st ? `<p class="small">Your 🔥 ${st} in a row streak will end.</p>` : ''}
+    <div class="row"><button class="ghost" id="mKeep">Keep hunting</button><button class="gold" id="mStop">Stop</button></div>`);
+  $('#mKeep').onclick = closeModal;
+  $('#mStop').onclick = () => { closeModal(); stopForNow(); };
+};
 
-/* ---------------- hunt ---------------- */
 let huntTimer = 0, distHist = [], arrowAngle = 0, lastTemp = '';
 function onHuntEnter() {
   keepAwake(); startGps(); startCompass(); audio();
-  distHist = []; beepGap = null; beepLoop();
-  $('#hint').textContent = hunt && hunt.target ? '' : 'Finding where you are…';
+  distHist = []; lastTemp = ''; beepGap = null; beepLoop();
+  const who = hunt.hunters.map(id => playerById(id)).filter(Boolean);
+  $('#hunters').textContent = who.map(w => w.em).join(' ');
+  $('#hint').textContent = hunt.target ? '' : 'Finding where you are…';
   clearInterval(huntTimer); huntTimer = setInterval(huntTick, 250);
   huntTick();
 }
@@ -604,36 +924,46 @@ function sizeRange(size) { const r = S.sizes[size] || S.sizes.medium; return { m
 
 function makeTarget(p) {
   if (!G) return 'nomap';
-  const recent = chest.slice(-8).map(c => c.spot).filter(Boolean);
+  const recent = (LS.get('recentSpots', [])).slice(-8);
   const { minD, maxD } = sizeRange(hunt.size);
   let r = null;
-  // If nothing fits, widen the range a little and try again
   for (const f of [1, 1.3, 1.7]) {
-    r = TH.placeTreasure(G, p, { minD: minD / f, maxD: maxD * f, home, homeRadius: S.homeRadius, avoid: recent, parkShare: S.parksOn ? 0.35 : 0 });
+    r = TH.placeTreasure(G, p, { minD: minD / f, maxD: maxD * f, inArea, avoid: recent, parkShare: S.parksOn ? 0.35 : 0 });
     if (r && !r.error) break;
     if (r && r.error === 'far') break;
   }
   if (!r || r.error) return r ? r.error : 'none';
   hunt.target = { lat: r.lat, lon: r.lon, kind: r.kind, walk: Math.round(r.walk), park: r.parkName || '', bonus: r.radiusBonus };
-  hunt.bestDist = null;
-  LS.set('hunt', hunt);
+  hunt.activeMs = 0; hunt.resumedAt = Date.now();   // the speed clock starts when the card is hidden
+  saveHunt();
   return 'ok';
 }
+// Luck from speed (0..1)
+function speedLuck(ms, walk) {
+  const expected = walk / 1.0 + 20;             // seconds at an easy kids' walking pace
+  const ratio = expected / Math.max(1, ms / 1000);
+  return Math.max(0, Math.min(1, (ratio - 0.9) / 0.8));
+}
+const streakLuck = st => Math.min(1, st / 4);
 
 function huntTick() {
   if (current !== 'hunt' || !hunt) return;
   smooth();
-  const p = S.practice && simPos ? simPos : pos;
+  if (Date.now() - (hunt.lastTick || 0) > 10000) { hunt.lastTick = Date.now(); saveHunt(); }
+  const sim = S.practice && simPos;
+  const p = here();
+  const st = session.streak;
+  const sc = $('#streakChip'); sc.style.display = st ? '' : 'none'; sc.textContent = `🔥 ${st} in a row`;
   if (!p) { setGpsChip('GPS…', ''); return; }
-  if (S.practice && simPos) setGpsChip('🧪 practice', 'meh');
-  else setGpsChip(p.acc <= 8 ? `GPS ±${Math.round(p.acc)}m` : p.acc <= 20 ? `GPS ±${Math.round(p.acc)}m` : `GPS weak ±${Math.round(p.acc)}m`, p.acc <= 8 ? 'good' : p.acc <= 20 ? 'meh' : 'bad');
+  if (sim) setGpsChip('🧪 practice', 'meh');
+  else setGpsChip(`GPS ±${Math.round(p.acc)}m`, p.acc <= 8 ? 'good' : p.acc <= 20 ? 'meh' : 'bad');
 
   if (!hunt.target) {
-    if (p.acc > 35 && !(S.practice && simPos)) { $('#hint').textContent = 'Waiting for a better GPS signal… (step outside if you can)'; return; }
-    if (home && TH.dist(home.lat, home.lon, p.lat, p.lon) > S.homeRadius + 100) { $('#hint').textContent = '😕 You\'re outside the treasure area (more than ' + fmtKm(S.homeRadius) + ' from home).'; return; }
+    if (p.acc > 35 && !sim) { $('#hint').textContent = 'Waiting for a better GPS signal… (step outside if you can)'; return; }
+    if (distToArea(p.lat, p.lon) > 150) { $('#hint').textContent = '😕 You\'re outside the hunting area. Head back towards home.'; return; }
     const res = makeTarget(p);
     if (res !== 'ok') {
-      $('#hint').textContent = res === 'nomap' ? 'No map yet — a grown-up needs to download it.' :
+      $('#hint').textContent = res === 'nomap' ? 'No map yet. A grown-up needs to download it.' :
         res === 'far' ? '😕 Can\'t find a street or path near you. Walk to the nearest footpath.' :
           '😕 Couldn\'t find a spot that far away from here. Try a different length.';
       return;
@@ -645,29 +975,27 @@ function huntTick() {
   const t = hunt.target;
   const d = TH.dist(p.lat, p.lon, t.lat, t.lon);
   const findR = S.radius + (t.bonus || 0);
-
-  // distance text
   $('#dist').innerHTML = d >= 1000 ? (d / 1000).toFixed(1) + '<small> km</small>' : Math.max(0, Math.round(d)) + '<small> m</small>';
 
-  // warmer / colder over the last ~8 s
   const now = Date.now();
   distHist.push({ d, t: now }); distHist = distHist.filter(x => now - x.t < 9000);
   let temp = lastTemp;
   if (distHist.length > 4 && now - distHist[0].t > 5000) {
     const delta = distHist[0].d - d;
-    if (delta > 4) temp = '🔥 Getting warmer!'; else if (delta < -4) temp = '🧊 Getting colder…'; else temp = lastTemp || '';
+    if (delta > 4) temp = '🔥 Getting warmer!'; else if (delta < -4) temp = '🧊 Getting colder…';
   }
   if (d < 25) temp = '🔥🔥 Super hot!';
   lastTemp = temp; $('#temp').textContent = temp;
 
-  // thermometer & background
   const startD = Math.max(t.walk || 300, 60);
   const frac = Math.max(0, Math.min(1, 1 - d / startD));
   $('#therm div').style.width = (frac * 100) + '%';
-  const hue = 220 - 210 * frac; // blue -> red
+  const hue = 220 - 210 * frac;
   $('#hunt').style.background = `linear-gradient(180deg, hsl(${hue},55%,22%), hsl(${hue},60%,32%))`;
+  const sl = speedLuck(activeMs(), t.walk);
+  $('#speed div').style.width = (sl * 100) + '%';
+  $('#speedTxt').textContent = sl > 0.66 ? 'Super fast!' : sl > 0.33 ? 'Quick!' : sl > 0 ? 'Hurry!' : 'All gone';
 
-  // arrow
   const hd = currentHeading();
   const brg = TH.bearing(p.lat, p.lon, t.lat, t.lon);
   const close = d < Math.max(12, findR + 6);
@@ -676,64 +1004,194 @@ function huntTick() {
   arrow.classList.toggle('faded', close || hd.h == null);
   if (hd.h != null) {
     const want = brg - hd.h;
-    let diff = ((want - arrowAngle) % 360 + 540) % 360 - 180;   // shortest turn, no spinning
-    arrowAngle += diff;
+    arrowAngle += ((want - arrowAngle) % 360 + 540) % 360 - 180;
     arrow.style.transform = `rotate(${arrowAngle}deg)`;
   }
   const cc = $('#compassChip');
   if (hd.src === 'compass') { cc.textContent = '🧭 compass'; cc.className = 'gps good'; }
   else if (hd.src === 'gps') { cc.textContent = '🧭 walking'; cc.className = 'gps meh'; }
   else { cc.textContent = '🧭 no compass'; cc.className = 'gps bad'; }
-  if (!close && hd.h == null) $('#hint').textContent = 'Walk a few steps so the arrow can work out which way you\'re facing.';
-  else if (!close && hd.src === 'compass' && $('#hint').textContent.startsWith('Walk a few')) $('#hint').textContent = '';
-  if (!close && p.acc > 25 && !(S.practice && simPos)) $('#hint').textContent = 'GPS is fuzzy here — keep going, it\'ll catch up.';
-  if (!close && hd.h != null && !$('#hint').textContent) $('#hint').textContent = t.kind === 'park' ? '🌳 Remember: follow paths, footpaths & the park — not a straight line!' : 'Follow the footpaths — the arrow shows the way as the bird flies.';
+  let hint = '';
+  if (!close && hd.h == null) hint = 'Walk a few steps so the arrow can work out which way you\'re facing.';
+  else if (!close && p.acc > 25 && !sim) hint = 'GPS is fuzzy here. Keep going, it\'ll catch up.';
+  else if (!close) hint = t.kind === 'park' ? '🌳 Follow paths and the park, not a straight line!' : 'Follow the footpaths. The arrow points as the bird flies.';
+  $('#hint').textContent = hint;
 
-  // beeps get faster when close
   beepGap = d < 60 ? Math.max(120, Math.min(1500, d * 25)) : null;
-
-  // found?
-  const accOk = (S.practice && simPos) || p.acc <= Math.max(20, findR * 2);
+  const accOk = sim || p.acc <= Math.max(20, findR * 2);
   if (d <= findR && accOk) foundIt();
 }
 
-function drawPrize() {
-  if (!prizes.length) return '🎁 Mystery treasure';
-  bag = bag.filter(i => i < prizes.length);
-  if (!bag.length) { bag = prizes.map((_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } }
-  const i = bag.pop(); LS.set('bag', bag);
-  return prizes[i];
+/* ---------------- card photos (Wikipedia / Wikimedia Commons) ---------------- */
+let photos = LS.get('photos', {});   // card id -> {src, file, page, by, lic} or {none:true, t}
+const WAPI = 'https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&';
+const stripHtml = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+let photoBusy = Promise.resolve();
+function fetchPhotos(ids) { photoBusy = photoBusy.then(() => fetchPhotosNow(ids)).catch(() => {}); return photoBusy; }
+async function fetchPhotosNow(ids) {
+  if (!navigator.onLine) return;
+  const need = [...new Set(ids)].filter(id => CARD[id] && CARD[id].w && (!photos[id] || (photos[id].none && Date.now() - photos[id].t > 3 * 864e5)));
+  for (let i = 0; i < need.length; i += 40) {
+    const chunk = need.slice(i, i + 40);
+    const r = await fetch(WAPI + 'redirects=1&prop=pageimages&piprop=thumbnail|name&pithumbsize=640&titles=' + encodeURIComponent(chunk.map(id => CARD[id].w).join('|')));
+    const q = (await r.json()).query || {};
+    const fix = {}; (q.normalized || []).concat(q.redirects || []).forEach(x => fix[x.from] = x.to);
+    const res = t => { let k = 0; while (fix[t] && k++ < 3) t = fix[t]; return t; };
+    const byTitle = {}; Object.values(q.pages || {}).forEach(pg => byTitle[pg.title] = pg);
+    for (const id of chunk) {
+      const pg = byTitle[res(CARD[id].w)];
+      photos[id] = pg && pg.thumbnail ? { src: pg.thumbnail.source, file: pg.pageimage, page: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(pg.title.replace(/ /g, '_')) } : { none: true, t: Date.now() };
+    }
+  }
+  // photographer + licence for the credit line
+  const cred = [...new Set(ids)].filter(id => photos[id] && photos[id].file && photos[id].by == null);
+  for (let i = 0; i < cred.length; i += 40) {
+    const chunk = cred.slice(i, i + 40);
+    const files = [...new Set(chunk.map(id => 'File:' + photos[id].file))];
+    const r = await fetch(WAPI + 'prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&titles=' + encodeURIComponent(files.join('|')));
+    const q = (await r.json()).query || {};
+    const fix = {}; (q.normalized || []).forEach(x => fix[x.from] = x.to);
+    const byTitle = {}; Object.values(q.pages || {}).forEach(pg => byTitle[pg.title] = pg);
+    for (const id of chunk) {
+      const t = 'File:' + photos[id].file, pg = byTitle[fix[t] || t];
+      const m = pg && pg.imageinfo && pg.imageinfo[0] && pg.imageinfo[0].extmetadata || {};
+      photos[id].by = stripHtml(m.Artist && m.Artist.value).slice(0, 60) || 'Wikimedia Commons';
+      photos[id].lic = stripHtml(m.LicenseShortName && m.LicenseShortName.value) || '';
+    }
+  }
+  LS.set('photos', photos);
 }
-function splitPrize(s) {
-  const m = s.match(/^\s*(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*(.*)$/u);
-  return m ? { em: m[1], name: m[2] || 'Treasure' } : { em: '🎁', name: s.trim() };
+function photoBox(c, cls) {
+  const ph = photos[c.id];
+  if (ph && ph.src) return `<div class="${cls}"><span>${c.em}</span><img src="${esc(ph.src)}" alt="${esc(c.name)}" loading="lazy" onerror="this.remove()">${cls === 'tc-photo' ? `<span class="em">${c.em}</span>` : ''}</div>`;
+  return `<div class="${cls}">${c.em}</div>`;
 }
+// fill in photos once they arrive, without re-rendering the screen
+function refreshPhotosOnScreen() {
+  $$('[data-photo]').forEach(el => {
+    const c = CARD[el.dataset.photo], ph = photos[c.id];
+    if (ph && ph.src && !el.querySelector('img')) el.outerHTML = photoBox(c, el.className).replace('<div class="', `<div data-photo="${c.id}" class="`);
+  });
+  $$('[data-credit]').forEach(el => { el.innerHTML = creditHTML(CARD[el.dataset.credit]); });
+}
+function creditHTML(c) {
+  const ph = photos[c.id];
+  if (!ph || !ph.src) return '';
+  return `📷 ${esc(ph.by || 'Wikimedia Commons')}${ph.lic ? ' · ' + esc(ph.lic) : ''} · <a href="${esc(ph.page)}" target="_blank" rel="noopener">Wikipedia</a>`;
+}
+async function withPhotos(ids) { await fetchPhotos(ids); refreshPhotosOnScreen(); }
+
+/* ---------------- drawing cards ---------------- */
+function rarityWeights(luck) {
+  return { common: 58 * (1 - 0.5 * luck), uncommon: 27 * (1 + 0.3 * luck), rare: 10 * (1 + 1.5 * luck), epic: 4 * (1 + 3 * luck), legendary: 1 * (1 + 6 * luck) };
+}
+function pickWeighted(items, wf) {
+  const ws = items.map(wf); const tot = ws.reduce((a, b) => a + b, 0);
+  let x = Math.random() * tot;
+  for (let i = 0; i < items.length; i++) { x -= ws[i]; if (x <= 0) return items[i]; }
+  return items[items.length - 1];
+}
+function drawCard(player, luck) {
+  const w = rarityWeights(luck);
+  const r = pickWeighted(RORDER, k => w[k]);
+  const pool = CARDS.filter(c => c.r === r);
+  // cards you don't have yet are twice as likely, but doubles still happen
+  return pickWeighted(pool, c => (player.cards[c.id] ? 1 : 2));
+}
+
+let reveals = [], revealIdx = 0, lastBonus = null;
 function foundIt() {
   if (!hunt || !hunt.target) return;
-  const prize = drawPrize();
   const t = hunt.target;
-  const mins = Math.max(1, Math.round((Date.now() - hunt.startedAt) / 60000));
-  chest.push({ prize, at: Date.now(), walk: t.walk, kind: t.kind, mins, spot: { lat: t.lat, lon: t.lon } });
-  LS.set('chest', chest);
-  const lastSize = hunt.size;
-  hunt = { size: lastSize, target: null, done: true }; LS.set('hunt', null);
-  const pz = splitPrize(prize);
-  $('#prizeEm').textContent = pz.em; $('#prizeName').textContent = pz.name;
-  $('#foundMeta').textContent = `About ${t.walk} m of walking · ${mins} min${mins === 1 ? '' : 's'} · treasure #${chest.length}`;
+  const ms = activeMs();
+  const sp = speedLuck(ms, t.walk), stBefore = session.streak, sk = streakLuck(stBefore);
+  const luck = Math.min(1, 0.7 * sp + 0.7 * sk);
+  session.streak = stBefore + 1; session.lastFoundAt = Date.now(); saveSession();
+  const spots = LS.get('recentSpots', []); spots.push({ lat: t.lat, lon: t.lon }); LS.set('recentSpots', spots.slice(-8));
+  reveals = [];
+  const hunters = hunt.hunters.map(id => playerById(id)).filter(Boolean);
+  for (const pl of hunters) {
+    const c = drawCard(pl, luck);
+    const had = pl.cards[c.id] || 0;
+    pl.cards[c.id] = had + 1;
+    pl.log = (pl.log || []).concat([{ id: c.id, at: Date.now() }]).slice(-500);
+    reveals.push({ pid: pl.id, cid: c.id, isNew: !had, count: had + 1, shown: false });
+  }
+  savePlayers();
+  fetchPhotos(reveals.map(r => r.cid)).then(() => reveals.forEach(r => { const ph = photos[r.cid]; if (ph && ph.src) new Image().src = ph.src; }));
+  lastBonus = { sp, streak: session.streak, luck, mins: Math.max(1, Math.round(ms / 60000)), walk: t.walk };
+  const lastSize = hunt.size, lastHunters = hunt.hunters;
+  hunt = null; saveHunt();
+  LS.set('lastHunt', { size: lastSize, hunters: lastHunters });
+  revealIdx = 0;
   if (navigator.vibrate) navigator.vibrate([100, 60, 100, 60, 300]);
   show('found'); fanfare(); confetti();
+  renderReveal();
 }
-holdButton($('#giveUpBtn'), 1200, () => { if (hunt) { hunt.target = null; hunt.startedAt = Date.now(); LS.set('hunt', hunt); distHist = []; lastTemp = ''; $('#hint').textContent = 'Finding a new spot…'; huntTick(); } });
+function renderReveal() {
+  const b = lastBonus;
+  const chips = [`🚶 ${b.walk} m in ${b.mins} min`];
+  if (b.sp > 0.33) chips.push(b.sp > 0.66 ? '⚡ Super speedy!' : '⚡ Speedy!');
+  if (b.streak > 1) chips.push(`🔥 ${b.streak} in a row!`);
+  if (b.luck > 0.15) chips.push(`🍀 Rare cards ${b.luck > 0.6 ? 'much ' : ''}more likely`);
+  $('#bonusChips').innerHTML = chips.map(c => `<span>${c}</span>`).join('');
+  const r = reveals[revealIdx];
+  if (!r) return;
+  const pl = playerById(r.pid);
+  $('#whoCard').textContent = `${pl ? pl.em + ' ' + pl.name + '\'s' : 'Your'} card`;
+  if (!r.shown) {
+    $('#revealArea').innerHTML = `<div class="back" id="cardBack">?</div><p style="margin-top:12px;font-weight:800">Tap the card to turn it over!</p>`;
+    $('#foundBtns').innerHTML = '';
+    $('#cardBack').onclick = () => {
+      r.shown = true;
+      const c = CARD[r.cid];
+      if (c.r === 'legendary' || c.r === 'epic') { bigFanfare(); confetti(true); } else tune([659, 988]);
+      renderReveal();
+    };
+    return;
+  }
+  const c = CARD[r.cid];
+  $('#revealArea').innerHTML = `
+    <div class="tag" style="background:${RARITY[c.r].col}">${'★'.repeat(RARITY[c.r].stars)} ${RARITY[c.r].name}${r.isNew ? ' · NEW!' : ` · DOUBLE ×${r.count}`}</div>
+    <div class="reveal">${cardHTML(c)}</div>`;
+  withPhotos([c.id]);
+  const more = revealIdx < reveals.length - 1;
+  const nx = more ? playerById(reveals[revealIdx + 1].pid) : null;
+  $('#foundBtns').innerHTML = `<button class="speak" id="rSpeak">🔊 Read it to me</button>` + (more
+    ? `<button class="gold" id="rNext">Next: ${nx ? nx.em + ' ' + esc(nx.name) : 'next'}'s card ➜</button>`
+    : `<button class="green" id="againBtn">🗺️ Hunt again from here</button><button class="ghost" id="homeBtn">⏸️ Stop for now</button>`);
+  $('#rSpeak').onclick = () => speak(cardSpeech(c));
+  if (more) $('#rNext').onclick = () => { stopSpeech(); revealIdx++; renderReveal(); };
+  else {
+    $('#againBtn').onclick = () => { stopSpeech(); const lh = LS.get('lastHunt', {}); selected = (lh.hunters || selected).filter(id => playerById(id)); beginHunt(lh.size || 'medium'); };
+    $('#homeBtn').onclick = () => { stopSpeech(); session.streak = 0; saveSession(); show('start'); };
+  }
+}
+holdButton($('#giveUpBtn'), 1200, () => { if (hunt) { hunt.target = null; saveHunt(); distHist = []; lastTemp = ''; $('#hint').textContent = 'Finding a new spot…'; huntTick(); } });
 holdButton($('#huntParentBtn'), 1200, () => show('parent'));
-$('#againBtn').onclick = () => beginHunt(hunt ? hunt.size : 'medium');
-$('#homeBtn').onclick = () => { hunt = null; show('start'); };
+
+function cardHTML(c, count) {
+  const cat = CATS[c.cat], rar = RARITY[c.r], L = labels(c.cat);
+  return `<div class="tcard ${c.r}" style="--rc:${rar.col};--cc:${cat.col}">
+    ${count > 1 ? `<span class="count">×${count}</span>` : ''}
+    <div class="tc-in">
+      <div class="tc-top"><span>${cat.em} ${cat.name}</span><span>${'★'.repeat(rar.stars)}</span></div>
+      ${photoBox(c, 'tc-photo').replace('<div class="', `<div data-photo="${c.id}" class="`)}
+      <div class="tc-credit" data-credit="${c.id}">${creditHTML(c)}</div>
+      <div class="tc-name">${esc(c.name)}</div>
+      <div class="tc-info"><div><b>${L.lv}:</b> ${esc(c.lv || '')}</div><div><b>${L.ea}:</b> ${esc(c.ea || '')}</div></div>
+      <ul class="tc-facts">${c.f.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <div class="tc-stats">${Object.entries(c.s).filter(([k]) => !['Lives', 'Food', 'Found'].includes(k)).map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join('')}</div>
+      <div class="tc-foot"><span>#${String(c.id).padStart(3, '0')} / ${CARDS.length}</span><span>${rar.name}</span></div>
+    </div></div>`;
+}
 
 /* ---------------- confetti ---------------- */
-function confetti() {
+function confetti(gold) {
   const c = $('#confetti'), x = c.getContext('2d');
-  c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; x.scale(devicePixelRatio, devicePixelRatio);
-  const cols = ['#e4572e', '#f2b632', '#3aa772', '#24406e', '#ffffff', '#b04fd1'];
-  const ps = Array.from({ length: 160 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -14 - 4, r: Math.random() * 6 + 4, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, va: (Math.random() - .5) * .4 }));
+  c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; x.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  const cols = gold ? ['#f7d35c', '#e0a000', '#fff1a8', '#ffffff', '#b77be6'] : ['#e4572e', '#f2b632', '#3aa772', '#24406e', '#ffffff', '#b04fd1'];
+  const ps = Array.from({ length: gold ? 260 : 160 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -14 - 4, r: Math.random() * 6 + 4, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, va: (Math.random() - .5) * .4 }));
   let f = 0;
   (function loop() {
     x.clearRect(0, 0, innerWidth, innerHeight);
@@ -742,55 +1200,170 @@ function confetti() {
   })();
 }
 
-/* ---------------- chest ---------------- */
-function renderChest() {
-  const grid = $('#chestGrid'), list = $('#chestList');
-  if (!chest.length) { grid.innerHTML = ''; list.innerHTML = '<p>No treasure yet. Go find some! 🏴‍☠️</p>'; return; }
-  grid.innerHTML = chest.slice().reverse().map(c => `<div>${splitPrize(c.prize).em}</div>`).join('');
-  list.innerHTML = chest.slice().reverse().map(c => {
-    const pz = splitPrize(c.prize);
-    const d = new Date(c.at);
-    return `<div class="find"><div class="em">${pz.em}</div><div><b>${esc(pz.name)}</b><span class="small">${d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })} · ${c.walk} m${c.kind === 'park' ? ' · in a park' : ''}</span></div></div>`;
-  }).join('');
+/* ---------------- album ---------------- */
+let albumPlayer = null, albumCat = 'all';
+function playerTabs(el, activeId, onPick) {
+  el.innerHTML = players.map(p => `<button data-pt="${p.id}" class="${p.id === activeId ? 'on' : ''}">${p.em} ${esc(p.name)}</button>`).join('');
+  el.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => onPick(b.dataset.pt));
 }
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-$('#chestBack').onclick = () => show('start');
+function renderAlbum() {
+  if (!players.length) { $('#albumGrid').innerHTML = '<p>Add a player first.</p>'; return; }
+  if (!playerById(albumPlayer)) albumPlayer = players[0].id;
+  const p = playerById(albumPlayer);
+  playerTabs($('#albumPlayers'), albumPlayer, id => { albumPlayer = id; renderAlbum(); });
+  const have = owned(p);
+  const doubles = Object.values(p.cards).reduce((a, n) => a + Math.max(0, n - 1), 0);
+  $('#albumSum').textContent = `${p.em} ${p.name}: ${have} of ${CARDS.length} cards`;
+  $('#albumDoubles').textContent = doubles ? `${doubles} double${doubles === 1 ? '' : 's'}` : '';
+  $('#albumProg').style.width = (have / CARDS.length * 100) + '%';
+  $('#albumRar').innerHTML = RORDER.map(r => { const all = CARDS.filter(c => c.r === r); const h = all.filter(c => p.cards[c.id]).length; return `<span style="color:${RARITY[r].col};font-weight:900">${'★'.repeat(RARITY[r].stars)}</span> ${h}/${all.length}`; }).join(' &nbsp; ');
+  const cats = ['all', ...Object.keys(CATS)];
+  $('#albumCats').innerHTML = cats.map(k => {
+    const n = k === 'all' ? '' : ` ${CARDS.filter(c => c.cat === k && p.cards[c.id]).length}/${CARDS.filter(c => c.cat === k).length}`;
+    return `<button data-cat="${k}" class="${k === albumCat ? 'on' : ''}">${k === 'all' ? '🃏 All' : CATS[k].em + ' ' + CATS[k].name + n}</button>`;
+  }).join('');
+  $$('[data-cat]').forEach(b => b.onclick = () => { albumCat = b.dataset.cat; renderAlbum(); });
+  const list = CARDS.filter(c => albumCat === 'all' || c.cat === albumCat);
+  $('#albumGrid').innerHTML = list.map(c => {
+    const n = p.cards[c.id] || 0;
+    if (!n) return `<div class="mcard locked"><div class="e">?</div><div class="n">#${String(c.id).padStart(3, '0')}<br>${CATS[c.cat].em}</div></div>`;
+    return `<div class="mcard" data-card="${c.id}" style="--rc:${RARITY[c.r].col};--cc:${CATS[c.cat].col}">${n > 1 ? `<span class="x">×${n}</span>` : ''}${photoBox(c, 'ph').replace('<div class="', `<div data-photo="${c.id}" class="`)}<div class="n">${esc(c.name)}</div></div>`;
+  }).join('');
+  $$('[data-card]').forEach(el => el.onclick = () => showCard(+el.dataset.card, p.cards[el.dataset.card]));
+  withPhotos(list.filter(c => p.cards[c.id]).map(c => c.id));
+}
+function showCard(id, count) {
+  const c = CARD[id];
+  openModal(`${cardHTML(c, count)}<div class="row" style="margin-top:12px"><button class="speak" id="cSpeak">🔊 Read it</button><button class="gold" id="cClose">Close</button></div>`, true);
+  $('#cSpeak').onclick = () => speak(cardSpeech(c));
+  $('#cClose').onclick = closeModal;
+  withPhotos([id]);
+}
+$('#albumBack').onclick = () => show('start');
 
-/* ---------------- parent ---------------- */
+/* ---------------- quiz ---------------- */
+let Q = null;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function openQuiz(pid) {
+  show('quiz');
+  if (!players.length) { $('#quizWrap').innerHTML = `<button class="ghost sm" id="qBack">← Back</button><p>Add a player first.</p>`; $('#qBack').onclick = () => show('start'); return; }
+  if (!playerById(pid)) pid = players[0].id;
+  const p = playerById(pid);
+  const mine = CARDS.filter(c => p.cards[c.id]);
+  $('#quizWrap').innerHTML = `
+    <div class="row"><button class="ghost sm" id="qBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">❓ Card Quiz</h2></div>
+    <div class="tabs" id="quizPlayers"></div>
+    <div class="qcard">
+      <div class="qem">${p.em}</div>
+      <div class="qtext">${esc(p.name)}'s quiz</div>
+      ${mine.length < 3 ? `<p>Find at least 3 cards to unlock the quiz. You have ${mine.length} so far!</p>` :
+      `<p>10 questions about the ${mine.length} cards you've found.</p>
+       <p class="small" style="margin-top:6px">Best score: ${p.quizBest || 0}/10</p>
+       <button class="green" id="qStart" style="width:100%;margin-top:14px">Start quiz ➜</button>`}
+    </div>`;
+  playerTabs($('#quizPlayers'), pid, id => openQuiz(id));
+  $('#qBack').onclick = () => show('start');
+  if ($('#qStart')) $('#qStart').onclick = () => startQuiz(p, mine);
+}
+function startQuiz(p, mine) {
+  let pool = [];
+  for (const c of mine) for (const q of c.q.concat(statQuestions(c))) pool.push({ c, q });
+  pool = shuffle(pool);
+  // spread across cards: at most 2 questions from the same card
+  const per = {}, qs = [];
+  for (const it of pool) { if ((per[it.c.id] || 0) >= 2) continue; per[it.c.id] = (per[it.c.id] || 0) + 1; qs.push(it); if (qs.length === 10) break; }
+  while (qs.length < 10 && pool.length) qs.push(pool[qs.length % pool.length]);
+  Q = { p, qs, i: 0, score: 0, answered: false };
+  withPhotos(qs.map(x => x.c.id));
+  audio();
+  renderQ();
+}
+function renderQ() {
+  const { qs, i } = Q;
+  if (i >= qs.length) return quizEnd();
+  const { c, q } = qs[i];
+  const opts = shuffle(q.slice(1));
+  Q.answered = false;
+  $('#quizWrap').innerHTML = `
+    <div class="row"><button class="ghost sm" id="qQuit" style="flex:0 0 auto">✖ Quit</button><b style="text-align:right">Question ${i + 1} of ${qs.length} · ⭐ ${Q.score}</b></div>
+    <div class="prog"><div style="width:${i / qs.length * 100}%"></div></div>
+    <div class="qcard">
+      <div style="--cc:${CATS[c.cat].col};border-radius:14px;overflow:hidden;margin-bottom:8px">${photoBox(c, 'tc-photo').replace('<div class="', `<div data-photo="${c.id}" class="`)}</div>
+      <div class="small" style="font-weight:800">${CATS[c.cat].em} ${esc(c.name)}</div>
+      <div class="qtext">${esc(q[0])}</div>
+      <button class="speak" id="qSpeak">🔊 Read it</button>
+    </div>
+    <div class="opts">${opts.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    <div id="qAfter"></div>`;
+  const say = () => speak(q[0] + ' ... ' + opts.map((o, k) => o).join('? ... ') + '?');
+  $('#qSpeak').onclick = say;
+  refreshPhotosOnScreen();
+  if (S.readAloud) setTimeout(say, 250);
+  $('#qQuit').onclick = () => { stopSpeech(); openQuiz(Q.p.id); };
+  $$('[data-o]').forEach(b => b.onclick = () => {
+    if (Q.answered) return; Q.answered = true;
+    const right = b.dataset.o === q[1];
+    $$('[data-o]').forEach(x => { if (x.dataset.o === q[1]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+    if (right) { Q.score++; tune([784, 1047], 110); } else if (S.sound) beep(200, 0.3, 0.15, 'square');
+    const fact = c.f[Math.floor(Math.random() * c.f.length)];
+    const msg = right ? '✅ Correct!' : `❌ Not quite. The answer is: ${q[1]}`;
+    $('#qAfter').innerHTML = `<div class="qcard" style="margin-top:12px;text-align:left"><b style="font-size:19px">${esc(msg)}</b><p style="margin-top:6px">💡 ${esc(fact)}</p></div>
+      <button class="gold" id="qNext" style="width:100%;margin-top:12px">${Q.i + 1 < qs.length ? 'Next question ➜' : 'See my score ➜'}</button>`;
+    if (S.readAloud) speak((right ? 'Correct! ' : 'Not quite. The answer is ' + q[1] + '. ') + fact);
+    $('#qNext').onclick = () => { Q.i++; renderQ(); };
+    $('#qNext').scrollIntoView({ behavior: 'smooth', block: 'end' });
+  });
+}
+function quizEnd() {
+  const { p, score, qs } = Q;
+  const best = score > (p.quizBest || 0);
+  if (best) p.quizBest = score;
+  p.quizPlays = (p.quizPlays || 0) + 1; savePlayers();
+  const stars = score >= 9 ? 3 : score >= 6 ? 2 : score >= 3 ? 1 : 0;
+  $('#quizWrap').innerHTML = `
+    <div class="qcard" style="margin-top:20px">
+      <div class="qem">${p.em}</div>
+      <div class="qtext">${esc(p.name)} got ${score} out of ${qs.length}!</div>
+      <div style="font-size:54px">${'⭐'.repeat(stars) || '🙂'}</div>
+      ${best ? '<p style="font-weight:900;color:var(--green)">🏆 New best score!</p>' : `<p class="small">Best score: ${p.quizBest}/10</p>`}
+      <p class="small" style="margin-top:8px">Find more cards to get new questions.</p>
+    </div>
+    <button class="green" id="qAgain">🔁 Play again</button>
+    <button class="ghost" id="qDone">← Back</button>`;
+  if (stars === 3) { tune([523, 659, 784, 1047]); }
+  if (S.readAloud) speak(`${p.name} got ${score} out of ${qs.length}!`);
+  $('#qAgain').onclick = () => startQuiz(p, CARDS.filter(c => p.cards[c.id]));
+  $('#qDone').onclick = () => show('start');
+}
+
+/* ---------------- grown-ups ---------------- */
 let pMap = null, pLayers = {}, peek = false;
 function onParentEnter() {
   startGps();
-  $('#radius').value = S.radius; $('#sound').checked = S.sound; $('#vibe').checked = S.vibe;
-  $('#parksOn').checked = S.parksOn; $('#practice').checked = S.practice;
+  $('#radius').value = S.radius;
+  ['sound', 'vibe', 'parksOn', 'practice', 'readAloud'].forEach(k => $('#' + k).checked = !!S[k]);
   $('#szShort').value = S.sizes.short.join('-'); $('#szMedium').value = S.sizes.medium.join('-'); $('#szLong').value = S.sizes.long.join('-');
-  $('#prizes').value = prizes.join('\n'); $('#prizeCount').textContent = prizes.length + ' prizes';
-  refreshArea(); $('#areaDlStatus').textContent = '';
-  peek = false; $('#peekBtn').textContent = '👀 Show treasure';
+  peek = false; $('#peekBtn').textContent = '👀 Show card spot';
   $('#foundOverride').disabled = !(hunt && hunt.target);
+  refreshAreaText(); $('#areaDlStatus').textContent = '';
+  renderPlayerList();
   const age = mapStore ? Math.round((Date.now() - mapStore.fetchedAt) / 86400000) : null;
-  $('#mapInfo').textContent = mapStore ? `Map downloaded ${age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago'}: ${mapStore.wayCount} streets & paths, ${mapStore.parks.length} park areas. Version ${VERSION}.` : 'No map downloaded.';
+  $('#mapInfo').textContent = mapStore ? `Map downloaded ${age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago'}: ${mapStore.wayCount} streets & paths, ${mapStore.parks.length} park areas. Card Hunter ${VERSION}.` : 'No map downloaded.';
   if (!window.L) { $('#map').innerHTML = '<p class="small" style="padding:12px">Map view needs internet.</p>'; return; }
   if (!pMap) {
-    pMap = L.map('map');
+    pMap = L.map('map').setView(home ? [home.lat, home.lon] : [-33.8688, 151.2093], home ? 14 : 11);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(pMap);
-    pMap.on('click', e => {
-      if (!S.practice) return;
-      simPos = { lat: e.latlng.lat, lon: e.latlng.lng, acc: 3, t: Date.now() };
-      updateParentMap();
-    });
+    pMap.on('click', e => { if (!S.practice) return; simPos = { lat: e.latlng.lat, lon: e.latlng.lng, acc: 3, t: Date.now() }; updateParentMap(); });
   }
   setTimeout(() => { pMap.invalidateSize(); updateParentMap(true); }, 60);
 }
 function updateParentMap(fit) {
   if (!pMap) return;
   Object.values(pLayers).forEach(l => l.remove()); pLayers = {};
-  if (home) {
-    pLayers.home = L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(pMap);
-    pLayers.circle = L.circle([home.lat, home.lon], { radius: S.homeRadius, color: '#24406e', weight: 2, fillOpacity: 0.04 }).addTo(pMap);
-  }
-  const p = S.practice && simPos ? simPos : pos;
+  if (home) { pLayers.home = L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(pMap); drawArea(pMap, pLayers); }
+  const p = here(), sim = S.practice && simPos;
   if (p) pLayers.me = L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 3, fillColor: '#2a7de1', fillOpacity: 1 }).addTo(pMap);
-  if (p && !(S.practice && simPos)) pLayers.acc = L.circle([p.lat, p.lon], { radius: p.acc, color: '#2a7de1', weight: 1, fillOpacity: .1 }).addTo(pMap);
+  if (p && !sim) pLayers.acc = L.circle([p.lat, p.lon], { radius: p.acc, color: '#2a7de1', weight: 1, fillOpacity: .1 }).addTo(pMap);
   if (peek && hunt && hunt.target) {
     const t = hunt.target;
     pLayers.t = L.marker([t.lat, t.lon], { icon: emojiIcon('❌', 26) }).addTo(pMap);
@@ -799,48 +1372,55 @@ function updateParentMap(fit) {
   if (fit) {
     if (peek && hunt && hunt.target && p) pMap.fitBounds(L.latLngBounds([[p.lat, p.lon], [hunt.target.lat, hunt.target.lon]]).pad(0.3));
     else if (p) pMap.setView([p.lat, p.lon], 16);
-    else if (home) pMap.fitBounds(pLayers.circle.getBounds());
+    else if (pLayers.area) pMap.fitBounds(pLayers.area.getBounds());
     else pMap.setView([-33.8688, 151.2093], 11);
   }
 }
 $('#peekBtn').onclick = () => {
-  if (!(hunt && hunt.target)) { $('#peekBtn').textContent = 'No treasure yet'; return; }
-  peek = !peek; $('#peekBtn').textContent = peek ? '🙈 Hide treasure' : '👀 Show treasure';
+  if (!(hunt && hunt.target)) { $('#peekBtn').textContent = 'No card hidden yet'; return; }
+  peek = !peek; $('#peekBtn').textContent = peek ? '🙈 Hide card spot' : '👀 Show card spot';
   updateParentMap(true);
 };
-$('#foundOverride').onclick = () => { if (hunt && hunt.target) foundIt(); };
+$('#foundOverride').onclick = () => { if (hunt && hunt.target) { if (hunt.paused) { hunt.paused = false; hunt.resumedAt = Date.now(); } foundIt(); } };
 $('#radius').onchange = e => { S.radius = Math.max(2, Math.min(30, +e.target.value || 5)); saveSettings(); };
-['sound', 'vibe', 'parksOn', 'practice'].forEach(k => $('#' + k).onchange = e => { S[k] = e.target.checked; if (k === 'practice' && !S[k]) simPos = null; saveSettings(); updateParentMap(); });
+['sound', 'vibe', 'parksOn', 'practice', 'readAloud'].forEach(k => $('#' + k).onchange = e => { S[k] = e.target.checked; if (k === 'practice' && !S[k]) simPos = null; saveSettings(); updateParentMap(); });
 [['szShort', 'short'], ['szMedium', 'medium'], ['szLong', 'long']].forEach(([id, k]) => $('#' + id).onchange = e => {
   const m = e.target.value.match(/(\d+)\s*[-–]\s*(\d+)/);
   if (m && +m[2] > +m[1]) { S.sizes[k] = [+m[1], +m[2]]; saveSettings(); } else e.target.value = S.sizes[k].join('-');
 });
-$('#savePrizes').onclick = () => {
-  const list = $('#prizes').value.split('\n').map(s => s.trim()).filter(Boolean);
-  if (!list.length) { $('#prizeCount').textContent = 'Need at least one!'; return; }
-  prizes = list; LS.set('prizes', prizes); bag = []; LS.set('bag', bag);
-  $('#prizeCount').textContent = '✅ Saved ' + prizes.length + ' prizes';
-};
-$('#areaDownload').onclick = async () => {
-  const b = $('#areaDownload'); b.disabled = true;
-  const ok = await downloadMap($('#areaDlStatus'));
+$('#areaDownload').onclick = async () => { const b = $('#areaDownload'); b.disabled = true; await downloadMap($('#areaDlStatus')); b.disabled = false; updateParentMap(true); };
+$('#savePhotos').onclick = async () => {
+  const b = $('#savePhotos'), st = $('#photoStatus');
+  if (!navigator.onLine) { st.textContent = 'Needs internet.'; return; }
+  b.disabled = true; st.textContent = '⏳ Finding photos…';
+  try { await fetchPhotos(CARDS.map(c => c.id)); } catch (e) {}
+  const got = CARDS.filter(c => photos[c.id] && photos[c.id].src);
+  let done = 0;
+  await Promise.all(got.map(c => new Promise(res => { const im = new Image(); im.onload = im.onerror = () => { done++; st.textContent = `⏳ Saving photos ${done}/${got.length}…`; res(); }; im.src = photos[c.id].src; })));
+  const missing = CARDS.filter(c => !(photos[c.id] && photos[c.id].src));
+  st.innerHTML = `✅ ${got.length} of ${CARDS.length} photos saved.` + (missing.length ? ` No photo for: ${missing.map(c => esc(c.name)).join(', ')} (they show the emoji).` : '');
   b.disabled = false;
-  if (ok && hunt && hunt.target) { /* keep current hunt */ }
 };
-$('#redoSetup').onclick = () => { show('setup'); initSetupMap(); if (home) { $('#download').disabled = false; } };
-$('#clearChest').innerHTML = '🧹 Empty treasure chest (hold)<span class="fill"></span>'; $('#clearChest').classList.add('hold');
-holdButton($('#clearChest'), 1500, () => { chest = []; LS.set('chest', chest); $('#clearChest').firstChild.textContent = '✅ Emptied '; });
-$('#parentBack').onclick = () => show(hunt && hunt.target ? 'hunt' : 'start');
+$('#redoSetup').onclick = () => { $('#setupDone').style.display = 'none'; $('#dlStatus').textContent = ''; show('setup'); };
+$('#parentBack').onclick = () => show(hunt && hunt.target && !hunt.paused ? 'hunt' : 'start');
 
-// Practice mode: simulated position feeds the hunt too
 setInterval(() => { if (S.practice && simPos && current === 'hunt') huntTick(); }, 500);
 
 /* ---------------- boot ---------------- */
 (async function boot() {
-  refreshArea();
+  await migrate();
   await loadMap();
-  if (!home || !G) { show('setup'); initSetupMap(); if (home) $('#download').disabled = false; return; }
-  if (hunt && hunt.target) { show('hunt'); } else { hunt = null; show('start'); }
+  refreshAreaText();
+  if (!home || !G) { show('setup'); return; }
+  // App was closed mid-hunt: treat it as paused so time away doesn't count
+  if (hunt && hunt.target && !hunt.paused) {
+    const last = hunt.lastTick || hunt.resumedAt;
+    hunt.activeMs += Math.max(0, last - hunt.resumedAt); hunt.paused = true; saveHunt();
+    if (Date.now() - last > STREAK_GAP) { session.streak = 0; saveSession(); }
+  } else if (hunt && !hunt.target) { hunt = null; saveHunt(); }
+  show('start');
+  const ownedIds = [...new Set(players.flatMap(p => Object.keys(p.cards).map(Number)))];
+  if (ownedIds.length) fetchPhotos(ownedIds);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
