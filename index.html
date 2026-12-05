@@ -96,6 +96,9 @@ textarea{height:220px;font-size:15px}
 .toggle{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
 .toggle input{width:26px;height:26px}
 .legend span{margin-right:12px;font-size:13px}
+.areaRow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.areaRow input[type=range]{flex:1;accent-color:var(--sea);height:30px}
+.areaRow b{min-width:70px;text-align:right;font-size:20px}
 </style>
 </head>
 <body>
@@ -113,10 +116,13 @@ textarea{height:220px;font-size:15px}
       </div>
       <div id="setupMap" style="margin-top:10px"></div>
       <p id="homeStatus" class="status small" style="margin-top:8px"></p>
+      <label style="margin-top:12px">Treasure area (distance from home)</label>
+      <div class="areaRow"><input type="range" class="areaSlider" min="500" max="5000" step="250"><b class="areaLbl">2 km</b></div>
+      <p class="small">Treasure is only ever hidden inside this circle. Bigger areas take longer to download.</p>
     </div>
     <div class="card">
       <h2>2. Get the map</h2>
-      <p class="small">Downloads the streets, footpaths and parks within <b id="radiusLbl">2 km</b> of home from OpenStreetMap. Takes 10–60 seconds. You only need to do this once.</p>
+      <p class="small">Downloads the streets, footpaths and parks within <b class="areaLbl">2 km</b> of home from OpenStreetMap. Takes 10–60 seconds. You only need to do this once.</p>
       <button id="download" class="green" style="margin-top:10px;width:100%" disabled>⬇️ Download map</button>
       <p id="dlStatus" class="status" style="margin-top:8px"></p>
     </div>
@@ -198,7 +204,7 @@ textarea{height:220px;font-size:15px}
     <div class="card">
       <h2>Map</h2>
       <div id="map"></div>
-      <p class="legend small" style="margin-top:6px"><span>🏠 home</span><span>🔵 you</span><span>❌ treasure</span><span>⭕ 2 km area</span></p>
+      <p class="legend small" style="margin-top:6px"><span>🏠 home</span><span>🔵 you</span><span>❌ treasure</span><span>⭕ <span class="areaLbl" style="margin:0">2 km</span> area</span></p>
       <div class="row" style="margin-top:8px">
         <button id="peekBtn" class="gold" style="font-size:15px">👀 Show treasure</button>
         <button id="foundOverride" class="green" style="font-size:15px">✅ Mark as found</button>
@@ -215,6 +221,11 @@ textarea{height:220px;font-size:15px}
       <div class="toggle"><span>📳 Vibrate when close</span><input type="checkbox" id="vibe"></div>
       <div class="toggle"><span>🌳 Hide treasure in parks sometimes</span><input type="checkbox" id="parksOn"></div>
       <div class="toggle"><span>🧪 Practice mode (tap map to move yourself)</span><input type="checkbox" id="practice"></div>
+      <label style="margin-top:10px">Treasure area (distance from home)</label>
+      <div class="areaRow"><input type="range" class="areaSlider" min="500" max="5000" step="250"><b class="areaLbl">2 km</b></div>
+      <p id="areaNote" class="small" style="margin-top:4px"></p>
+      <button id="areaDownload" class="green" style="display:none;width:100%;margin-top:8px;font-size:15px">⬇️ Download the bigger map</button>
+      <p id="areaDlStatus" class="status" style="margin-top:6px"></p>
       <label for="sizes" style="margin-top:10px">Hunt lengths (walking metres)</label>
       <div class="row small"><span>🐢</span><input type="text" id="szShort"><span>🐇</span><input type="text" id="szMedium"><span>🦅</span><input type="text" id="szLong"></div>
       <p class="small" style="margin-top:4px">Format: min-max, e.g. 150-400</p>
@@ -248,7 +259,7 @@ textarea{height:220px;font-size:15px}
 <script src="engine.js"></script>
 <script>
 'use strict';
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -454,8 +465,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------------- map data ---------------- */
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-async function downloadMap() {
-  const st = $('#dlStatus');
+async function downloadMap(st) {
+  st = st || $('#dlStatus');
   const q = TH.overpassQuery(home.lat, home.lon, S.homeRadius + 300); // a little extra so routes near the edge connect
   let json = null, lastErr = '';
   for (const url of OVERPASS) {
@@ -479,6 +490,7 @@ async function downloadMap() {
   const km = Math.round(totalLen(G) / 100) / 10;
   st.className = 'status ok';
   st.textContent = `✅ Got ${store.wayCount} streets & paths (${km} km to walk) and ${store.parks.length} park areas.`;
+  refreshArea();
   return true;
 }
 function totalLen(g) { let s = 0; for (let e = 0; e < g.m; e++) s += g.el[e]; return s; }
@@ -486,6 +498,30 @@ async function loadMap() {
   try { mapStore = await IDB.get('map'); } catch (e) { mapStore = null; }
   if (mapStore && home) G = TH.loadGraph(mapStore);
 }
+
+/* ---------------- treasure area size ---------------- */
+const fmtKm = m => (m >= 1000 ? parseFloat((m / 1000).toFixed(2)) + ' km' : m + ' m');
+function refreshArea() {
+  $$('.areaLbl').forEach(e => e.textContent = fmtKm(S.homeRadius));
+  $$('.areaSlider').forEach(e => e.value = S.homeRadius);
+  // Does the downloaded map cover the area?
+  const have = mapStore ? mapStore.radius : 0;
+  const needMore = !!(mapStore && S.homeRadius > have);
+  const note = $('#areaNote');
+  if (note) {
+    note.className = 'small' + (needMore ? ' err' : '');
+    note.textContent = !mapStore ? '' : needMore
+      ? `The map you downloaded only covers ${fmtKm(have)}. Download the bigger map to use the whole area (until then hunts stay inside ${fmtKm(have)}).`
+      : `Your map covers ${fmtKm(have)}, so no download needed.`;
+  }
+  const btn = $('#areaDownload'); if (btn) btn.style.display = needMore ? 'block' : 'none';
+  if (setupCircle) setupCircle.setRadius(S.homeRadius);
+  if (pLayers && pLayers.circle) pLayers.circle.setRadius(S.homeRadius);
+}
+$$('.areaSlider').forEach(el => {
+  el.addEventListener('input', () => { S.homeRadius = +el.value; refreshArea(); });
+  el.addEventListener('change', () => { S.homeRadius = +el.value; saveSettings(); refreshArea(); if (setupMap && setupCircle) setupMap.fitBounds(setupCircle.getBounds(), { padding: [10, 10] }); if (pMap && pLayers.circle) pMap.fitBounds(pLayers.circle.getBounds()); });
+});
 
 /* ---------------- setup screen ---------------- */
 let setupMap = null, setupMarker = null, setupCircle = null;
@@ -594,7 +630,7 @@ function huntTick() {
 
   if (!hunt.target) {
     if (p.acc > 35 && !(S.practice && simPos)) { $('#hint').textContent = 'Waiting for a better GPS signal… (step outside if you can)'; return; }
-    if (home && TH.dist(home.lat, home.lon, p.lat, p.lon) > S.homeRadius + 100) { $('#hint').textContent = '😕 You\'re outside the treasure area (more than 2 km from home).'; return; }
+    if (home && TH.dist(home.lat, home.lon, p.lat, p.lon) > S.homeRadius + 100) { $('#hint').textContent = '😕 You\'re outside the treasure area (more than ' + fmtKm(S.homeRadius) + ' from home).'; return; }
     const res = makeTarget(p);
     if (res !== 'ok') {
       $('#hint').textContent = res === 'nomap' ? 'No map yet — a grown-up needs to download it.' :
@@ -728,6 +764,7 @@ function onParentEnter() {
   $('#parksOn').checked = S.parksOn; $('#practice').checked = S.practice;
   $('#szShort').value = S.sizes.short.join('-'); $('#szMedium').value = S.sizes.medium.join('-'); $('#szLong').value = S.sizes.long.join('-');
   $('#prizes').value = prizes.join('\n'); $('#prizeCount').textContent = prizes.length + ' prizes';
+  refreshArea(); $('#areaDlStatus').textContent = '';
   peek = false; $('#peekBtn').textContent = '👀 Show treasure';
   $('#foundOverride').disabled = !(hunt && hunt.target);
   const age = mapStore ? Math.round((Date.now() - mapStore.fetchedAt) / 86400000) : null;
@@ -784,6 +821,12 @@ $('#savePrizes').onclick = () => {
   prizes = list; LS.set('prizes', prizes); bag = []; LS.set('bag', bag);
   $('#prizeCount').textContent = '✅ Saved ' + prizes.length + ' prizes';
 };
+$('#areaDownload').onclick = async () => {
+  const b = $('#areaDownload'); b.disabled = true;
+  const ok = await downloadMap($('#areaDlStatus'));
+  b.disabled = false;
+  if (ok && hunt && hunt.target) { /* keep current hunt */ }
+};
 $('#redoSetup').onclick = () => { show('setup'); initSetupMap(); if (home) { $('#download').disabled = false; } };
 $('#clearChest').innerHTML = '🧹 Empty treasure chest (hold)<span class="fill"></span>'; $('#clearChest').classList.add('hold');
 holdButton($('#clearChest'), 1500, () => { chest = []; LS.set('chest', chest); $('#clearChest').firstChild.textContent = '✅ Emptied '; });
@@ -794,7 +837,7 @@ setInterval(() => { if (S.practice && simPos && current === 'hunt') huntTick(); 
 
 /* ---------------- boot ---------------- */
 (async function boot() {
-  $('#radiusLbl').textContent = (S.homeRadius / 1000) + ' km';
+  refreshArea();
   await loadMap();
   if (!home || !G) { show('setup'); initSetupMap(); if (home) $('#download').disabled = false; return; }
   if (hunt && hunt.target) { show('hunt'); } else { hunt = null; show('start'); }

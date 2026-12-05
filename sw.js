@@ -1,5 +1,5 @@
 // Network-first so updates arrive straight away; cached copy used when offline.
-const CACHE = 'treasure-hunter-1.0.1';
+const CACHE = 'treasure-hunter-1.1.0';
 const SHELL = ['./', 'index.html', 'engine.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
