@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Treasure Hunter</title>
+<meta name="theme-color" content="#1d2b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --ink:#1d2b4f; --sea:#24406e; --parch:#f6e7c1; --parch2:#ecd59b; --gold:#f2b632; --red:#e4572e;
+  --green:#3aa772; --muted:#7a6a48; --card:#fffaf0;
+  --font: "Nunito", "Segoe UI Rounded", "SF Pro Rounded", system-ui, -apple-system, Roboto, sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--ink);font-family:var(--font);overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:auto}
+.screen.on{display:flex}
+.parch{background:radial-gradient(circle at 30% 20%,#fbf1d6,var(--parch) 55%,var(--parch2));}
+.wrap{padding:20px;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:34px;margin:6px 0 0;text-align:center;letter-spacing:.5px}
+h2{font-size:22px;margin:4px 0}
+p{margin:0;line-height:1.45}
+.small{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+button{font-family:inherit;font-size:18px;font-weight:800;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;color:#fff;background:var(--sea);box-shadow:0 4px 0 rgba(0,0,0,.25);touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button.gold{background:var(--gold);color:var(--ink)}
+button.green{background:var(--green)}
+button.red{background:var(--red)}
+button.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid rgba(29,43,79,.25)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.status{min-height:22px;font-size:15px}
+.err{color:#b3261e;font-weight:700}
+.ok{color:#1d7a4c;font-weight:700}
+
+/* start screen */
+.hunt-btn{display:flex;align-items:center;gap:14px;text-align:left;font-size:24px;padding:18px}
+.hunt-btn .em{font-size:44px}
+.hunt-btn small{display:block;font-size:15px;font-weight:600;opacity:.85}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0}
+.pill{font-size:14px;font-weight:800;background:rgba(29,43,79,.1);border-radius:99px;padding:6px 12px}
+
+/* hold button */
+.hold{position:relative;overflow:hidden}
+.hold .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
+
+/* hunt screen */
+#hunt{background:var(--ink);color:#fff;transition:background 1s}
+#hunt .huntTop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+#arrowBox{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:300px}
+#arrow{width:min(78vw,360px);height:min(78vw,360px);transition:transform .35s ease-out, opacity .4s}
+#arrow.faded{opacity:.15}
+#closeMsg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+#closeMsg .big{font-size:110px;animation:wob 1s infinite ease-in-out}
+@keyframes wob{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.12)}}
+#dist{font-size:84px;font-weight:900;text-align:center;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#dist small{font-size:40px}
+#temp{font-size:28px;font-weight:900;text-align:center;min-height:40px;margin-top:6px}
+#therm{height:22px;margin:10px 24px 0;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+#therm div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5ab0ff,#ffd23f,#ff5b3a);transition:width .8s}
+#hint{text-align:center;font-size:16px;opacity:.9;min-height:22px;padding:8px 20px 0}
+#huntBottom{display:flex;gap:10px;padding:16px}
+#huntBottom button{flex:1;font-size:16px;background:rgba(255,255,255,.16)}
+.gps{font-size:13px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.15)}
+.gps.bad{background:#b3261e}
+.gps.meh{background:#b07a10}
+.gps.good{background:#1d7a4c}
+
+/* found */
+#found{background:radial-gradient(circle at 50% 35%,#fff6d0,#f2b632 60%,#c9831a);text-align:center}
+#found .chest{font-size:120px;margin-top:20px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+#prizeEm{font-size:110px;animation:pop .9s .4s both cubic-bezier(.2,1.6,.4,1)}
+#prizeName{font-size:32px;font-weight:900;padding:0 20px}
+#confetti{position:fixed;inset:0;pointer-events:none}
+
+/* chest */
+.find{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(0,0,0,.15)}
+.find .em{font-size:38px;width:52px;text-align:center}
+.find b{display:block;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.grid div{background:#fff;border-radius:14px;text-align:center;font-size:36px;padding:8px 0;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+
+/* parent */
+#map,#setupMap{height:300px;border-radius:16px;overflow:hidden;z-index:0}
+label{font-weight:800;display:block;margin-bottom:6px}
+input[type=number],input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid rgba(29,43,79,.2);background:#fff;user-select:text;-webkit-user-select:text}
+textarea{height:220px;font-size:15px}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:6px 0}
+.toggle input{width:26px;height:26px}
+.legend span{margin-right:12px;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- ============ SETUP ============ -->
+<section id="setup" class="screen parch">
+  <div class="wrap">
+    <h1>🏴‍☠️ Treasure Hunter</h1>
+    <p style="text-align:center">First, a grown-up sets up the treasure area.</p>
+    <div class="card">
+      <h2>1. Where's home?</h2>
+      <p class="small">Stand at home and tap the button, or tap your house on the map.</p>
+      <div class="row" style="margin-top:10px">
+        <button id="setHomeGps" class="gold">📍 Home is where I'm standing</button>
+      </div>
+      <div id="setupMap" style="margin-top:10px"></div>
+      <p id="homeStatus" class="status small" style="margin-top:8px"></p>
+    </div>
+    <div class="card">
+      <h2>2. Get the map</h2>
+      <p class="small">Downloads the streets, footpaths and parks within <b id="radiusLbl">2 km</b> of home from OpenStreetMap. Takes 10–60 seconds. You only need to do this once.</p>
+      <button id="download" class="green" style="margin-top:10px;width:100%" disabled>⬇️ Download map</button>
+      <p id="dlStatus" class="status" style="margin-top:8px"></p>
+    </div>
+    <button id="setupDone" class="gold" style="display:none">Let's hunt! ➜</button>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section id="start" class="screen parch">
+  <div class="topbar">
+    <span class="pill" id="chestCount">💰 0</span>
+    <button class="ghost hold" id="parentBtn" style="font-size:14px;padding:8px 12px">🔒 Grown-ups (hold)<span class="fill"></span></button>
+  </div>
+  <div class="wrap">
+    <h1>🏴‍☠️ Treasure Hunter</h1>
+    <p style="text-align:center;font-size:18px">Pick a hunt, follow the arrow, find the treasure!</p>
+    <button class="hunt-btn green" data-size="short"><span class="em">🐢</span><span>Short hunt<small>A quick little walk</small></span></button>
+    <button class="hunt-btn gold" data-size="medium"><span class="em">🐇</span><span>Medium hunt<small>A bit further</small></span></button>
+    <button class="hunt-btn red" data-size="long"><span class="em">🦅</span><span>Long hunt<small>A big adventure</small></span></button>
+    <button id="openChest" class="ghost" style="font-size:20px">💰 Our treasure chest</button>
+    <p id="startStatus" class="status err" style="text-align:center"></p>
+  </div>
+</section>
+
+<!-- ============ HUNT ============ -->
+<section id="hunt" class="screen">
+  <div class="huntTop">
+    <span class="gps" id="gpsChip">GPS…</span>
+    <span class="gps" id="compassChip">🧭 …</span>
+  </div>
+  <div id="arrowBox">
+    <svg id="arrow" viewBox="0 0 200 200" aria-label="Direction arrow">
+      <defs>
+        <linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset=".5" stop-color="#ffe680"/><stop offset=".5" stop-color="#f2b632"/><stop offset="1" stop-color="#d9951a"/></linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
+      <path d="M100 14 L156 92 L122 92 L122 178 L78 178 L78 92 L44 92 Z" fill="url(#ag)" stroke="#1d2b4f" stroke-width="6" stroke-linejoin="round"/>
+    </svg>
+    <div id="closeMsg"><div class="big">🔍</div><div>So close!<br>Look around!</div></div>
+  </div>
+  <div id="dist">—</div>
+  <div id="temp"></div>
+  <div id="therm"><div></div></div>
+  <div id="hint"></div>
+  <div id="huntBottom">
+    <button class="hold" id="giveUpBtn">🔄 New spot (hold)<span class="fill"></span></button>
+    <button class="hold" id="huntParentBtn">🔒 Grown-up (hold)<span class="fill"></span></button>
+  </div>
+</section>
+
+<!-- ============ FOUND ============ -->
+<section id="found" class="screen">
+  <canvas id="confetti"></canvas>
+  <div class="wrap" style="align-items:center">
+    <div class="chest">💰</div>
+    <h1>YOU FOUND IT!</h1>
+    <div id="prizeEm">🎁</div>
+    <div id="prizeName">Treasure</div>
+    <p id="foundMeta" class="small" style="color:#5b4210"></p>
+    <button class="green" id="againBtn" style="width:100%;margin-top:10px">🗺️ Hunt again from here</button>
+    <button class="ghost" id="homeBtn" style="width:100%">🏠 Back to start</button>
+  </div>
+</section>
+
+<!-- ============ CHEST ============ -->
+<section id="chest" class="screen parch">
+  <div class="wrap">
+    <div class="row"><button class="ghost" id="chestBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">💰 Treasure chest</h2></div>
+    <div class="grid" id="chestGrid"></div>
+    <div class="card" id="chestList"></div>
+  </div>
+</section>
+
+<!-- ============ PARENT ============ -->
+<section id="parent" class="screen parch">
+  <div class="wrap">
+    <div class="row"><button class="ghost" id="parentBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">🔒 Grown-ups</h2></div>
+
+    <div class="card">
+      <h2>Map</h2>
+      <div id="map"></div>
+      <p class="legend small" style="margin-top:6px"><span>🏠 home</span><span>🔵 you</span><span>❌ treasure</span><span>⭕ 2 km area</span></p>
+      <div class="row" style="margin-top:8px">
+        <button id="peekBtn" class="gold" style="font-size:15px">👀 Show treasure</button>
+        <button id="foundOverride" class="green" style="font-size:15px">✅ Mark as found</button>
+      </div>
+      <p class="small" style="margin-top:8px">“Mark as found” is for when you're standing on it but GPS won't quite get there (under trees, near tall buildings).</p>
+    </div>
+
+    <div class="card">
+      <h2>Settings</h2>
+      <label for="radius">Find distance (metres)</label>
+      <input type="number" id="radius" min="2" max="30" step="1">
+      <p class="small" style="margin:6px 0 10px">Treasure on a footpath or in a park triggers at this distance. On a street (where the map line is the middle of the road) it's this plus 4 m, so the kids can stay on the footpath.</p>
+      <div class="toggle"><span>🔊 Beeping when close</span><input type="checkbox" id="sound"></div>
+      <div class="toggle"><span>📳 Vibrate when close</span><input type="checkbox" id="vibe"></div>
+      <div class="toggle"><span>🌳 Hide treasure in parks sometimes</span><input type="checkbox" id="parksOn"></div>
+      <div class="toggle"><span>🧪 Practice mode (tap map to move yourself)</span><input type="checkbox" id="practice"></div>
+      <label for="sizes" style="margin-top:10px">Hunt lengths (walking metres)</label>
+      <div class="row small"><span>🐢</span><input type="text" id="szShort"><span>🐇</span><input type="text" id="szMedium"><span>🦅</span><input type="text" id="szLong"></div>
+      <p class="small" style="margin-top:4px">Format: min-max, e.g. 150-400</p>
+    </div>
+
+    <div class="card">
+      <h2>Prizes</h2>
+      <p class="small">One per line. Start a line with an emoji and it becomes the picture. Prizes are drawn at random and won't repeat until every one has been found.</p>
+      <textarea id="prizes" style="margin-top:8px"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="savePrizes" class="green" style="font-size:15px">💾 Save prizes</button>
+        <span id="prizeCount" class="small"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Home & map data</h2>
+      <p id="mapInfo" class="small"></p>
+      <div class="row" style="margin-top:10px">
+        <button id="redoSetup" class="ghost" style="font-size:15px">🏠 Change home / re-download</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="clearChest" class="ghost" style="font-size:15px">🧹 Empty treasure chest</button>
+      </div>
+      <p class="small" style="margin-top:10px">Map data © OpenStreetMap contributors (ODbL).</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="engine.js"></script>
+<script>
+'use strict';
+const VERSION = '1.0.0';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------------- storage ---------------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('th_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('th_' + k, JSON.stringify(v)); } catch (e) { console.warn('save failed', k, e); } }
+};
+const IDB = {
+  db: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('treasure-hunter', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async get(k) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = () => res(t.result); t.onerror = () => rej(t.error); }); },
+  async set(k, v) { const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => rej(t.error); }); }
+};
+
+const DEFAULT_PRIZES = `🪙 Golden pirate coin
+💎 Giant blue diamond
+👑 The lost king's crown
+🗝️ Rusty old skeleton key
+🦜 Talking parrot feather
+⚓ Tiny silver anchor
+🧭 Captain's compass
+🐚 Magic singing shell
+🔮 Fortune-telling crystal ball
+🗡️ Pirate's wooden sword
+🦴 Dinosaur tooth
+🐉 Dragon scale
+🥚 Mystery golden egg
+🌟 Fallen shooting star
+🌈 Jar of rainbow
+🍀 Four-leaf clover
+🦄 Unicorn horn
+🧪 Bubbling potion
+📜 Secret treasure map
+🏺 Ancient clay pot
+💍 Mermaid's ring
+🪐 Mini planet
+☄️ Space rock
+🦖 T-rex footprint
+🐢 Turtle's lucky shell
+🦋 Glass butterfly
+🎩 Magician's top hat
+🪄 Wizard's wand
+🛸 Lost alien badge
+🍯 Pot of honey
+🧸 Brave little teddy
+🏆 Champion's trophy
+🎖️ Explorer's medal
+🔭 Pirate spyglass
+🪶 Phoenix feather
+🐙 Octopus ink
+❄️ Snowflake that never melts
+🔥 Dragon's ember
+🌋 Volcano pebble
+🍭 Giant swirly lollipop`;
+
+const S = Object.assign({
+  radius: 5, sound: true, vibe: true, parksOn: true, practice: false,
+  sizes: { short: [150, 400], medium: [400, 800], long: [800, 1400] },
+  homeRadius: 2000
+}, LS.get('settings', {}));
+const saveSettings = () => LS.set('settings', S);
+
+let home = LS.get('home', null);          // {lat,lon}
+let mapStore = null, G = null;            // compact map + loaded graph
+let hunt = LS.get('hunt', null);          // {target, size, startedAt, prize?}
+let chest = LS.get('chest', []);          // [{prize, at, walk, kind}]
+let prizes = LS.get('prizes', null) || DEFAULT_PRIZES.split('\n');
+let bag = LS.get('bag', []);              // shuffled indexes left
+
+/* ---------------- screens ---------------- */
+let current = null;
+function show(id) {
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  const prev = current; current = id;
+  if (id === 'hunt') onHuntEnter(); else if (prev === 'hunt') onHuntLeave();
+  if (id === 'parent') onParentEnter();
+  if (id === 'start') renderStart();
+  if (id === 'chest') renderChest();
+}
+
+/* ---------------- hold-to-press ---------------- */
+function holdButton(el, ms, fn) {
+  const fill = el.querySelector('.fill');
+  let t0 = 0, raf = 0;
+  const step = () => {
+    const p = Math.min(1, (performance.now() - t0) / ms);
+    if (fill) fill.style.width = (p * 100) + '%';
+    if (p >= 1) { stop(); fn(); return; }
+    raf = requestAnimationFrame(step);
+  };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; if (fill) fill.style.width = '0'; };
+  el.addEventListener('pointerdown', e => { e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, stop));
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+/* ---------------- location ---------------- */
+let fixes = [];          // recent raw fixes
+let pos = null;          // smoothed {lat,lon,acc,t}
+let gpsCourse = null;
+let watchId = null;
+let simPos = null;
+function startGps() {
+  if (watchId != null || !navigator.geolocation) return;
+  watchId = navigator.geolocation.watchPosition(onFix, err => {
+    setGpsChip(err.code === 1 ? 'GPS blocked' : 'No GPS', 'bad');
+    if (err.code === 1) $('#hint').textContent = 'Location is blocked. Allow location for this site in Chrome settings.';
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+}
+function stopGps() { if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; }
+// Average of the last ~3 s of fixes, weighted by accuracy and recency: smooths jitter without lagging much.
+function smooth() {
+  if (!fixes.length) return;
+  const now = Date.now(), last = fixes[fixes.length - 1];
+  const use = fixes.filter(f => now - f.t < 3000 && last.t - f.t < 3000);
+  if (use.length < 2) { pos = { lat: last.lat, lon: last.lon, acc: last.acc, t: last.t }; return; }
+  let w = 0, la = 0, lo = 0;
+  for (const f of use) { const k = (1 / (f.acc * f.acc)) * (1 - (last.t - f.t) / 4000); w += k; la += f.lat * k; lo += f.lon * k; }
+  pos = { lat: la / w, lon: lo / w, acc: last.acc, t: last.t };
+}
+function onFix(p) {
+  if (S.practice && simPos) return;
+  const c = p.coords;
+  if (c.heading != null && !isNaN(c.heading) && c.speed > 0.6) gpsCourse = c.heading;
+  addFix(c.latitude, c.longitude, c.accuracy);
+}
+function addFix(lat, lon, acc) {
+  const t = Date.now();
+  fixes.push({ lat, lon, acc: Math.max(acc, 1), t });
+  fixes = fixes.slice(-6);
+  smooth();
+  if (current === 'hunt') huntTick();
+  if (current === 'parent') updateParentMap();
+}
+
+/* ---------------- compass ---------------- */
+let heading = null, headingSrc = null, lastOrientT = 0;
+function screenAngle() { return (screen.orientation && screen.orientation.angle) || window.orientation || 0; }
+function onOrient(e, absoluteEvent) {
+  let h = null;
+  if (e.webkitCompassHeading != null) h = e.webkitCompassHeading + screenAngle();
+  else if ((absoluteEvent || e.absolute) && e.alpha != null) h = 360 - e.alpha + screenAngle();
+  if (h == null || isNaN(h)) return;
+  h = (h + 360) % 360;
+  if (heading == null) heading = h;
+  else { // low-pass on the circle
+    let d = ((h - heading + 540) % 360) - 180;
+    heading = (heading + d * 0.25 + 360) % 360;
+  }
+  headingSrc = 'compass'; lastOrientT = Date.now();
+}
+let absSeen = false, compassAsked = false;
+// Android Chrome: 'deviceorientationabsolute' (true north). iPhone: webkitCompassHeading on 'deviceorientation'.
+window.addEventListener('deviceorientationabsolute', e => { absSeen = true; onOrient(e, true); });
+window.addEventListener('deviceorientation', e => { if (!absSeen) onOrient(e, false); });
+// Some browsers (iPhone) need permission, asked from a tap.
+function startCompass() {
+  if (compassAsked) return;
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(() => { compassAsked = true; }).catch(() => {});
+    } else compassAsked = true;
+  } catch (e) {}
+}
+document.addEventListener('click', startCompass);
+function currentHeading() {
+  if (heading != null && Date.now() - lastOrientT < 3000) return { h: heading, src: 'compass' };
+  if (gpsCourse != null) return { h: gpsCourse, src: 'gps' };
+  return { h: null, src: null };
+}
+
+/* ---------------- sound / vibe / wake ---------------- */
+let actx = null, beepTimer = 0, wake = null;
+function audio() { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (actx && actx.state === 'suspended') actx.resume(); return actx; }
+function beep(freq, dur, vol) {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.value = freq; g.gain.value = vol || 0.15;
+  o.connect(g); g.connect(a.destination);
+  const t = a.currentTime; g.gain.setValueAtTime(vol || 0.15, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.start(t); o.stop(t + dur);
+}
+function fanfare() { if (!S.sound) return; [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, 0.25, 0.2), i * 140)); }
+let beepGap = null;
+function beepLoop() {
+  clearTimeout(beepTimer);
+  if (current !== 'hunt') return;
+  if (beepGap != null && S.sound) beep(880, 0.08, 0.15);
+  if (beepGap != null && S.vibe && navigator.vibrate && beepGap < 500) navigator.vibrate(40);
+  beepTimer = setTimeout(beepLoop, beepGap == null ? 800 : beepGap);
+}
+async function keepAwake() { try { if ('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && current === 'hunt') keepAwake(); });
+
+/* ---------------- map data ---------------- */
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+async function downloadMap() {
+  const st = $('#dlStatus');
+  const q = TH.overpassQuery(home.lat, home.lon, S.homeRadius + 300); // a little extra so routes near the edge connect
+  let json = null, lastErr = '';
+  for (const url of OVERPASS) {
+    st.className = 'status'; st.textContent = '⏳ Downloading from ' + new URL(url).host + '…';
+    try {
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 150000);
+      const r = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
+      clearTimeout(to);
+      if (!r.ok) { lastErr = 'server said ' + r.status; continue; }
+      json = await r.json();
+      if (json && json.elements) break;
+    } catch (e) { lastErr = e.name === 'AbortError' ? 'timed out' : e.message; }
+  }
+  if (!json) { st.className = 'status err'; st.textContent = '❌ Couldn\'t download (' + lastErr + '). Check your internet and try again.'; return false; }
+  st.textContent = '⚙️ Building walking map…';
+  await new Promise(r => setTimeout(r, 30));
+  const store = TH.buildMap(json, home, S.homeRadius);
+  if (store.edges.length < 30) { st.className = 'status err'; st.textContent = '❌ Hardly any paths found there. Is home in the right spot?'; return false; }
+  await IDB.set('map', store);
+  mapStore = store; G = TH.loadGraph(store);
+  const km = Math.round(totalLen(G) / 100) / 10;
+  st.className = 'status ok';
+  st.textContent = `✅ Got ${store.wayCount} streets & paths (${km} km to walk) and ${store.parks.length} park areas.`;
+  return true;
+}
+function totalLen(g) { let s = 0; for (let e = 0; e < g.m; e++) s += g.el[e]; return s; }
+async function loadMap() {
+  try { mapStore = await IDB.get('map'); } catch (e) { mapStore = null; }
+  if (mapStore && home) G = TH.loadGraph(mapStore);
+}
+
+/* ---------------- setup screen ---------------- */
+let setupMap = null, setupMarker = null, setupCircle = null;
+function initSetupMap() {
+  if (!window.L) { $('#setupMap').innerHTML = '<p class="small" style="padding:12px">Map needs internet.</p>'; return; }
+  if (setupMap) { setTimeout(() => setupMap.invalidateSize(), 50); return; }
+  setupMap = L.map('setupMap', { zoomControl: true }).setView(home ? [home.lat, home.lon] : [-33.8688, 151.2093], home ? 14 : 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(setupMap);
+  setupMap.on('click', e => setHome(e.latlng.lat, e.latlng.lng, 'map'));
+  if (home) drawSetupHome();
+}
+function drawSetupHome() {
+  if (!setupMap) return;
+  if (setupMarker) setupMarker.remove(); if (setupCircle) setupCircle.remove();
+  setupMarker = L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(setupMap);
+  setupCircle = L.circle([home.lat, home.lon], { radius: S.homeRadius, color: '#24406e', weight: 2, fillOpacity: 0.05 }).addTo(setupMap);
+  setupMap.fitBounds(setupCircle.getBounds(), { padding: [10, 10] });
+}
+function setHome(lat, lon, how) {
+  home = { lat, lon }; LS.set('home', home);
+  $('#homeStatus').innerHTML = `<span class="ok">✅ Home set${how === 'gps' ? ' from GPS' : ' from the map'}.</span> Tap the map to move it.`;
+  $('#download').disabled = false;
+  drawSetupHome();
+}
+function emojiIcon(em, size) {
+  size = size || 30;
+  return L.divIcon({ html: `<div style="font-size:${size}px;line-height:1;transform:translate(-50%,-50%);position:absolute">${em}</div>`, className: '', iconSize: [0, 0] });
+}
+$('#setHomeGps').onclick = () => {
+  $('#homeStatus').textContent = '⏳ Getting a good GPS fix…';
+  if (!navigator.geolocation) { $('#homeStatus').textContent = 'This browser has no GPS.'; return; }
+  let best = null, n = 0;
+  const id = navigator.geolocation.watchPosition(p => {
+    n++;
+    if (!best || p.coords.accuracy < best.coords.accuracy) best = p;
+    $('#homeStatus').textContent = `⏳ Accuracy ±${Math.round(best.coords.accuracy)} m…`;
+    if (best.coords.accuracy <= 12 || n >= 8) { navigator.geolocation.clearWatch(id); setHome(best.coords.latitude, best.coords.longitude, 'gps'); }
+  }, err => { navigator.geolocation.clearWatch(id); $('#homeStatus').innerHTML = '<span class="err">Couldn\'t get location (' + err.message + '). Tap your house on the map instead.</span>'; },
+  { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+};
+$('#download').onclick = async () => {
+  $('#download').disabled = true;
+  const ok = await downloadMap();
+  $('#download').disabled = false;
+  if (ok) { hunt = null; LS.set('hunt', null); $('#setupDone').style.display = 'block'; }
+};
+$('#setupDone').onclick = () => show('start');
+
+/* ---------------- start screen ---------------- */
+function renderStart() {
+  $('#chestCount').textContent = '💰 ' + chest.length;
+  $('#startStatus').textContent = '';
+}
+$$('.hunt-btn').forEach(b => b.onclick = () => beginHunt(b.dataset.size));
+$('#openChest').onclick = () => show('chest');
+holdButton($('#parentBtn'), 1200, () => show('parent'));
+
+function beginHunt(size) {
+  audio(); startCompass(); startGps();
+  hunt = { size, target: null, startedAt: Date.now() };
+  LS.set('hunt', hunt);
+  show('hunt');
+}
+
+/* ---------------- hunt ---------------- */
+let huntTimer = 0, distHist = [], arrowAngle = 0, lastTemp = '';
+function onHuntEnter() {
+  keepAwake(); startGps(); startCompass(); audio();
+  distHist = []; beepGap = null; beepLoop();
+  $('#hint').textContent = hunt && hunt.target ? '' : 'Finding where you are…';
+  clearInterval(huntTimer); huntTimer = setInterval(huntTick, 250);
+  huntTick();
+}
+function onHuntLeave() {
+  clearInterval(huntTimer); clearTimeout(beepTimer); beepGap = null;
+  try { wake && wake.release(); } catch (e) {} wake = null;
+}
+function setGpsChip(txt, cls) { const c = $('#gpsChip'); c.textContent = txt; c.className = 'gps ' + (cls || ''); }
+function sizeRange(size) { const r = S.sizes[size] || S.sizes.medium; return { minD: r[0], maxD: r[1] }; }
+
+function makeTarget(p) {
+  if (!G) return 'nomap';
+  const recent = chest.slice(-8).map(c => c.spot).filter(Boolean);
+  const { minD, maxD } = sizeRange(hunt.size);
+  let r = null;
+  // If nothing fits, widen the range a little and try again
+  for (const f of [1, 1.3, 1.7]) {
+    r = TH.placeTreasure(G, p, { minD: minD / f, maxD: maxD * f, home, homeRadius: S.homeRadius, avoid: recent, parkShare: S.parksOn ? 0.35 : 0 });
+    if (r && !r.error) break;
+    if (r && r.error === 'far') break;
+  }
+  if (!r || r.error) return r ? r.error : 'none';
+  hunt.target = { lat: r.lat, lon: r.lon, kind: r.kind, walk: Math.round(r.walk), park: r.parkName || '', bonus: r.radiusBonus };
+  hunt.bestDist = null;
+  LS.set('hunt', hunt);
+  return 'ok';
+}
+
+function huntTick() {
+  if (current !== 'hunt' || !hunt) return;
+  smooth();
+  const p = S.practice && simPos ? simPos : pos;
+  if (!p) { setGpsChip('GPS…', ''); return; }
+  if (S.practice && simPos) setGpsChip('🧪 practice', 'meh');
+  else setGpsChip(p.acc <= 8 ? `GPS ±${Math.round(p.acc)}m` : p.acc <= 20 ? `GPS ±${Math.round(p.acc)}m` : `GPS weak ±${Math.round(p.acc)}m`, p.acc <= 8 ? 'good' : p.acc <= 20 ? 'meh' : 'bad');
+
+  if (!hunt.target) {
+    if (p.acc > 35 && !(S.practice && simPos)) { $('#hint').textContent = 'Waiting for a better GPS signal… (step outside if you can)'; return; }
+    if (home && TH.dist(home.lat, home.lon, p.lat, p.lon) > S.homeRadius + 100) { $('#hint').textContent = '😕 You\'re outside the treasure area (more than 2 km from home).'; return; }
+    const res = makeTarget(p);
+    if (res !== 'ok') {
+      $('#hint').textContent = res === 'nomap' ? 'No map yet — a grown-up needs to download it.' :
+        res === 'far' ? '😕 Can\'t find a street or path near you. Walk to the nearest footpath.' :
+          '😕 Couldn\'t find a spot that far away from here. Try a different length.';
+      return;
+    }
+    $('#hint').textContent = '';
+    if (S.sound) beep(660, 0.15);
+  }
+
+  const t = hunt.target;
+  const d = TH.dist(p.lat, p.lon, t.lat, t.lon);
+  const findR = S.radius + (t.bonus || 0);
+
+  // distance text
+  $('#dist').innerHTML = d >= 1000 ? (d / 1000).toFixed(1) + '<small> km</small>' : Math.max(0, Math.round(d)) + '<small> m</small>';
+
+  // warmer / colder over the last ~8 s
+  const now = Date.now();
+  distHist.push({ d, t: now }); distHist = distHist.filter(x => now - x.t < 9000);
+  let temp = lastTemp;
+  if (distHist.length > 4 && now - distHist[0].t > 5000) {
+    const delta = distHist[0].d - d;
+    if (delta > 4) temp = '🔥 Getting warmer!'; else if (delta < -4) temp = '🧊 Getting colder…'; else temp = lastTemp || '';
+  }
+  if (d < 25) temp = '🔥🔥 Super hot!';
+  lastTemp = temp; $('#temp').textContent = temp;
+
+  // thermometer & background
+  const startD = Math.max(t.walk || 300, 60);
+  const frac = Math.max(0, Math.min(1, 1 - d / startD));
+  $('#therm div').style.width = (frac * 100) + '%';
+  const hue = 220 - 210 * frac; // blue -> red
+  $('#hunt').style.background = `linear-gradient(180deg, hsl(${hue},55%,22%), hsl(${hue},60%,32%))`;
+
+  // arrow
+  const hd = currentHeading();
+  const brg = TH.bearing(p.lat, p.lon, t.lat, t.lon);
+  const close = d < Math.max(12, findR + 6);
+  $('#closeMsg').style.display = close ? 'flex' : 'none';
+  const arrow = $('#arrow');
+  arrow.classList.toggle('faded', close || hd.h == null);
+  if (hd.h != null) {
+    const want = brg - hd.h;
+    let diff = ((want - arrowAngle) % 360 + 540) % 360 - 180;   // shortest turn, no spinning
+    arrowAngle += diff;
+    arrow.style.transform = `rotate(${arrowAngle}deg)`;
+  }
+  const cc = $('#compassChip');
+  if (hd.src === 'compass') { cc.textContent = '🧭 compass'; cc.className = 'gps good'; }
+  else if (hd.src === 'gps') { cc.textContent = '🧭 walking'; cc.className = 'gps meh'; }
+  else { cc.textContent = '🧭 no compass'; cc.className = 'gps bad'; }
+  if (!close && hd.h == null) $('#hint').textContent = 'Walk a few steps so the arrow can work out which way you\'re facing.';
+  else if (!close && hd.src === 'compass' && $('#hint').textContent.startsWith('Walk a few')) $('#hint').textContent = '';
+  if (!close && p.acc > 25 && !(S.practice && simPos)) $('#hint').textContent = 'GPS is fuzzy here — keep going, it\'ll catch up.';
+  if (!close && hd.h != null && !$('#hint').textContent) $('#hint').textContent = t.kind === 'park' ? '🌳 Remember: follow paths, footpaths & the park — not a straight line!' : 'Follow the footpaths — the arrow shows the way as the bird flies.';
+
+  // beeps get faster when close
+  beepGap = d < 60 ? Math.max(120, Math.min(1500, d * 25)) : null;
+
+  // found?
+  const accOk = (S.practice && simPos) || p.acc <= Math.max(20, findR * 2);
+  if (d <= findR && accOk) foundIt();
+}
+
+function drawPrize() {
+  if (!prizes.length) return '🎁 Mystery treasure';
+  bag = bag.filter(i => i < prizes.length);
+  if (!bag.length) { bag = prizes.map((_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } }
+  const i = bag.pop(); LS.set('bag', bag);
+  return prizes[i];
+}
+function splitPrize(s) {
+  const m = s.match(/^\s*(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*(.*)$/u);
+  return m ? { em: m[1], name: m[2] || 'Treasure' } : { em: '🎁', name: s.trim() };
+}
+function foundIt() {
+  if (!hunt || !hunt.target) return;
+  const prize = drawPrize();
+  const t = hunt.target;
+  const mins = Math.max(1, Math.round((Date.now() - hunt.startedAt) / 60000));
+  chest.push({ prize, at: Date.now(), walk: t.walk, kind: t.kind, mins, spot: { lat: t.lat, lon: t.lon } });
+  LS.set('chest', chest);
+  const lastSize = hunt.size;
+  hunt = { size: lastSize, target: null, done: true }; LS.set('hunt', null);
+  const pz = splitPrize(prize);
+  $('#prizeEm').textContent = pz.em; $('#prizeName').textContent = pz.name;
+  $('#foundMeta').textContent = `About ${t.walk} m of walking · ${mins} min${mins === 1 ? '' : 's'} · treasure #${chest.length}`;
+  if (navigator.vibrate) navigator.vibrate([100, 60, 100, 60, 300]);
+  show('found'); fanfare(); confetti();
+}
+holdButton($('#giveUpBtn'), 1200, () => { if (hunt) { hunt.target = null; hunt.startedAt = Date.now(); LS.set('hunt', hunt); distHist = []; lastTemp = ''; $('#hint').textContent = 'Finding a new spot…'; huntTick(); } });
+holdButton($('#huntParentBtn'), 1200, () => show('parent'));
+$('#againBtn').onclick = () => beginHunt(hunt ? hunt.size : 'medium');
+$('#homeBtn').onclick = () => { hunt = null; show('start'); };
+
+/* ---------------- confetti ---------------- */
+function confetti() {
+  const c = $('#confetti'), x = c.getContext('2d');
+  c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; x.scale(devicePixelRatio, devicePixelRatio);
+  const cols = ['#e4572e', '#f2b632', '#3aa772', '#24406e', '#ffffff', '#b04fd1'];
+  const ps = Array.from({ length: 160 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -14 - 4, r: Math.random() * 6 + 4, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, va: (Math.random() - .5) * .4 }));
+  let f = 0;
+  (function loop() {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of ps) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); }
+    if (++f < 200 && current === 'found') requestAnimationFrame(loop); else x.clearRect(0, 0, innerWidth, innerHeight);
+  })();
+}
+
+/* ---------------- chest ---------------- */
+function renderChest() {
+  const grid = $('#chestGrid'), list = $('#chestList');
+  if (!chest.length) { grid.innerHTML = ''; list.innerHTML = '<p>No treasure yet. Go find some! 🏴‍☠️</p>'; return; }
+  grid.innerHTML = chest.slice().reverse().map(c => `<div>${splitPrize(c.prize).em}</div>`).join('');
+  list.innerHTML = chest.slice().reverse().map(c => {
+    const pz = splitPrize(c.prize);
+    const d = new Date(c.at);
+    return `<div class="find"><div class="em">${pz.em}</div><div><b>${esc(pz.name)}</b><span class="small">${d.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })} · ${c.walk} m${c.kind === 'park' ? ' · in a park' : ''}</span></div></div>`;
+  }).join('');
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+$('#chestBack').onclick = () => show('start');
+
+/* ---------------- parent ---------------- */
+let pMap = null, pLayers = {}, peek = false;
+function onParentEnter() {
+  startGps();
+  $('#radius').value = S.radius; $('#sound').checked = S.sound; $('#vibe').checked = S.vibe;
+  $('#parksOn').checked = S.parksOn; $('#practice').checked = S.practice;
+  $('#szShort').value = S.sizes.short.join('-'); $('#szMedium').value = S.sizes.medium.join('-'); $('#szLong').value = S.sizes.long.join('-');
+  $('#prizes').value = prizes.join('\n'); $('#prizeCount').textContent = prizes.length + ' prizes';
+  peek = false; $('#peekBtn').textContent = '👀 Show treasure';
+  $('#foundOverride').disabled = !(hunt && hunt.target);
+  const age = mapStore ? Math.round((Date.now() - mapStore.fetchedAt) / 86400000) : null;
+  $('#mapInfo').textContent = mapStore ? `Map downloaded ${age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago'}: ${mapStore.wayCount} streets & paths, ${mapStore.parks.length} park areas. Version ${VERSION}.` : 'No map downloaded.';
+  if (!window.L) { $('#map').innerHTML = '<p class="small" style="padding:12px">Map view needs internet.</p>'; return; }
+  if (!pMap) {
+    pMap = L.map('map');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(pMap);
+    pMap.on('click', e => {
+      if (!S.practice) return;
+      simPos = { lat: e.latlng.lat, lon: e.latlng.lng, acc: 3, t: Date.now() };
+      updateParentMap();
+    });
+  }
+  setTimeout(() => { pMap.invalidateSize(); updateParentMap(true); }, 60);
+}
+function updateParentMap(fit) {
+  if (!pMap) return;
+  Object.values(pLayers).forEach(l => l.remove()); pLayers = {};
+  if (home) {
+    pLayers.home = L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(pMap);
+    pLayers.circle = L.circle([home.lat, home.lon], { radius: S.homeRadius, color: '#24406e', weight: 2, fillOpacity: 0.04 }).addTo(pMap);
+  }
+  const p = S.practice && simPos ? simPos : pos;
+  if (p) pLayers.me = L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 3, fillColor: '#2a7de1', fillOpacity: 1 }).addTo(pMap);
+  if (p && !(S.practice && simPos)) pLayers.acc = L.circle([p.lat, p.lon], { radius: p.acc, color: '#2a7de1', weight: 1, fillOpacity: .1 }).addTo(pMap);
+  if (peek && hunt && hunt.target) {
+    const t = hunt.target;
+    pLayers.t = L.marker([t.lat, t.lon], { icon: emojiIcon('❌', 26) }).addTo(pMap);
+    pLayers.tr = L.circle([t.lat, t.lon], { radius: S.radius + (t.bonus || 0), color: '#e4572e', weight: 2, fillOpacity: .15 }).addTo(pMap);
+  }
+  if (fit) {
+    if (peek && hunt && hunt.target && p) pMap.fitBounds(L.latLngBounds([[p.lat, p.lon], [hunt.target.lat, hunt.target.lon]]).pad(0.3));
+    else if (p) pMap.setView([p.lat, p.lon], 16);
+    else if (home) pMap.fitBounds(pLayers.circle.getBounds());
+    else pMap.setView([-33.8688, 151.2093], 11);
+  }
+}
+$('#peekBtn').onclick = () => {
+  if (!(hunt && hunt.target)) { $('#peekBtn').textContent = 'No treasure yet'; return; }
+  peek = !peek; $('#peekBtn').textContent = peek ? '🙈 Hide treasure' : '👀 Show treasure';
+  updateParentMap(true);
+};
+$('#foundOverride').onclick = () => { if (hunt && hunt.target) foundIt(); };
+$('#radius').onchange = e => { S.radius = Math.max(2, Math.min(30, +e.target.value || 5)); saveSettings(); };
+['sound', 'vibe', 'parksOn', 'practice'].forEach(k => $('#' + k).onchange = e => { S[k] = e.target.checked; if (k === 'practice' && !S[k]) simPos = null; saveSettings(); updateParentMap(); });
+[['szShort', 'short'], ['szMedium', 'medium'], ['szLong', 'long']].forEach(([id, k]) => $('#' + id).onchange = e => {
+  const m = e.target.value.match(/(\d+)\s*[-–]\s*(\d+)/);
+  if (m && +m[2] > +m[1]) { S.sizes[k] = [+m[1], +m[2]]; saveSettings(); } else e.target.value = S.sizes[k].join('-');
+});
+$('#savePrizes').onclick = () => {
+  const list = $('#prizes').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!list.length) { $('#prizeCount').textContent = 'Need at least one!'; return; }
+  prizes = list; LS.set('prizes', prizes); bag = []; LS.set('bag', bag);
+  $('#prizeCount').textContent = '✅ Saved ' + prizes.length + ' prizes';
+};
+$('#redoSetup').onclick = () => { show('setup'); initSetupMap(); if (home) { $('#download').disabled = false; } };
+$('#clearChest').innerHTML = '🧹 Empty treasure chest (hold)<span class="fill"></span>'; $('#clearChest').classList.add('hold');
+holdButton($('#clearChest'), 1500, () => { chest = []; LS.set('chest', chest); $('#clearChest').firstChild.textContent = '✅ Emptied '; });
+$('#parentBack').onclick = () => show(hunt && hunt.target ? 'hunt' : 'start');
+
+// Practice mode: simulated position feeds the hunt too
+setInterval(() => { if (S.practice && simPos && current === 'hunt') huntTick(); }, 500);
+
+/* ---------------- boot ---------------- */
+(async function boot() {
+  $('#radiusLbl').textContent = (S.homeRadius / 1000) + ' km';
+  await loadMap();
+  if (!home || !G) { show('setup'); initSetupMap(); if (home) $('#download').disabled = false; return; }
+  if (hunt && hunt.target) { show('hunt'); } else { hunt = null; show('start'); }
+})();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
