@@ -637,15 +637,15 @@
     const out = [];
     if (typeof card.s.Legs === 'number' && (card.cat === 'spiders' || card.cat === 'insects' || card.s.Legs === 0)) {
       const opts = [0, 2, 4, 6, 8, 10].filter(n => n !== card.s.Legs).sort(() => Math.random() - 0.5).slice(0, 3);
-      out.push([`How many legs does ${an(card.name)} have?`, String(card.s.Legs), ...opts.map(String)]);
+      out.push(Object.assign([`How many legs does ${an(card.name)} have?`, String(card.s.Legs), ...opts.map(String)], { lvl: 1 }));
     }
     if (card.cat === 'space' && card.s['From Sun']) {
       const all = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'].filter(x => x !== card.s['From Sun']).sort(() => Math.random() - 0.5).slice(0, 3);
-      out.push([`Where is ${card.name} in order from the Sun?`, card.s['From Sun'], ...all]);
+      out.push(Object.assign([`Where is ${card.name} in order from the Sun?`, card.s['From Sun'], ...all], { lvl: 3 }));
     }
     if (card.cat === 'spiders' || card.cat === 'insects') {
       const right = card.cat === 'spiders' ? 'A spider' : 'An insect';
-      if (!/spider/i.test(card.name)) out.push([`Is ${an(card.name)} a spider or an insect?`, right, right === 'A spider' ? 'An insect' : 'A spider', 'A fish']);
+      if (!/spider/i.test(card.name)) out.push(Object.assign([`Is ${an(card.name)} a spider or an insect?`, right, right === 'A spider' ? 'An insect' : 'A spider', 'A fish'], { lvl: 1 }));
     }
     // Where it lives / what it eats, with wrong answers taken from other cards
     const pick3 = (field, ok) => {
@@ -660,11 +660,11 @@
     const L = labels(card.cat);
     if (card.ea) {
       const w = card.cat === 'space' ? pick3('ea', o => o.cat === 'space') : pick3('ea', o => o.cat !== card.cat && o.cat !== 'space');
-      if (w.length === 3) out.push([L.eaQ(card.name), card.ea, ...w]);
+      if (w.length === 3) out.push(Object.assign([L.eaQ(card.name), card.ea, ...w], { lvl: card.cat === 'space' ? 3 : 2 }));
     }
     if (card.lv && card.cat !== 'space') {
       const w = pick3('lv', o => o.cat !== card.cat && o.cat !== 'space' && o.cat !== 'dinos');
-      if (w.length === 3) out.push([L.lvQ(card.name), card.lv, ...w]);
+      if (w.length === 3) out.push(Object.assign([L.lvQ(card.name), card.lv, ...w], { lvl: 3 }));
     }
     return out;
   }

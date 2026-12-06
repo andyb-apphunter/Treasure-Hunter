@@ -1,4 +1,4 @@
-// Treasure Hunter engine: map download, walkable graph, treasure placement, geo maths.
+// Card Hunter engine v4: map download, walkable graph, treasure placement, geo maths.
 // Works in the browser (window.TH) and in Node (module.exports) for testing.
 (function (root) {
   'use strict';
@@ -37,7 +37,8 @@
     const access = tags.access, foot = tags.foot;
     const footOk = foot === 'yes' || foot === 'designated' || foot === 'permissive';
     if (foot === 'no' || foot === 'private') return 0;
-    if ((access === 'private' || access === 'no' || access === 'customers') && !footOk) return 0;
+    if (['private', 'no', 'customers', 'permit', 'military', 'agricultural', 'forestry', 'delivery'].includes(access) && !footOk) return 0;
+    if (tags.indoor === 'yes' || tags.level && tags.level !== '0') return 0;   // inside buildings / car parks
     if (hw === 'service' && (tags.service === 'driveway' || tags.service === 'drive-through')) return 0;
     if (tags.area === 'yes' && hw !== 'pedestrian') return 0;
     if (!PLACEABLE.has(hw)) return 1;                       // walk along it, never hide treasure on it
@@ -198,40 +199,64 @@ out skel qt;
     return inside;
   }
 
-  // Pick a treasure spot reachable by walking from `start` with a walking distance in [minD, maxD].
-  // Returns { lat, lon, walk, crow, kind: 'path'|'street'|'park', parkName, radiusBonus } or null.
+  // Pick a card spot reachable on foot from `start`, walking distance in [minD, maxD].
+  // opts.inArea(lat, lon): only spots inside the hunting area.
+  // opts.towards {lat, lon}: "heading home" - the spot must be on (or close to) the way there.
+  // Returns { lat, lon, walk, crow, toGo, kind: 'path'|'street'|'park', parkName, radiusBonus } or { error }.
   function placeTreasure(g, start, opts, rng) {
     rng = rng || Math.random;
-    const { minD, maxD, home, homeRadius = 2000, avoid = [] } = opts;
+    const { home, homeRadius = 2000, avoid = [] } = opts;
+    let { minD, maxD } = opts;
+    const inArea = opts.inArea || ((la, lo) => !home || dist(home.lat, home.lon, la, lo) <= homeRadius - 20);
     const near = nearestNode(g, start.lat, start.lon);
     if (near.i < 0 || near.d > 150) return { error: 'far' };
-    const d = dijkstra(g, near.i, maxD + 50);
     const startOffset = near.d;
+
+    // Heading home: walking distances from both ends of the trip
+    let d, dT = null, tOff = 0, Dgoal = 0, detour = Infinity, finalLeg = false;
+    if (opts.towards) {
+      const tn = nearestNode(g, opts.towards.lat, opts.towards.lon);
+      if (tn.i < 0 || tn.d > 200) return { error: 'noroute' };
+      d = dijkstra(g, near.i, 40000);
+      Dgoal = d[tn.i] + startOffset + tn.d;
+      if (!(Dgoal < Infinity)) return { error: 'noroute' };
+      if (Dgoal < 80) return { error: 'home' };
+      dT = dijkstra(g, tn.i, Dgoal + 300); tOff = tn.d;
+      detour = Dgoal * 1.15 + 40;                       // no more than ~15% longer than going straight home
+      if (Dgoal <= maxD + 60) { finalLeg = true; minD = Math.max(40, Dgoal - 70); maxD = Dgoal + 20; }
+    } else d = dijkstra(g, near.i, maxD + 50);
+
     const okPoint = (la, lo) => {
-      if (home && dist(home.lat, home.lon, la, lo) > homeRadius - 20) return false;
+      if (!inArea(la, lo)) return false;
       if (dist(start.lat, start.lon, la, lo) < Math.max(40, minD * 0.4)) return false; // arrow must be meaningful
       for (const a of avoid) if (dist(a.lat, a.lon, la, lo) < 60) return false;
       return true;
     };
 
-    // Edge candidates, weighted by length (paths weighted x3 — nicer, and you walk on them not beside them)
+    // Edge candidates, weighted by length (footpaths x3: nicer, and you walk on them, not beside them)
     const cand = [];
     let total = 0;
     for (let e = 0; e < g.m; e++) {
       const k = g.ek[e];
       if (k < 2) continue;
-      const da = d[g.ea[e]], db = d[g.eb[e]];
+      const a = g.ea[e], b = g.eb[e], da = d[a], db = d[b];
       if (!(da < Infinity) && !(db < Infinity)) continue;
       const lo = Math.min(da, db), hi = Math.min(Math.max(da, db), lo + g.el[e]);
       if (hi + startOffset < minD || lo + startOffset > maxD) continue;
+      if (dT) {
+        const via = Math.min(da + dT[a], db + dT[b]) + startOffset + tOff;
+        if (!(via <= detour + g.el[e])) continue;
+        if (finalLeg && Math.min(dT[a], dT[b]) + tOff > 60 + g.el[e]) continue;
+      }
       const w = g.el[e] * (k === 3 ? 3 : 1);
       total += w;
       cand.push(e, total);
     }
 
-    // Park candidates: parks with a reached node near their edge
+    // Park candidates (only when allowed, and never when heading home)
+    const parkShare = dT ? 0 : (opts.parkShare == null ? 0.35 : opts.parkShare);
     const parkCands = [];
-    for (const p of g.parks) {
+    if (parkShare > 0) for (const p of g.parks) {
       const cLat = (p.minLat + p.maxLat) / 2, cLon = (p.minLon + p.maxLon) / 2;
       const span = dist(p.minLat, p.minLon, p.maxLat, p.maxLon);
       if (span < 25) continue;
@@ -241,6 +266,34 @@ out skel qt;
       if (approx > maxD + span / 2 || approx + span / 2 < minD) continue;
       parkCands.push(p);
     }
+
+    // Open zones drawn by a grown-up: cards can go anywhere inside, not just near a path
+    const zoneCands = [];
+    if (!dT && opts.openZones) for (const z of opts.openZones) {
+      if (!z.pts || z.pts.length < 3) continue;
+      let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+      for (const [a, b] of z.pts) { minLat = Math.min(minLat, a); maxLat = Math.max(maxLat, a); minLon = Math.min(minLon, b); maxLon = Math.max(maxLon, b); }
+      const span = dist(minLat, minLon, maxLat, maxLon);
+      const nn = nearestNode(g, (minLat + maxLat) / 2, (minLon + maxLon) / 2, d);
+      if (nn.i < 0) continue;
+      const approx = d[nn.i] + startOffset + nn.d;
+      if (approx > maxD + span || approx + span < minD) continue;
+      zoneCands.push({ name: z.name || '', pts: z.pts, minLat, maxLat, minLon, maxLon });
+    }
+    const zoneShare = zoneCands.length ? (opts.zoneShare == null ? 0.4 : opts.zoneShare) : 0;
+    const tryZone = () => {
+      const z = zoneCands[Math.floor(rng() * zoneCands.length)];
+      for (let k = 0; k < 25; k++) {
+        const la = z.minLat + rng() * (z.maxLat - z.minLat), lo = z.minLon + rng() * (z.maxLon - z.minLon);
+        if (!inPoly(la, lo, z.pts)) continue;
+        const nn = nearestNode(g, la, lo, d);
+        if (nn.i < 0 || nn.d > 400) continue;
+        const walk = d[nn.i] + nn.d + startOffset;     // along the paths, then across the open ground
+        if (walk < minD || walk > maxD || !okPoint(la, lo)) continue;
+        return { lat: la, lon: lo, walk, toGo: null, kind: 'zone', parkName: z.name, radiusBonus: 0 };
+      }
+      return null;
+    };
 
     const tryEdge = () => {
       if (!cand.length) return null;
@@ -253,8 +306,15 @@ out skel qt;
       const la = g.lat[a] + (g.lat[b] - g.lat[a]) * t, lo2 = g.lon[a] + (g.lon[b] - g.lon[a]) * t;
       const walk = Math.min(d[a] + t * g.el[e], d[b] + (1 - t) * g.el[e]) + startOffset;
       if (walk < minD || walk > maxD || !okPoint(la, lo2)) return null;
+      let toGo = null;
+      if (dT) {
+        toGo = Math.min(dT[a] + t * g.el[e], dT[b] + (1 - t) * g.el[e]) + tOff;
+        if (walk + toGo > detour) return null;
+        if (!finalLeg && Dgoal - toGo < 0.6 * walk) return null;   // must really get closer to home
+        if (finalLeg && toGo > 60) return null;
+      }
       const kind = g.ek[e] === 3 ? 'path' : 'street';
-      return { lat: la, lon: lo2, walk, kind, radiusBonus: kind === 'street' ? 4 : 0 };
+      return { lat: la, lon: lo2, walk, toGo, kind, radiusBonus: kind === 'street' ? 4 : 0 };
     };
     const tryPark = () => {
       if (!parkCands.length) return null;
@@ -263,26 +323,27 @@ out skel qt;
         const la = p.minLat + rng() * (p.maxLat - p.minLat), lo = p.minLon + rng() * (p.maxLon - p.minLon);
         if (!inPoly(la, lo, p.pts)) continue;
         const nn = nearestNode(g, la, lo, d);
-        if (nn.i < 0 || nn.d > 70) continue;           // keep it close to a way in
+        if (nn.i < 0 || nn.d > 40) continue;           // keep it close to a path in
         const walk = d[nn.i] + nn.d + startOffset;
         if (walk < minD || walk > maxD || !okPoint(la, lo)) continue;
-        return { lat: la, lon: lo, walk, kind: 'park', parkName: p.name, radiusBonus: 0 };
+        return { lat: la, lon: lo, walk, toGo: null, kind: 'park', parkName: p.name, radiusBonus: 0 };
       }
       return null;
     };
 
-    const parkShare = opts.parkShare == null ? 0.35 : opts.parkShare;
-    for (let attempt = 0; attempt < 400; attempt++) {
-      const r = (parkCands.length && rng() < parkShare) ? tryPark() : tryEdge();
+    for (let attempt = 0; attempt < 500; attempt++) {
+      const x = rng();
+      const r = (zoneShare && x < zoneShare) ? tryZone() : (parkCands.length && rng() < parkShare) ? tryPark() : tryEdge();
       if (r) {
         r.crow = dist(start.lat, start.lon, r.lat, r.lon);
+        r.finalLeg = finalLeg;
         return r;
       }
     }
     return { error: 'none' };
   }
 
-  const TH = { dist, bearing, wayKind, isPark, overpassQuery, buildMap, loadGraph, nearestNode, dijkstra, placeTreasure, inPoly };
+  const TH = { VERSION: 4, dist, bearing, wayKind, isPark, overpassQuery, buildMap, loadGraph, nearestNode, dijkstra, placeTreasure, inPoly };
   if (typeof module !== 'undefined' && module.exports) module.exports = TH;
   else root.TH = TH;
 })(typeof window !== 'undefined' ? window : globalThis);

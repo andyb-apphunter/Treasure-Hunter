@@ -173,6 +173,108 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
 .seg button.on{background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .vtx{width:22px;height:22px;border-radius:99px;background:#e4572e;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);position:absolute}
 .legend span{margin-right:12px;font-size:13px}
+
+/* ===== Grown-ups: clean "settings app" look ===== */
+.pro{background:#f2f3f7;color:#1c1f26;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;user-select:text;-webkit-user-select:text}
+.pro *{letter-spacing:normal}
+.pro .appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #e3e6ec}
+.pro .appbar h1{font-size:17px;font-weight:650;margin:0;flex:1;text-align:center}
+.pro .appbar .side{min-width:76px;display:flex}
+.pro .appbar .side.r{justify-content:flex-end}
+.pro .linkbtn{background:none;box-shadow:none;color:#2563eb;font-size:16px;font-weight:500;padding:6px 4px;border-radius:8px}
+.pro .linkbtn:active{transform:none;background:#e8eefc;box-shadow:none}
+.pro .ver{font-size:12px;color:#8a909c;font-weight:500}
+.pro .pwrap{max-width:620px;margin:0 auto;padding:8px 16px 40px;width:100%}
+.pro .sect{margin-top:22px}
+.pro .sect-h{font-size:12.5px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;margin:0 4px 7px}
+.pro .sect-f{font-size:12.5px;color:#6b7280;margin:7px 4px 0;line-height:1.45}
+.pro .group{background:#fff;border:1px solid #e3e6ec;border-radius:14px;overflow:hidden}
+.pro .prow{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px;border-top:1px solid #eef0f4}
+.pro .prow:first-child{border-top:0}
+.pro .pic{flex:0 0 30px;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+.pro .pt{flex:1;min-width:0;font-size:15px;line-height:1.3}
+.pro .pt b{font-weight:550;display:block}
+.pro .pt small{display:block;color:#6b7280;font-size:12.5px;margin-top:2px;line-height:1.4}
+.pro .pv{color:#6b7280;font-size:14px;text-align:right}
+.pro .chev{color:#b6bcc8;font-size:20px;line-height:1}
+.pro .tap{cursor:pointer}
+.pro .tap:active{background:#f5f7fb}
+.pro button.pbtn{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;padding:10px 14px;min-height:42px;box-shadow:none;background:#2563eb;color:#fff;border:1px solid #2563eb}
+.pro button.pbtn:active{transform:none;filter:brightness(.95)}
+.pro button.pbtn.sec{background:#fff;color:#1c1f26;border:1px solid #d5d9e1}
+.pro button.pbtn.green{background:#16a34a;border-color:#16a34a}
+.pro button.pbtn.danger{background:#fff;color:#dc2626;border:1px solid #f3c4c4}
+.pro button.pbtn.dangerfill{background:#dc2626;border-color:#dc2626}
+.pro button.pbtn.sm{font-size:13.5px;min-height:34px;padding:6px 11px}
+.pro .bar{margin:0;height:auto;border-radius:0;background:none;overflow:visible}
+.pro .btnrow{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #eef0f4;flex-wrap:wrap}
+.pro .btnrow>*{flex:1}
+.pro input.sw{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:#d5d9e1;position:relative;flex:0 0 auto;cursor:pointer;transition:background .2s;margin:0}
+.pro input.sw::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.pro input.sw:checked{background:#16a34a}
+.pro input.sw:checked::after{transform:translateX(18px)}
+.pro input[type=number],.pro input[type=text],.pro select{font-family:inherit;font-size:15px;border:1px solid #d5d9e1;border-radius:9px;padding:8px 10px;background:#fff;color:#1c1f26;width:auto}
+.pro input.num{width:72px;text-align:right}
+.pro .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pro .sizes label{font-size:11.5px;font-weight:600;color:#6b7280;margin:0 0 3px;display:block;text-transform:uppercase;letter-spacing:.03em}
+.pro .sizes input{width:100%;text-align:center}
+.pro .mapwrap{padding:12px 12px 0}
+.pro #map{height:280px;border-radius:10px;border:1px solid #e3e6ec}
+.pro .legend2{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.pro .chip2{font-size:12px;color:#374151;background:#f3f4f6;border-radius:99px;padding:4px 9px;display:inline-flex;align-items:center;gap:5px}
+.pro .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pro .note{font-size:13px;line-height:1.5;color:#374151;padding:0 14px 12px}
+.pro .note:empty{display:none}
+.pro .pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;background:#eef2ff;color:#3730a3}
+.pro .pill.ok{background:#dcfce7;color:#166534}
+.pro .pill.warn{background:#fef3c7;color:#92400e}
+.pro .pill.bad{background:#fee2e2;color:#991b1b}
+.pro .ok{color:#166534}.pro .err{color:#b91c1c}
+.pro details summary{cursor:pointer;list-style:none}
+.pro details summary::-webkit-details-marker{display:none}
+.pro details[open] .chev{transform:rotate(90deg)}
+.pro .foot{text-align:center;color:#8a909c;font-size:12px;margin:26px 0 10px;line-height:1.6}
+.pro .av30{font-size:22px;width:36px;height:36px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+/* editors (area + zones) */
+.pro.editor{display:none;flex-direction:column}
+.pro.editor.on{display:flex}
+.pro .edmap{flex:1;min-height:280px;z-index:0}
+.pro .sheet{background:#fff;border-top:1px solid #e3e6ec;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.pro .seg2{display:flex;background:#eef0f4;border-radius:10px;padding:3px;gap:3px}
+.pro .seg2 button{flex:1;background:transparent;color:#374151;box-shadow:none;font-size:14px;font-weight:600;padding:8px;border-radius:8px;min-height:0;border:0}
+.pro .seg2 button.on{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.pro .seg2 button:active{transform:none}
+.pro .hint{font-size:13px;color:#6b7280;line-height:1.45}
+.pro input[type=range]{accent-color:#2563eb}
+#modalBox.pro{border-radius:16px;padding:18px}
+#modalBox.pro h2{font-size:18px;font-weight:650}
+#modalBox.pro label{font-size:13px;font-weight:600;color:#374151}
+#modalBox.pro input[type=text],#modalBox.pro input[type=number]{width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid #d5d9e1}
+#modalBox.pro button{font-family:inherit;font-size:15px;font-weight:600;border-radius:10px;box-shadow:none;padding:11px 14px}
+#modalBox.pro button.ghost{border:1px solid #d5d9e1;color:#1c1f26;background:#fff}
+#modalBox.pro button.green{background:#16a34a}
+#modalBox.pro button.red{background:#dc2626}
+#modalBox.pro .avgrid button{padding:6px 0;font-size:26px;background:#f8f9fb;border:2px solid transparent}
+#modalBox.pro .avgrid button.on{border-color:#16a34a;background:#ecfdf3}
+.pro.screen{padding-top:0}
+
+/* passcode pad */
+#modalBox.pin{background:#fff;border-radius:20px;padding:22px 20px;max-width:340px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c1f26;text-align:center;gap:14px}
+.pin h2{font-size:19px;font-weight:650;margin:0}
+.pin .why{font-size:14px;color:#6b7280;margin:-6px 0 0;min-height:18px}
+.pin .dots{display:flex;justify-content:center;gap:16px;margin:6px 0}
+.pin .dots span{width:16px;height:16px;border-radius:50%;border:2px solid #9ca3af}
+.pin .dots span.f{background:#1c1f26;border-color:#1c1f26}
+.pin .dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pin .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pin .keys button{font-family:inherit;font-size:26px;font-weight:500;background:#f3f4f6;color:#1c1f26;box-shadow:none;border-radius:50%;aspect-ratio:1;max-width:76px;width:100%;margin:0 auto;padding:0}
+.pin .keys button:active{background:#e5e7eb;transform:none}
+.pin .keys button.fn{background:transparent;font-size:15px;color:#2563eb}
+.pin .msg{font-size:13.5px;min-height:18px;color:#b91c1c}
+.pin .lnk{background:none;box-shadow:none;color:#2563eb;font-size:14px;font-weight:500;padding:4px}
+.pin input{font-family:inherit;font-size:18px;text-align:center;border:1px solid #d5d9e1;border-radius:10px;padding:10px;width:100%}
+.lockb{font-size:.8em;margin-left:4px;opacity:.85}
 </style>
 </head>
 <body>
@@ -206,19 +308,32 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
 </section>
 
 <!-- ============ AREA EDITOR ============ -->
-<section id="area" class="screen">
-  <div id="areaMap"></div>
-  <div id="areaPanel">
-    <div class="seg"><button data-mode="circle">⭕ Circle</button><button data-mode="poly">✏️ Draw my own</button></div>
+<section id="area" class="pro editor screen">
+  <div class="appbar"><div class="side"><button class="linkbtn" id="areaCancel">Cancel</button></div><h1>Hunting boundary</h1><div class="side r"><button class="linkbtn" id="areaSave" style="font-weight:650">Save</button></div></div>
+  <div id="areaMap" class="edmap"></div>
+  <div class="sheet">
+    <div class="seg2" id="areaSeg"><button data-mode="circle">Circle around home</button><button data-mode="poly">Draw a shape</button></div>
     <div id="circlePanel">
-      <div class="areaRow"><input type="range" id="areaSlider" min="500" max="5000" step="250"><b id="areaSliderLbl">2 km</b></div>
+      <div class="areaRow" style="margin:0"><input type="range" id="areaSlider" min="500" max="5000" step="250" style="flex:1"><b id="areaSliderLbl" style="min-width:64px;text-align:right;font-size:16px">2 km</b></div>
     </div>
     <div id="polyPanel" style="display:none">
-      <p class="small" id="polyHelp">Tap the map to put corners around the area. Drag a red dot to move it.</p>
-      <div class="row" style="margin-top:8px"><button class="ghost sm" id="polyUndo">↩️ Undo</button><button class="ghost sm" id="polyClear">🗑️ Clear</button></div>
+      <p class="hint" id="polyHelp">Tap the map to place corners around the area. Drag a red dot to move it.</p>
+      <div class="row" style="margin-top:8px"><button class="pbtn sec sm" id="polyUndo">Undo last corner</button><button class="pbtn danger sm" id="polyClear">Clear</button></div>
     </div>
-    <p id="areaMsg" class="status small"></p>
-    <div class="row"><button class="ghost" id="areaCancel">Cancel</button><button class="green" id="areaSave">✅ Save area</button></div>
+    <p id="areaMsg" class="hint"></p>
+  </div>
+</section>
+
+<!-- ============ ZONE EDITOR ============ -->
+<section id="zoneEd" class="pro editor screen">
+  <div class="appbar"><div class="side"><button class="linkbtn" id="zCancel">Cancel</button></div><h1 id="zTitle">Zone</h1><div class="side r"><button class="linkbtn" id="zSave" style="font-weight:650">Save</button></div></div>
+  <div id="zoneMap" class="edmap"></div>
+  <div class="sheet">
+    <div class="seg2" id="zSeg"><button data-zt="open">✅ Open zone</button><button data-zt="nogo">🚫 No-go zone</button></div>
+    <p class="hint" id="zTypeHelp"></p>
+    <input type="text" id="zName" maxlength="30" placeholder="Name, e.g. Oval at Smith Park" style="width:100%">
+    <div class="row"><button class="pbtn sec sm" id="zUndo">Undo last corner</button><button class="pbtn sec sm" id="zClear">Clear</button><button class="pbtn danger sm" id="zDelete">Delete zone</button></div>
+    <p class="hint" id="zMsg"></p>
   </div>
 </section>
 
@@ -226,21 +341,25 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
 <section id="start" class="screen parch">
   <div class="topbar">
     <span class="pill">🃏 Card Hunter</span>
-    <button class="ghost hold sm" id="parentBtn" style="font-size:14px;padding:8px 12px">🔒 Grown-ups (hold)<span class="fill"></span></button>
+    <button class="ghost sm" id="parentBtn" style="font-size:14px;padding:8px 12px">🔒 Grown-ups</button>
   </div>
   <div class="wrap">
+    <div id="engineWarn"></div>
     <div id="resumeBox"></div>
     <div class="cardbox" style="text-align:center">
       <h2>Who's hunting?</h2>
       <p class="small" style="margin-bottom:10px">Tap everyone who's coming. Each person gets a card.</p>
       <div class="chips" id="playerChips"></div>
     </div>
+    <div class="seg" id="modeSeg"><button data-m="walk">🚶 Walking</button><button data-m="bike">🚲 Riding</button></div>
+    <label class="toggle cardbox" style="padding:10px 14px;margin:0;font-weight:800"><span id="homewardLbl">🏠 Put the card on the way home</span><input type="checkbox" id="homeward"></label>
     <div id="huntBtns" style="display:flex;flex-direction:column;gap:12px">
-      <button class="hunt-btn green" data-size="short"><span class="em">🐢</span><span>Short hunt<small>A quick little walk</small></span></button>
-      <button class="hunt-btn gold" data-size="medium"><span class="em">🐇</span><span>Medium hunt<small>A bit further</small></span></button>
-      <button class="hunt-btn red" data-size="long"><span class="em">🦅</span><span>Long hunt<small>A big adventure</small></span></button>
+      <button class="hunt-btn green" data-size="short"><span class="em">🐢</span><span>Short hunt<small class="szlbl"></small></span></button>
+      <button class="hunt-btn gold" data-size="medium"><span class="em">🐇</span><span>Medium hunt<small class="szlbl"></small></span></button>
+      <button class="hunt-btn red" data-size="long"><span class="em">🦅</span><span>Long hunt<small class="szlbl"></small></span></button>
     </div>
     <p id="startStatus" class="status err" style="text-align:center"></p>
+    <div id="gameBox"></div>
     <div class="row">
       <button id="openAlbum" class="ghost" style="font-size:19px">📚 Cards</button>
       <button id="openQuiz" class="ghost" style="font-size:19px">❓ Quiz</button>
@@ -275,8 +394,8 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
   <div id="hint"></div>
   <div id="huntBottom">
     <button id="stopBtn">⏸️ Stop for now</button>
-    <button class="hold" id="giveUpBtn">🔄 New spot<br>(hold)<span class="fill"></span></button>
-    <button class="hold" id="huntParentBtn">🔒 Grown-up<br>(hold)<span class="fill"></span></button>
+    <button id="giveUpBtn">🔄 New spot</button>
+    <button id="huntParentBtn">🔒 Grown-up</button>
   </div>
 </section>
 
@@ -307,77 +426,141 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
   </div>
 </section>
 
+<!-- ============ SUMMARY ============ -->
+<section id="summary" class="screen parch">
+  <div class="wrap" id="summaryBody"></div>
+</section>
+
 <!-- ============ QUIZ ============ -->
 <section id="quiz" class="screen parch">
   <div class="wrap" id="quizWrap"></div>
 </section>
 
 <!-- ============ PARENT ============ -->
-<section id="parent" class="screen parch">
-  <div class="wrap">
-    <div class="row"><button class="ghost sm" id="parentBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">🔒 Grown-ups</h2></div>
+<section id="parent" class="pro screen">
+  <div class="appbar"><div class="side"><button class="linkbtn" id="parentBack">‹ Done</button></div><h1>Grown-ups</h1><div class="side r"><span class="ver" id="verTag"></span></div></div>
+  <div class="pwrap">
 
-    <div class="cardbox">
-      <h2>Map</h2>
-      <div id="map"></div>
-      <p class="legend small" style="margin-top:6px"><span>🏠 home</span><span>🔵 you</span><span>❌ card</span><span>▢ area</span></p>
-      <div class="row" style="margin-top:8px">
-        <button id="peekBtn" class="gold sm">👀 Show card spot</button>
-        <button id="foundOverride" class="green sm">✅ Mark as found</button>
+    <div class="sect">
+      <div class="sect-h">Live map</div>
+      <div class="group">
+        <div class="mapwrap"><div id="map"></div></div>
+        <div class="legend2">
+          <span class="chip2">🏠 Home</span><span class="chip2"><span class="dot" style="background:#2a7de1"></span>You</span><span class="chip2">❌ Hidden card</span>
+          <span class="chip2"><span class="dot" style="background:#24406e"></span>Boundary</span><span class="chip2"><span class="dot" style="background:#16a34a"></span>Open zone</span><span class="chip2"><span class="dot" style="background:#dc2626"></span>No-go zone</span>
+        </div>
+        <div class="btnrow">
+          <button id="peekBtn" class="pbtn sec">👀 Show card spot</button>
+          <button id="foundOverride" class="pbtn green">✅ Mark as found</button>
+        </div>
+        <div class="btnrow" style="border-top:0;padding-top:0"><button id="previewBtn" class="pbtn sec">🎯 Check where cards can go</button></div>
+        <p id="previewInfo" class="note"></p>
       </div>
-      <p class="small" style="margin-top:8px">“Mark as found” is for when you're standing on it but GPS won't quite get there (under trees, near tall buildings).</p>
+      <p class="sect-f">“Mark as found” is for when you're standing on the spot but GPS won't quite get there (under trees, near tall buildings).</p>
     </div>
 
-    <div class="cardbox">
-      <h2>Hunting area</h2>
-      <p style="font-weight:800" class="areaText"></p>
-      <button class="ghost sm areaEdit" style="margin-top:8px;width:100%">✏️ Change area</button>
-      <p id="areaNote" class="small" style="margin-top:8px"></p>
-      <button id="areaDownload" class="green sm" style="display:none;width:100%;margin-top:8px">⬇️ Download map for this area</button>
-      <p id="areaDlStatus" class="status" style="margin-top:6px"></p>
+    <div class="sect">
+      <div class="sect-h">Passcode</div>
+      <div class="group">
+        <div class="prow tap" id="changePin" role="button"><span class="pic" style="background:#111827">🔑</span><div class="pt"><b>Change grown-up passcode</b><small>Asked every time someone opens Grown-ups, and for anything kids aren't allowed to do.</small></div><span class="chev">›</span></div>
+      </div>
     </div>
 
-    <div class="cardbox">
-      <h2>Players</h2>
-      <div id="playerList" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>
-      <button id="addPlayer2" class="ghost sm" style="margin-top:10px;width:100%">＋ Add a player</button>
+    <div class="sect">
+      <div class="sect-h">What kids can do on their own</div>
+      <div class="group" id="kidList"></div>
+      <div class="group" style="margin-top:10px"><div class="btnrow" style="border-top:0"><button class="pbtn sec sm" id="kidAll">Allow everything</button><button class="pbtn sec sm" id="kidDefault">Defaults</button><button class="pbtn sec sm" id="kidNone">Grown-up for everything</button></div></div>
+      <p class="sect-f">Anything switched off shows a 🔒 and asks for the passcode. Looking at cards and doing the quiz are always allowed. Showing the card spot, marking as found and all settings are always grown-up only.</p>
     </div>
 
-    <div class="cardbox">
-      <h2>Settings</h2>
-      <label for="radius">Find distance (metres)</label>
-      <input type="number" id="radius" min="2" max="30" step="1">
-      <p class="small" style="margin:6px 0 10px">On a footpath or in a park the card is found at this distance. On a street (where the map line is the middle of the road) it's this plus 4 m, so the kids can stay on the footpath.</p>
-      <div class="toggle"><span>🔊 Beeping when close</span><input type="checkbox" id="sound"></div>
-      <div class="toggle"><span>📳 Vibrate when close</span><input type="checkbox" id="vibe"></div>
-      <div class="toggle"><span>🗣️ Read quiz questions out loud</span><input type="checkbox" id="readAloud"></div>
-      <div class="toggle"><span>🌳 Hide cards in parks sometimes</span><input type="checkbox" id="parksOn"></div>
-      <div class="toggle"><span>🧪 Practice mode (tap map to move yourself)</span><input type="checkbox" id="practice"></div>
-      <label style="margin-top:10px">Hunt lengths (walking metres)</label>
-      <div class="row small"><span style="flex:0">🐢</span><input type="text" id="szShort"><span style="flex:0">🐇</span><input type="text" id="szMedium"><span style="flex:0">🦅</span><input type="text" id="szLong"></div>
-      <p class="small" style="margin-top:4px">Format: min-max, e.g. 150-400</p>
+    <div class="sect">
+      <div class="sect-h">Hunting area</div>
+      <div class="group">
+        <div class="prow tap areaEdit" role="button"><span class="pic" style="background:#24406e">◎</span><div class="pt"><b>Boundary</b><small class="areaText"></small></div><span class="chev">›</span></div>
+        <div class="prow"><span class="pic" style="background:#0ea5e9">⬇︎</span><div class="pt"><b>Map coverage</b><small id="areaNote"></small><small id="areaDlStatus"></small></div><button id="areaDownload" class="pbtn sm" style="display:none">Download</button></div>
+      </div>
     </div>
 
-    <div class="cardbox">
-      <h2>Card photos</h2>
-      <p class="small">Photos come from Wikipedia and Wikimedia Commons, credited on each card. They download the first time a card is seen. Save them all now (about 8 MB) so they show even with no signal.</p>
-      <button id="savePhotos" class="green sm" style="width:100%;margin-top:10px">📷 Save all card photos</button>
-      <p id="photoStatus" class="status small" style="margin-top:6px"></p>
+    <div class="sect">
+      <div class="sect-h">Zones</div>
+      <div class="group">
+        <div id="zoneList"></div>
+        <div class="btnrow"><button class="pbtn sec" id="addOpenZone">＋ Open zone</button><button class="pbtn sec" id="addNoGoZone">＋ No-go zone</button></div>
+      </div>
+      <p class="sect-f"><b>Open zones</b> (e.g. a park or oval you know is open): cards can go anywhere inside, not just next to a path, even if the zone pokes outside the boundary. <b>No-go zones</b> (e.g. a fenced reserve or a busy car park): cards are never hidden inside, even on a path.</p>
     </div>
 
-    <div class="cardbox">
-      <h2>How rare cards work</h2>
-      <p class="small">Every card is Common, Uncommon, Rare, Epic or Legendary. Two things make the rare ones more likely:</p>
-      <p class="small" style="margin-top:6px">⚡ <b>Speed:</b> getting there quicker than normal walking pace. The bonus bar on the hunt screen drains as time passes.<br>🔥 <b>Streak:</b> finding cards one after another without stopping (each new hunt started within 15 minutes of the last find). Full bonus at 5 in a row. “Stop for now” ends the streak.</p>
-      <p class="small" style="margin-top:6px">With no bonus, legendaries come about 1 in 100. With both bonuses maxed out, about 1 in 15.</p>
+    <div class="sect">
+      <div class="sect-h">Players</div>
+      <div class="group">
+        <div id="playerList"></div>
+        <div class="btnrow"><button id="addPlayer2" class="pbtn sec">＋ Add player</button></div>
+      </div>
+      <p class="sect-f">Age sets the quiz level: up to 5, 6–8 or 9–12.</p>
     </div>
 
-    <div class="cardbox">
-      <h2>Home & map data</h2>
-      <p id="mapInfo" class="small"></p>
-      <button id="redoSetup" class="ghost sm" style="margin-top:10px;width:100%">🏠 Change home / re-download map</button>
-      <p class="small" style="margin-top:10px">Map data © OpenStreetMap contributors (ODbL).</p>
+    <div class="sect">
+      <div class="sect-h">Hunt settings</div>
+      <div class="group">
+        <div class="prow"><span class="pic" style="background:#f59e0b">◉</span><div class="pt"><b>Find distance</b><small>Metres from the spot. Streets get +4 m so kids can stay on the footpath.</small></div><input type="number" id="radius" class="num" min="2" max="30" step="1"></div>
+        <div class="prow"><span class="pic" style="background:#16a34a">🌳</span><div class="pt"><b>Open park areas</b><small>Sometimes hide cards in mapped parks, within 40 m of a path. Off = always right on a path. Open zones work either way.</small></div><input type="checkbox" class="sw" id="parksOn"></div>
+        <div class="prow"><span class="pic" style="background:#8b5cf6">🏠</span><div class="pt"><b>“On the way home” heads to</b></div><select id="homeGoal"><option value="home">Home</option><option value="start">Game start point</option></select></div>
+        <div class="prow" style="display:block">
+          <div class="pt"><b>🚶 Walking hunt lengths (m)</b></div>
+          <div class="sizes"><div><label>Short</label><input type="text" id="szwShort"></div><div><label>Medium</label><input type="text" id="szwMedium"></div><div><label>Long</label><input type="text" id="szwLong"></div></div>
+        </div>
+        <div class="prow" style="display:block">
+          <div class="pt"><b>🚲 Riding hunt lengths (m)</b></div>
+          <div class="sizes"><div><label>Short</label><input type="text" id="szbShort"></div><div><label>Medium</label><input type="text" id="szbMedium"></div><div><label>Long</label><input type="text" id="szbLong"></div></div>
+        </div>
+        <div class="btnrow"><button class="pbtn sec sm" id="szReset">Reset lengths to defaults</button></div>
+      </div>
+      <p class="sect-f">Lengths are walking or riding distance along paths, written as min-max (e.g. 151-300).</p>
     </div>
+
+    <div class="sect">
+      <div class="sect-h">Sound & reading</div>
+      <div class="group">
+        <div class="prow"><span class="pic" style="background:#ef4444">🔊</span><div class="pt"><b>Beep when close</b></div><input type="checkbox" class="sw" id="sound"></div>
+        <div class="prow"><span class="pic" style="background:#64748b">📳</span><div class="pt"><b>Vibrate when close</b></div><input type="checkbox" class="sw" id="vibe"></div>
+        <div class="prow"><span class="pic" style="background:#0ea5e9">🗣️</span><div class="pt"><b>Read quiz questions aloud</b><small>Always on for Little Explorers (up to 5).</small></div><input type="checkbox" class="sw" id="readAloud"></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-h">Card photos</div>
+      <div class="group">
+        <div class="prow"><span class="pic" style="background:#14b8a6">📷</span><div class="pt"><b>Save all photos for offline</b><small id="photoStatus">About 8 MB from Wikipedia and Wikimedia Commons. Credits show on each card.</small></div><button id="savePhotos" class="pbtn sm">Save</button></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-h">How rare cards work</div>
+      <div class="group">
+        <details><summary class="prow tap"><span class="pic" style="background:#e0a000">★</span><div class="pt"><b>Speed, streaks and tired legs</b></div><span class="chev">›</span></summary>
+          <div class="note" style="padding-top:2px">Every card is Common, Uncommon, Rare, Epic or Legendary. Two things make rare cards more likely:<br>
+          <b>⚡ Speed:</b> getting there faster than an easy pace (1 m/s walking, 2.5 m/s riding). The bonus bar drains as time passes. Each fast leg in a row tires the legs, so the bonus drops to 70%, then 50%, then 35%. A slower leg or a break resets it. Impossible speeds (car, scooter) don't count.<br>
+          <b>🔥 Streak:</b> finding cards one after another (each new hunt within 15 minutes of the last find). Full bonus at 5 in a row. Stopping or ending the game resets it.<br>
+          With no bonus, a Legendary is about 1 in 100. With everything maxed, about 1 in 15.</div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-h">Home & map data</div>
+      <div class="group">
+        <div class="prow tap" id="redoSetup" role="button"><span class="pic" style="background:#475569">⌂</span><div class="pt"><b>Change home / re-download map</b><small id="mapInfo"></small></div><span class="chev">›</span></div>
+      </div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-h">Testing</div>
+      <div class="group">
+        <div class="prow"><span class="pic" style="background:#a855f7">🧪</span><div class="pt"><b>Practice mode</b><small>Tap the live map to move yourself, to try hunts at home.</small></div><input type="checkbox" class="sw" id="practice"></div>
+      </div>
+    </div>
+
+    <p class="foot">Card Hunter <span id="verFoot"></span><br>Map data © OpenStreetMap contributors (ODbL) · Photos: Wikimedia Commons</p>
   </div>
 </section>
 
@@ -388,7 +571,7 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
 <script src="cards.js"></script>
 <script>
 'use strict';
-const VERSION = '2.1.0';
+const VERSION = '2.4.0';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -418,18 +601,34 @@ const mkIDB = name => ({
 });
 const IDB = mkIDB('card-hunter');
 
+const SIZE_DEFAULTS = {
+  walk: { short: [0, 150], medium: [151, 300], long: [301, 450] },
+  bike: { short: [0, 300], medium: [301, 600], long: [601, 900] }
+};
 const S = Object.assign({
-  radius: 5, sound: true, vibe: true, parksOn: true, practice: false, readAloud: true,
-  sizes: { short: [150, 400], medium: [400, 800], long: [800, 1400] },
+  radius: 5, sound: true, vibe: true, parksOn: false, practice: false, readAloud: true,
+  mode: 'walk', homeGoal: 'home', homeward: false,
+  sizesWalk: SIZE_DEFAULTS.walk, sizesBike: SIZE_DEFAULTS.bike,
   area: { type: 'circle', r: 2000 }
 }, LS.get('settings', {}));
 const saveSettings = () => LS.set('settings', S);
+if ((S.v || 0) < 3) {   // 2.2: new walking/riding lengths, cards always on a path by default
+  S.v = 3; S.parksOn = false; S.sizesWalk = SIZE_DEFAULTS.walk; S.sizesBike = SIZE_DEFAULTS.bike; delete S.sizes; saveSettings();
+}
+const sizesFor = mode => (mode === 'bike' ? S.sizesBike : S.sizesWalk);
 
 let home = LS.get('home', null);
 let players = LS.get('players', []);
 let selected = LS.get('selected', []);
 let hunt = LS.get('hunt', null);
-let session = LS.get('session', { streak: 0, lastFoundAt: 0 });
+let session = LS.get('session', null);
+const GAME_GAP = 6 * 3600000;   // a game left alone for 6 hours ends by itself
+function newSession() { return { active: true, startedAt: Date.now(), lastAt: Date.now(), startPos: null, finds: [], dist: 0, legs: 0, streak: 0, lastFoundAt: 0, fastLegs: 0 }; }
+function ensureSession() {
+  if (!session || !session.active || Date.now() - (session.lastAt || 0) > GAME_GAP) { session = newSession(); }
+  session.lastAt = Date.now(); saveSession();
+}
+if (!session || !session.finds) session = Object.assign(newSession(), { active: false });
 let mapStore = null, G = null;
 const savePlayers = () => LS.set('players', players);
 const saveHunt = () => LS.set('hunt', hunt);
@@ -445,7 +644,7 @@ async function migrate() {
   if (!home && oh) { home = oh; LS.set('home', home); }
   const os = old.get('settings', null);
   if (os) {
-    ['radius', 'sound', 'vibe', 'parksOn', 'sizes'].forEach(k => { if (os[k] != null) S[k] = os[k]; });
+    ['radius', 'sound', 'vibe'].forEach(k => { if (os[k] != null) S[k] = os[k]; });
     if (os.homeRadius) S.area = { type: 'circle', r: os.homeRadius };
     saveSettings();
   }
@@ -467,9 +666,115 @@ function show(id) {
   if (id === 'setup') { refreshAreaText(); initSetupMap(); }
   window.scrollTo(0, 0);
 }
-function openModal(html, clear) { $('#modalBox').className = clear ? 'clear' : ''; $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); }
+function openModal(html, clear) { $('#modalBox').className = clear ? 'clear' : ($('.screen.on.pro') ? 'pro' : ''); $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); }
 function closeModal() { $('#modal').classList.remove('on'); $('#modalBox').innerHTML = ''; stopSpeech(); }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+/* ---------------- grown-up passcode & what kids can do ---------------- */
+const KID_DEFAULTS = { start: true, short: true, medium: true, long: true, mode: true, homeward: true, stop: true, endGame: true, newSpot: false, addPlayer: false };
+const KID_LABELS = {
+  start: ['Start new hunts', 'Off: a grown-up starts every hunt'],
+  short: ['Pick 🐢 Short hunts', ''], medium: ['Pick 🐇 Medium hunts', ''], long: ['Pick 🦅 Long hunts', ''],
+  mode: ['Switch between walking and riding', ''],
+  homeward: ['Use “on the way home”', ''],
+  stop: ['Stop for now (card waits)', ''],
+  endGame: ['End the game', ''],
+  newSpot: ['Skip to a new spot', 'Lets them swap a card that is hard to reach'],
+  addPlayer: ['Add new players', '']
+};
+S.kid = Object.assign({}, KID_DEFAULTS, S.kid || {});
+const kidCan = k => !!S.kid[k];
+let pinData = LS.get('pin', null);     // { salt, hash }
+let pinFails = LS.get('pinFails', { n: 0, until: 0 });
+async function hashPin(pin, salt) {
+  const txt = salt + ':' + pin + ':card-hunter';
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (e) {   // very old browsers: simple fallback hash
+    let h = 5381; for (const ch of txt) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return 'x' + h.toString(16);
+  }
+}
+async function savePin(pin) {
+  const salt = Math.random().toString(36).slice(2, 10);
+  pinData = { salt, hash: await hashPin(pin, salt) }; LS.set('pin', pinData);
+  pinFails = { n: 0, until: 0 }; LS.set('pinFails', pinFails);
+}
+// The keypad. mode: 'check' | 'new' | 'confirm'
+function pinPad(title, why, onDigits, extraHtml) {
+  let digits = '';
+  openModal(`<h2>${title}</h2><p class="why">${why || ''}</p>
+    <div class="dots" id="pinDots">${'<span></span>'.repeat(4)}</div>
+    <p class="msg" id="pinMsg"></p>
+    <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-k="${n}">${n}</button>`).join('')}
+      <button class="fn" data-k="cancel">Cancel</button><button data-k="0">0</button><button class="fn" data-k="del">⌫</button></div>
+    ${extraHtml || ''}`);
+  $('#modalBox').className = 'pin';
+  const dots = () => $$('#pinDots span').forEach((d, i) => d.classList.toggle('f', i < digits.length));
+  const api = {
+    fail(msg) { digits = ''; dots(); const el = $('#pinDots'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); $('#pinMsg').textContent = msg || ''; if (navigator.vibrate) navigator.vibrate(120); },
+    msg(t) { $('#pinMsg').textContent = t; }
+  };
+  $$('#modalBox [data-k]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (k === 'cancel') return closeModal();
+    if (k === 'del') { digits = digits.slice(0, -1); return dots(); }
+    if (digits.length >= 4) return;
+    digits += k; dots();
+    if (digits.length === 4) { const d = digits; setTimeout(() => onDigits(d, api), 120); }
+  });
+  return api;
+}
+function setPinFlow(onDone, title) {
+  pinPad(title || 'Set a grown-up passcode', 'Choose 4 numbers. Kids shouldn\'t know them.', (first, api1) => {
+    pinPad('Type it again', 'Just to be sure', async (second, api2) => {
+      if (second !== first) { api2.fail('Those didn\'t match. Start again.'); setTimeout(() => setPinFlow(onDone, title), 900); return; }
+      await savePin(first); closeModal(); if (onDone) onDone();
+    });
+  });
+}
+// Ask for the passcode, then run onOk. Sets one up first if there isn't one yet.
+function askPin(why, onOk) {
+  if (!pinData) return setPinFlow(onOk);
+  const locked = () => Math.max(0, Math.ceil((pinFails.until - Date.now()) / 1000));
+  const api = pinPad('Grown-up passcode', why, async (pin, a) => {
+    if (locked()) { a.fail(`Too many tries. Wait ${locked()} s.`); return; }
+    if (await hashPin(pin, pinData.salt) === pinData.hash) {
+      pinFails = { n: 0, until: 0 }; LS.set('pinFails', pinFails);
+      closeModal(); onOk(); return;
+    }
+    pinFails.n++;
+    if (pinFails.n >= 5) { pinFails.until = Date.now() + 30000 * Math.pow(2, Math.min(pinFails.n - 5, 4)); }
+    LS.set('pinFails', pinFails);
+    a.fail(locked() ? `Too many tries. Wait ${locked()} s.` : 'Wrong passcode');
+  }, '<button class="lnk" id="pinForgot">Forgot passcode?</button>');
+  if (locked()) api.msg(`Too many tries. Wait ${locked()} s.`);
+  $('#pinForgot').onclick = () => forgotPin(onOk);
+}
+// Reset needs a grown-up sum (changes every time) and a 10-second wait.
+function forgotPin(onOk) {
+  const a = 12 + Math.floor(Math.random() * 78), b = 12 + Math.floor(Math.random() * 78);
+  openModal(`<h2>Reset the passcode</h2><p class="why">Grown-ups only. Work out this sum to set a new passcode. Your cards and settings are kept.</p>
+    <p style="font-size:28px;font-weight:700;margin:4px 0">${a} × ${b} = ?</p>
+    <input type="number" inputmode="numeric" id="fpAns" placeholder="Answer">
+    <p class="msg" id="fpMsg"></p>
+    <div class="row"><button class="lnk" id="fpCancel">Cancel</button><button class="pbtnlike" id="fpGo" disabled style="background:#2563eb;color:#fff;border-radius:10px;box-shadow:none;font-size:15px">Wait 10 s…</button></div>`);
+  $('#modalBox').className = 'pin';
+  let left = 10;
+  const t = setInterval(() => { left--; const g = $('#fpGo'); if (!g) return clearInterval(t); if (left <= 0) { clearInterval(t); g.disabled = false; g.textContent = 'Reset'; } else g.textContent = `Wait ${left} s…`; }, 1000);
+  $('#fpCancel').onclick = () => { clearInterval(t); closeModal(); };
+  $('#fpGo').onclick = () => {
+    if (+$('#fpAns').value !== a * b) { $('#fpMsg').textContent = 'Not quite. Try again.'; return; }
+    setPinFlow(onOk, 'Choose a new passcode');
+  };
+}
+// Run fn straight away if kids are allowed to, otherwise ask for the passcode
+function guard(perms, why, fn) {
+  perms = [].concat(perms).filter(Boolean);
+  if (perms.every(kidCan)) return fn();
+  askPin(why, fn);
+}
+const lockMark = perms => [].concat(perms).every(kidCan) ? '' : '<span class="lockb">🔒</span>';
 
 /* ---------------- hold-to-press ---------------- */
 function holdButton(el, ms, fn) {
@@ -505,12 +810,32 @@ function areaRadius(a) {
   if (isPoly(a)) { const c = areaCenter(a); return Math.max(...a.pts.map(([la, lo]) => TH.dist(c.lat, c.lon, la, lo))); }
   return a.r || 2000;
 }
-function inArea(la, lo) {
+function inBoundary(la, lo) {
   if (isPoly(S.area)) return TH.inPoly(la, lo, S.area.pts);
   return !!home && TH.dist(home.lat, home.lon, la, lo) <= (S.area.r || 2000) - 15;
 }
+const zones = type => (S.zones || []).filter(z => z.type === type && z.pts && z.pts.length >= 3);
+// Cards may go: inside the boundary or any open zone, but never in a no-go zone
+function inArea(la, lo) {
+  for (const z of zones('nogo')) if (TH.inPoly(la, lo, z.pts)) return false;
+  if (inBoundary(la, lo)) return true;
+  return zones('open').some(z => TH.inPoly(la, lo, z.pts));
+}
+// The map download must also reach any open zone outside the boundary
+function downloadRadius() {
+  const c = areaCenter(); let r = areaRadius();
+  for (const z of zones('open')) for (const [la, lo] of z.pts) r = Math.max(r, TH.dist(c.lat, c.lon, la, lo));
+  return r;
+}
+function zoneLayers(map) {
+  const out = [];
+  for (const z of zones('open')) out.push(L.polygon(z.pts, { color: '#16a34a', weight: 2.5, dashArray: '6 5', fillOpacity: 0.15 }).bindTooltip('✅ ' + (z.name || 'Open zone')).addTo(map));
+  for (const z of zones('nogo')) out.push(L.polygon(z.pts, { color: '#dc2626', weight: 2.5, fillColor: '#dc2626', fillOpacity: 0.22 }).bindTooltip('🚫 ' + (z.name || 'No-go zone')).addTo(map));
+  return out;
+}
 function distToArea(la, lo) {   // 0 when inside
   if (inArea(la, lo)) return 0;
+  if (zones('open').some(z => TH.inPoly(la, lo, z.pts))) return 0;
   if (!isPoly(S.area)) return TH.dist(home.lat, home.lon, la, lo) - (S.area.r || 2000);
   const kx = 111320 * Math.cos(la * Math.PI / 180), ky = 110574;
   let best = Infinity; const P = S.area.pts;
@@ -527,11 +852,13 @@ function mapCovers() {
   if (!mapStore) return false;
   const c = areaCenter(), mc = mapStore.center || mapStore.home;
   if (!c || !mc) return false;
-  return TH.dist(mc.lat, mc.lon, c.lat, c.lon) + areaRadius() <= mapStore.radius + 5;
+  return TH.dist(mc.lat, mc.lon, c.lat, c.lon) + downloadRadius() <= mapStore.radius + 5;
 }
 function areaText() {
-  if (isPoly(S.area)) return `✏️ Your own area (${S.area.pts.length} corners, about ${fmtKm(areaRadius() * 2)} across)`;
-  return `⭕ ${fmtKm(S.area.r || 2000)} circle around home`;
+  const zn = zones('open').length, zg = zones('nogo').length;
+  const extra = (zn || zg) ? ` · ${zn} open, ${zg} no-go zone${zg === 1 ? '' : 's'}` : '';
+  if (isPoly(S.area)) return `✏️ Drawn shape, ${S.area.pts.length} corners, about ${fmtKm(areaRadius() * 2)} across` + extra;
+  return `⭕ ${fmtKm(S.area.r || 2000)} circle around home` + extra;
 }
 function refreshAreaText() {
   $$('.areaText').forEach(e => e.textContent = areaText());
@@ -539,14 +866,14 @@ function refreshAreaText() {
   const note = $('#areaNote'), btn = $('#areaDownload');
   if (!note) return;
   const need = !!home && !mapCovers();
-  note.className = 'small' + (need ? ' err' : '');
-  note.textContent = !mapStore ? 'No map downloaded yet.' : need ? 'The map you downloaded doesn\'t cover all of this area yet. Download it so cards can go anywhere in the area.' : '✅ Your downloaded map covers this area.';
-  btn.style.display = need ? 'block' : 'none';
+  note.innerHTML = !mapStore ? '<span class="pill warn">No map yet</span>' : need ? '<span class="pill warn">Needs download</span> The map doesn\'t cover all of your area and zones yet.' : '<span class="pill ok">Up to date</span> The map covers your whole area.';
+  btn.style.display = need ? '' : 'none';
 }
 function drawArea(map, layers, style) {
   if (!map || !home) return;
   if (isPoly(S.area)) layers.area = L.polygon(S.area.pts, Object.assign({ color: '#24406e', weight: 3, fillOpacity: 0.05 }, style)).addTo(map);
   else layers.area = L.circle([home.lat, home.lon], Object.assign({ radius: S.area.r || 2000, color: '#24406e', weight: 3, fillOpacity: 0.05 }, style)).addTo(map);
+  zoneLayers(map).forEach((l, k) => layers['zone' + k] = l);
 }
 
 // ---- area editor screen ----
@@ -568,10 +895,11 @@ function openAreaEditor(from) {
 function drawDraft(fit) {
   if (!aMap) return;
   aLayers.forEach(l => l.remove()); aLayers = [];
-  $$('#areaPanel .seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === draft.type));
+  $$('#areaSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === draft.type));
   $('#circlePanel').style.display = draft.type === 'circle' ? '' : 'none';
   $('#polyPanel').style.display = draft.type === 'poly' ? '' : 'none';
   aLayers.push(L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(aMap));
+  zoneLayers(aMap).forEach(l => aLayers.push(l));
   let msg = '';
   if (draft.type === 'circle') {
     $('#areaSlider').value = draft.r; $('#areaSliderLbl').textContent = fmtKm(draft.r);
@@ -580,10 +908,11 @@ function drawDraft(fit) {
     if (fit) aMap.fitBounds(c.getBounds(), { padding: [10, 10] });
   } else {
     const P = draft.pts;
-    if (P.length >= 2) aLayers.push((P.length >= 3 ? L.polygon(P, { color: '#e4572e', weight: 3, fillOpacity: 0.1 }) : L.polyline(P, { color: '#e4572e', weight: 3 })).addTo(aMap));
+    let shape = null;
+    if (P.length >= 2) { shape = (P.length >= 3 ? L.polygon(P, { color: '#e4572e', weight: 3, fillOpacity: 0.1 }) : L.polyline(P, { color: '#e4572e', weight: 3 })).addTo(aMap); aLayers.push(shape); }
     P.forEach((pt, i) => {
       const m = L.marker(pt, { draggable: true, icon: L.divIcon({ html: '<div class="vtx"></div>', className: '', iconSize: [0, 0] }) }).addTo(aMap);
-      m.on('drag', e => { const ll = e.target.getLatLng(); P[i] = [ll.lat, ll.lng]; if (aLayers[1] && aLayers[1].setLatLngs) aLayers[1].setLatLngs(P); });
+      m.on('drag', e => { const ll = e.target.getLatLng(); P[i] = [ll.lat, ll.lng]; if (shape) shape.setLatLngs(P); });
       m.on('dragend', () => drawDraft());
       aLayers.push(m);
     });
@@ -593,14 +922,14 @@ function drawDraft(fit) {
   $('#areaMsg').textContent = msg;
   $('#areaSave').disabled = draft.type === 'poly' && draft.pts.length < 3;
 }
-$$('#areaPanel .seg button').forEach(b => b.onclick = () => { draft.type = b.dataset.mode; drawDraft(true); });
+$$('#areaSeg button').forEach(b => b.onclick = () => { draft.type = b.dataset.mode; drawDraft(true); });
 $('#areaSlider').addEventListener('input', e => { draft.r = +e.target.value; drawDraft(); });
 $('#areaSlider').addEventListener('change', () => drawDraft(true));
 $('#polyUndo').onclick = () => { draft.pts.pop(); drawDraft(); };
 $('#polyClear').onclick = () => { draft.pts = []; drawDraft(); };
 $('#areaCancel').onclick = () => show(areaReturn);
 $('#areaSave').onclick = () => {
-  if (draft.type === 'poly' && draft.pts.length < 3) return;
+  if (draft.type === 'poly' && draft.pts.length < 3) { $('#areaMsg').innerHTML = '<span class="err">Add at least 3 corners first.</span>'; return; }
   if (draft.type === 'poly' && areaRadius(draft) > 6000) { $('#areaMsg').innerHTML = '<span class="err">That\'s very big. Keep it under about 12 km across.</span>'; return; }
   S.area = draft.type === 'poly' ? { type: 'poly', pts: draft.pts, r: draft.r } : { type: 'circle', r: draft.r, pts: draft.pts };
   saveSettings();
@@ -609,6 +938,90 @@ $('#areaSave').onclick = () => {
   refreshAreaText();
 };
 $$('.areaEdit').forEach(b => b.onclick = () => openAreaEditor(current));
+
+/* ---------------- kids' controls in Grown-ups ---------------- */
+function renderKidList() {
+  $('#kidList').innerHTML = Object.keys(KID_DEFAULTS).map(k => `
+    <div class="prow"><div class="pt"><b>${KID_LABELS[k][0]}</b>${KID_LABELS[k][1] ? `<small>${KID_LABELS[k][1]}</small>` : ''}</div><input type="checkbox" class="sw" data-kid="${k}" ${S.kid[k] ? 'checked' : ''}></div>`).join('');
+  $$('[data-kid]').forEach(el => el.onchange = () => { S.kid[el.dataset.kid] = el.checked; saveSettings(); });
+}
+$('#kidAll').onclick = () => { Object.keys(KID_DEFAULTS).forEach(k => S.kid[k] = true); saveSettings(); renderKidList(); };
+$('#kidNone').onclick = () => { Object.keys(KID_DEFAULTS).forEach(k => S.kid[k] = false); saveSettings(); renderKidList(); };
+$('#kidDefault').onclick = () => { S.kid = Object.assign({}, KID_DEFAULTS); saveSettings(); renderKidList(); };
+$('#changePin').onclick = () => setPinFlow(() => { $('#changePin small').textContent = '✅ Passcode changed.'; }, 'Choose a new passcode');
+
+/* ---------------- zones (open / no-go) ---------------- */
+function renderZoneList() {
+  const zs = S.zones || [];
+  $('#zoneList').innerHTML = zs.length ? zs.map(z => `
+    <div class="prow tap" data-zone="${z.id}" role="button">
+      <span class="pic" style="background:${z.type === 'open' ? '#16a34a' : '#dc2626'}">${z.type === 'open' ? '✓' : '⛔'}</span>
+      <div class="pt"><b>${esc(z.name || (z.type === 'open' ? 'Open zone' : 'No-go zone'))}</b><small>${z.type === 'open' ? 'Open: cards anywhere inside' : 'No-go: never hide cards here'} · ${z.pts.length} corners</small></div>
+      <span class="chev">›</span>
+    </div>`).join('') : '<div class="prow"><div class="pt"><small>No zones yet. The boundary and the paths decide where cards go.</small></div></div>';
+  $$('[data-zone]').forEach(el => el.onclick = () => openZoneEditor(el.dataset.zone));
+}
+let zMap = null, zLayers = [], zDraft = null;
+function openZoneEditor(id, type) {
+  if (!home) return;
+  const ex = id ? (S.zones || []).find(z => z.id === id) : null;
+  zDraft = ex ? JSON.parse(JSON.stringify(ex)) : { id: 'z' + Date.now().toString(36), type: type || 'open', name: '', pts: [] };
+  zDraft.isNew = !ex;
+  show('zoneEd');
+  $('#zName').value = zDraft.name;
+  $('#zDelete').style.display = ex ? '' : 'none';
+  if (!window.L) { $('#zoneMap').innerHTML = '<p style="padding:20px">The map needs internet.</p>'; return; }
+  if (!zMap) {
+    zMap = L.map('zoneMap').setView([home.lat, home.lon], 15);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(zMap);
+    zMap.on('click', e => { zDraft.pts.push([e.latlng.lat, e.latlng.lng]); drawZone(); });
+  }
+  setTimeout(() => { zMap.invalidateSize(); drawZone(true); }, 60);
+}
+function drawZone(fit) {
+  zLayers.forEach(l => l.remove()); zLayers = [];
+  const open = zDraft.type === 'open', col = open ? '#16a34a' : '#dc2626';
+  $$('#zSeg button').forEach(b => b.classList.toggle('on', b.dataset.zt === zDraft.type));
+  $('#zTitle').textContent = (zDraft.isNew ? 'New ' : 'Edit ') + (open ? 'open zone' : 'no-go zone');
+  $('#zTypeHelp').textContent = open ? 'Cards can be hidden anywhere inside, not just next to a path. Use this for parks, ovals and fields you know are open to walk on.'
+    : 'Cards will never be hidden inside, even on a path. Use this for fenced areas, private land, busy car parks or anywhere you\'d rather avoid.';
+  // context: boundary + the other zones
+  zLayers.push(L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(zMap));
+  if (isPoly(S.area)) zLayers.push(L.polygon(S.area.pts, { color: '#24406e', weight: 2, fillOpacity: 0.03 }).addTo(zMap));
+  else zLayers.push(L.circle([home.lat, home.lon], { radius: S.area.r || 2000, color: '#24406e', weight: 2, fillOpacity: 0.03 }).addTo(zMap));
+  for (const z of (S.zones || []).filter(z => z.id !== zDraft.id && z.pts.length >= 3))
+    zLayers.push(L.polygon(z.pts, { color: z.type === 'open' ? '#16a34a' : '#dc2626', weight: 1.5, fillOpacity: 0.08, dashArray: '4 4' }).addTo(zMap));
+  const P = zDraft.pts;
+  let shape = null;
+  if (P.length >= 2) { shape = (P.length >= 3 ? L.polygon(P, { color: col, weight: 3, fillColor: col, fillOpacity: 0.2 }) : L.polyline(P, { color: col, weight: 3 })).addTo(zMap); zLayers.push(shape); }
+  P.forEach((pt, i) => {
+    const m = L.marker(pt, { draggable: true, icon: L.divIcon({ html: `<div class="vtx" style="background:${col}"></div>`, className: '', iconSize: [0, 0] }) }).addTo(zMap);
+    m.on('drag', e => { const ll = e.target.getLatLng(); P[i] = [ll.lat, ll.lng]; if (shape) shape.setLatLngs(P); });
+    m.on('dragend', () => drawZone());
+    zLayers.push(m);
+  });
+  if (fit) { if (P.length >= 2) zMap.fitBounds(L.latLngBounds(P).pad(0.4)); else zMap.setView([home.lat, home.lon], 16); }
+  $('#zMsg').textContent = P.length < 3 ? `Tap the map to place corners (${P.length} so far, at least 3).` : `${P.length} corners. Drag a dot to adjust.`;
+}
+$$('#zSeg button').forEach(b => b.onclick = () => { zDraft.type = b.dataset.zt; drawZone(); });
+$('#zUndo').onclick = () => { zDraft.pts.pop(); drawZone(); };
+$('#zClear').onclick = () => { zDraft.pts = []; drawZone(); };
+$('#zCancel').onclick = () => show('parent');
+$('#zSave').onclick = () => {
+  if (zDraft.pts.length < 3) { $('#zMsg').innerHTML = '<span class="err">Add at least 3 corners first.</span>'; return; }
+  const z = { id: zDraft.id, type: zDraft.type, name: $('#zName').value.trim(), pts: zDraft.pts };
+  S.zones = (S.zones || []).filter(x => x.id !== z.id).concat([z]);
+  saveSettings();
+  if (hunt && hunt.target && !inArea(hunt.target.lat, hunt.target.lon)) { hunt.target = null; saveHunt(); }
+  show('parent');
+};
+$('#zDelete').onclick = () => {
+  openModal(`<h2>Delete this zone?</h2><p>${esc(zDraft.name || 'This zone')} will be removed.</p><div class="row"><button class="ghost" id="mZNo">Cancel</button><button class="red" id="mZYes">Delete</button></div>`);
+  $('#mZNo').onclick = closeModal;
+  $('#mZYes').onclick = () => { closeModal(); S.zones = (S.zones || []).filter(x => x.id !== zDraft.id); saveSettings(); show('parent'); };
+};
+$('#addOpenZone').onclick = () => openZoneEditor(null, 'open');
+$('#addNoGoZone').onclick = () => openZoneEditor(null, 'nogo');
 
 /* ---------------- location ---------------- */
 let fixes = [], pos = null, gpsCourse = null, watchId = null, simPos = null;
@@ -715,7 +1128,7 @@ function cardSpeech(c) { const L = labels(c.cat); const lab = s => s.replace(/^\
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 async function downloadMap(st) {
   st = st || $('#dlStatus');
-  const c = areaCenter(), R = areaRadius();
+  const c = areaCenter(), R = downloadRadius();
   const q = TH.overpassQuery(c.lat, c.lon, R + 300);
   let json = null, lastErr = '';
   for (const url of OVERPASS) {
@@ -795,7 +1208,7 @@ $('#download').onclick = async () => {
   $('#download').disabled = false;
   if (ok) { hunt = null; saveHunt(); $('#setupDone').style.display = 'block'; }
 };
-$('#setupDone').onclick = () => show('start');
+$('#setupDone').onclick = () => { if (!pinData) setPinFlow(() => show('start')); else show('start'); };
 
 /* ---------------- players ---------------- */
 const AVATARS = ['🦁', '🐯', '🐼', '🐨', '🦊', '🐸', '🐵', '🦄', '🐲', '🦖', '🐙', '🦈', '🐬', '🦉', '🦋', '🐝', '🐞', '🐢', '🦘', '🐧', '🚀', '⭐', '🌈', '⚽'];
@@ -806,6 +1219,8 @@ function editPlayer(id) {
     <h2>${p ? 'Edit player' : 'New player'}</h2>
     <label for="pName">Name</label>
     <input type="text" id="pName" maxlength="16" value="${p ? esc(p.name) : ''}" placeholder="Name">
+    <label for="pAge">Age (sets how hard the quiz is)</label>
+    <input type="number" id="pAge" min="2" max="15" inputmode="numeric" value="${p && ageNow(p) != null ? ageNow(p) : ''}" placeholder="e.g. 9">
     <label>Pick a picture</label>
     <div class="avgrid">${AVATARS.map(a => `<button data-av="${a}" class="${a === av ? 'on' : ''}">${a}</button>`).join('')}</div>
     <p id="pErr" class="status err"></p>
@@ -816,8 +1231,10 @@ function editPlayer(id) {
   $('#pSave').onclick = () => {
     const name = $('#pName').value.trim();
     if (!name) { $('#pErr').textContent = 'Type a name first.'; return; }
-    if (p) { p.name = name; p.em = av; }
-    else { const np = { id: 'p' + Date.now().toString(36), name, em: av, cards: {}, log: [], quizBest: 0, quizPlays: 0 }; players.push(np); selected.push(np.id); LS.set('selected', selected); }
+    const ageTxt = $('#pAge').value.trim(), age = ageTxt ? Math.round(+ageTxt) : null;
+    if (ageTxt && !(age >= 2 && age <= 15)) { $('#pErr').textContent = 'Age should be between 2 and 15.'; return; }
+    if (p) { p.name = name; p.em = av; if (age !== ageNow(p)) { p.age = age; p.ageAt = Date.now(); } }
+    else { const np = { id: 'p' + Date.now().toString(36), name, em: av, age, ageAt: Date.now(), cards: {}, log: [], quizBest: 0, quizPlays: 0 }; players.push(np); selected.push(np.id); LS.set('selected', selected); }
     savePlayers(); closeModal(); renderStart(); if (current === 'parent') renderPlayerList();
   };
   if (p) {
@@ -833,11 +1250,11 @@ function editPlayer(id) {
 const owned = p => Object.keys(p.cards).filter(k => p.cards[k] > 0).length;
 function renderPlayerList() {
   $('#playerList').innerHTML = players.length ? players.map(p => `
-    <div class="row" style="background:#fff;border-radius:14px;padding:8px 10px">
-      <span style="flex:0 0 auto;font-size:30px">${p.em}</span>
-      <span><b>${esc(p.name)}</b><br><span class="small">${owned(p)} of ${CARDS.length} cards · quiz best ${p.quizBest || 0}/10</span></span>
-      <button class="ghost sm" style="flex:0 0 auto" data-edit="${p.id}">✏️</button>
-    </div>`).join('') : '<p class="small">No players yet.</p>';
+    <div class="prow tap" data-edit="${p.id}" role="button">
+      <span class="av30">${p.em}</span>
+      <div class="pt"><b>${esc(p.name)}${ageNow(p) != null ? ` <span style="color:#6b7280;font-weight:400">· ${ageNow(p)}</span>` : ''}</b><small>${owned(p)} of ${CARDS.length} cards · Quiz: ${BANDS[band(p)].name}${ageNow(p) == null ? ' (no age set)' : ''}</small></div>
+      <span class="chev">›</span>
+    </div>`).join('') : '<div class="prow"><div class="pt"><small>No players yet.</small></div></div>';
   $$('[data-edit]').forEach(b => b.onclick = () => editPlayer(b.dataset.edit));
 }
 $('#addPlayer2').onclick = () => editPlayer(null);
@@ -846,15 +1263,28 @@ $('#addPlayer2').onclick = () => editPlayer(null);
 function renderStart() {
   selected = selected.filter(id => playerById(id));
   $('#playerChips').innerHTML = players.map(p => `<button class="chip ${selected.includes(p.id) ? 'on' : ''}" data-pid="${p.id}" style="position:relative"><span class="av">${p.em}</span>${esc(p.name)}<span class="small">${owned(p)} card${owned(p) === 1 ? '' : 's'}</span></button>`).join('') +
-    `<button class="chip add" id="addPlayer"><span class="av">＋</span>Add player</button>`;
+    `<button class="chip add" id="addPlayer"><span class="av">＋</span>Add player${lockMark('addPlayer')}</button>`;
   $$('[data-pid]').forEach(b => b.onclick = () => {
     const id = b.dataset.pid;
     selected = selected.includes(id) ? selected.filter(x => x !== id) : [...selected, id];
     LS.set('selected', selected); renderStart();
   });
-  $('#addPlayer').onclick = () => editPlayer(null);
+  $('#addPlayer').onclick = () => guard('addPlayer', 'Add a new player', () => editPlayer(null));
   const none = !selected.length;
   $$('.hunt-btn').forEach(b => b.disabled = none);
+  $$('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
+  $('#homeward').checked = !!S.homeward;
+  const sz = sizesFor(S.mode), verb = S.mode === 'bike' ? 'ride' : 'walk';
+  $$('.hunt-btn').forEach(b => { const r = sz[b.dataset.size]; b.querySelector('.szlbl').innerHTML = (r[0] ? `${r[0]}–${r[1]} m ` : `Up to ${r[1]} m `) + verb + lockMark(['start', b.dataset.size]); });
+  $$('#modeSeg button').forEach(b => b.innerHTML = (b.dataset.m === 'walk' ? '🚶 Walking' : '🚲 Riding') + (b.dataset.m !== S.mode ? lockMark('mode') : ''));
+  $('#homewardLbl').innerHTML = '🏠 Put the card on the way home' + lockMark('homeward');
+  $('#engineWarn').innerHTML = (TH.VERSION || 0) < 4 ? '<div class="cardbox err">⚠️ engine.js on the website is an old version, so cards can land outside your area. Upload the new engine.js.</div>' : '';
+  const gb = $('#gameBox');
+  if (session.active && session.finds.length && !(hunt && hunt.target)) {
+    gb.innerHTML = `<div class="cardbox" style="text-align:center"><b>Today's game: ${session.finds.length} card${session.finds.length === 1 ? '' : 's'} found · ${fmtKm(session.dist)}</b>
+      <button class="ghost sm" id="endGame2" style="width:100%;margin-top:8px">🏁 End game</button></div>`;
+    $('#endGame2').onclick = () => guard('endGame', 'End the game', confirmEnd);
+  } else gb.innerHTML = '';
   $('#startStatus').textContent = !players.length ? 'Add a player to start hunting!' : none ? 'Tap who\'s hunting first.' : '';
   // paused hunt
   const rb = $('#resumeBox');
@@ -865,24 +1295,31 @@ function renderStart() {
     rb.innerHTML = `<div class="resume"><div class="t">▶️ A card is still hidden!</div>
       <div>${who.map(w => w.em + ' ' + esc(w.name)).join(' · ') || 'No players'}${d != null ? ` · about ${fmtKm(d)} away` : ''}</div>
       <button class="gold" id="resumeBtn">▶️ Carry on hunting</button>
-      <button class="ghost sm" id="dropBtn" style="color:#fff;border-color:rgba(255,255,255,.4)">Start a new hunt instead (hold)</button></div>`;
+      <button class="ghost sm" id="dropBtn" style="color:#fff;border-color:rgba(255,255,255,.4)">🏁 End game (no card left waiting)</button></div>`;
     $('#resumeBtn').onclick = () => resumeHunt();
-    holdButton($('#dropBtn'), 1200, () => { hunt = null; saveHunt(); renderStart(); });
+    $('#dropBtn').onclick = () => guard('endGame', 'End the game', confirmEnd);
   } else rb.innerHTML = '';
 }
-$$('.hunt-btn').forEach(b => b.onclick = () => beginHunt(b.dataset.size));
+$$('.hunt-btn').forEach(b => b.onclick = () => guard(['start', b.dataset.size, S.homeward ? 'homeward' : null], 'Start this hunt', () => beginHunt(b.dataset.size, S.homeward)));
+$$('#modeSeg button').forEach(b => b.onclick = () => { if (b.dataset.m === S.mode) return; guard('mode', 'Switch walking / riding', () => { S.mode = b.dataset.m; saveSettings(); renderStart(); }); });
+$('#homeward').onchange = e => {
+  const want = e.target.checked; e.target.checked = !!S.homeward;
+  guard(want ? 'homeward' : null, 'Turn on “on the way home”', () => { S.homeward = want; saveSettings(); renderStart(); });
+};
 $('#openAlbum').onclick = () => { albumPlayer = selected[0] || (players[0] && players[0].id); show('album'); };
 $('#openQuiz').onclick = () => openQuiz(selected[0] || (players[0] && players[0].id));
-holdButton($('#parentBtn'), 1200, () => show('parent'));
+$('#parentBtn').onclick = () => askPin('Open the grown-up settings', () => show('parent'));
 
 /* ---------------- hunt ---------------- */
 const STREAK_GAP = 15 * 60000;
 function activeMs() { return !hunt ? 0 : hunt.activeMs + (hunt.paused ? 0 : Date.now() - hunt.resumedAt); }
-function beginHunt(size) {
+function goalPos() { return S.homeGoal === 'start' && session.startPos ? session.startPos : home; }
+function beginHunt(size, homeward) {
   if (!selected.length) return;
   audio(); startCompass(); startGps();
-  if (!session.lastFoundAt || Date.now() - session.lastFoundAt > STREAK_GAP) { session.streak = 0; saveSession(); }
-  hunt = { size, hunters: selected.slice(), target: null, activeMs: 0, resumedAt: Date.now(), paused: false, lastTick: Date.now() };
+  ensureSession();
+  if (!session.lastFoundAt || Date.now() - session.lastFoundAt > STREAK_GAP) { session.streak = 0; session.fastLegs = 0; saveSession(); }
+  hunt = { size, mode: S.mode, homeward: !!homeward, hunters: selected.slice(), target: null, activeMs: 0, resumedAt: Date.now(), paused: false, lastTick: Date.now() };
   saveHunt();
   show('hunt');
 }
@@ -894,23 +1331,69 @@ function resumeHunt() {
 function stopForNow() {
   if (!hunt) return show('start');
   hunt.activeMs = activeMs(); hunt.paused = true; saveHunt();
-  session.streak = 0; saveSession();
+  session.streak = 0; session.fastLegs = 0; saveSession();
   show('start');
 }
 $('#stopBtn').onclick = () => {
   const st = session.streak;
-  openModal(`<h2>⏸️ Stop for now?</h2><p>Your card will stay hidden in the same spot, ready for next time.</p>${st ? `<p class="small">Your 🔥 ${st} in a row streak will end.</p>` : ''}
-    <div class="row"><button class="ghost" id="mKeep">Keep hunting</button><button class="gold" id="mStop">Stop</button></div>`);
+  openModal(`<h2>Take a break?</h2>
+    <button class="gold" id="mStop">⏸️ Stop for now${lockMark('stop')}<br><small style="font-weight:600">The card stays hidden here for next time</small></button>
+    <button class="red" id="mEnd">🏁 End game${lockMark('endGame')}<br><small style="font-weight:600">No card left waiting. See what you found today.</small></button>
+    ${st ? `<p class="small">Either way your 🔥 ${st} in a row streak ends.</p>` : ''}
+    <button class="ghost" id="mKeep">Keep hunting</button>`);
   $('#mKeep').onclick = closeModal;
-  $('#mStop').onclick = () => { closeModal(); stopForNow(); };
+  $('#mStop').onclick = () => { closeModal(); guard('stop', 'Stop for now', stopForNow); };
+  $('#mEnd').onclick = () => { closeModal(); guard('endGame', 'End the game', endGame); };
 };
+function confirmEnd() {
+  openModal(`<h2>🏁 End the game?</h2><p>${hunt && hunt.target ? 'The hidden card will disappear. ' : ''}You'll see everything you found today.</p>
+    <div class="row"><button class="ghost" id="mNo">Not yet</button><button class="red" id="mYes">End game</button></div>`);
+  $('#mNo').onclick = closeModal;
+  $('#mYes').onclick = () => { closeModal(); endGame(); };
+}
+function endGame() {
+  stopSpeech();
+  const done = session;
+  hunt = null; saveHunt();
+  session = Object.assign(newSession(), { active: false }); saveSession();
+  showSummary(done);
+}
+function showSummary(g) {
+  const mins = Math.max(1, Math.round(((g.lastAt || Date.now()) - (g.startedAt || Date.now())) / 60000));
+  const byP = {};
+  (g.finds || []).forEach(f => { (byP[f.pid] = byP[f.pid] || []).push(f); });
+  const ids = Object.keys(byP);
+  $('#summaryBody').innerHTML = `
+    <div class="cardbox" style="text-align:center">
+      <div style="font-size:56px">🏁</div>
+      <h1 style="font-size:28px">Game over!</h1>
+      <p style="font-size:18px;font-weight:800;margin-top:6px">${(g.finds || []).length} card${(g.finds || []).length === 1 ? '' : 's'} · ${fmtKm(g.dist || 0)} ${g.legs ? `· ${g.legs} hunt${g.legs === 1 ? '' : 's'}` : ''} · ${mins} min</p>
+    </div>
+    ${ids.length ? ids.map(pid => { const pl = playerById(pid); if (!pl) return ''; return `
+      <div class="cardbox"><h2>${pl.em} ${esc(pl.name)} found ${byP[pid].length}</h2>
+      <div class="grid" style="margin-top:10px">${byP[pid].map(f => { const c = CARD[f.cid]; return `<div class="mcard" data-card="${c.id}" style="--rc:${RARITY[c.r].col};--cc:${CATS[c.cat].col}">${f.isNew ? '<span class="x" style="background:var(--green)">NEW</span>' : ''}${photoBox(c, 'ph').replace('<div class="', `<div data-photo="${c.id}" class="`)}<div class="n">${esc(c.name)}</div></div>`; }).join('')}</div></div>`; }).join('')
+      : '<p style="text-align:center">No cards this time. Next time!</p>'}
+    <button class="gold" id="sumDone">Back to start</button>`;
+  show('summary');
+  $$('#summaryBody [data-card]').forEach(el => el.onclick = () => showCard(+el.dataset.card));
+  $('#sumDone').onclick = () => show('start');
+  withPhotos((g.finds || []).map(f => f.cid));
+  if ((g.finds || []).length) fanfare();
+}
 
-let huntTimer = 0, distHist = [], arrowAngle = 0, lastTemp = '';
+let huntTimer = 0, distHist = [], arrowAngle = 0, lastTemp = '', homeOffered = false;
+function offerEndAtHome() {
+  openModal(`<h2>🏠 You're home!</h2><p>There's no room for another card between here and home.</p>
+    <div class="row"><button class="ghost" id="mExplore">Hide one nearby</button><button class="red" id="mEndH">🏁 End game</button></div>`);
+  $('#mExplore').onclick = () => { closeModal(); hunt.homeward = false; saveHunt(); homeOffered = false; huntTick(); };
+  $('#mEndH').onclick = () => { closeModal(); endGame(); };
+}
 function onHuntEnter() {
   keepAwake(); startGps(); startCompass(); audio();
-  distHist = []; lastTemp = ''; beepGap = null; beepLoop();
+  distHist = []; lastTemp = ''; beepGap = null; homeOffered = false; beepLoop();
   const who = hunt.hunters.map(id => playerById(id)).filter(Boolean);
-  $('#hunters').textContent = who.map(w => w.em).join(' ');
+  $('#giveUpBtn').innerHTML = '🔄 New spot' + lockMark('newSpot');
+  $('#hunters').textContent = who.map(w => w.em).join(' ') + (hunt.mode === 'bike' ? ' 🚲' : '') + (hunt.homeward ? ' 🏠' : '');
   $('#hint').textContent = hunt.target ? '' : 'Finding where you are…';
   clearInterval(huntTimer); huntTimer = setInterval(huntTick, 250);
   huntTick();
@@ -920,29 +1403,46 @@ function onHuntLeave() {
   try { wake && wake.release(); } catch (e) {} wake = null;
 }
 function setGpsChip(txt, cls) { const c = $('#gpsChip'); c.textContent = txt; c.className = 'gps ' + (cls || ''); }
-function sizeRange(size) { const r = S.sizes[size] || S.sizes.medium; return { minD: r[0], maxD: r[1] }; }
+function sizeRange(size, mode) { const sz = sizesFor(mode || S.mode); const r = sz[size] || sz.medium; return { minD: r[0], maxD: r[1] }; }
 
 function makeTarget(p) {
   if (!G) return 'nomap';
   const recent = (LS.get('recentSpots', [])).slice(-8);
-  const { minD, maxD } = sizeRange(hunt.size);
+  const { minD, maxD } = sizeRange(hunt.size, hunt.mode);
+  if (!session.startPos) { session.startPos = { lat: p.lat, lon: p.lon }; saveSession(); }
+  const towards = hunt.homeward ? goalPos() : null;
   let r = null;
   for (const f of [1, 1.3, 1.7]) {
-    r = TH.placeTreasure(G, p, { minD: minD / f, maxD: maxD * f, inArea, avoid: recent, parkShare: S.parksOn ? 0.35 : 0 });
+    // the app double-checks every spot is inside the area, whatever engine.js does
+    for (let k = 0; k < 6; k++) {
+      r = TH.placeTreasure(G, p, { minD: minD / f, maxD: maxD * f, inArea, towards, avoid: recent, parkShare: S.parksOn ? 0.35 : 0, openZones: zones('open'), zoneShare: 0.2 });
+      if (!r || r.error || inArea(r.lat, r.lon)) break;
+      r = { error: 'none' };
+    }
     if (r && !r.error) break;
-    if (r && r.error === 'far') break;
+    if (r && ['far', 'home', 'noroute'].includes(r.error)) break;
   }
+  if (r && r.error === 'noroute' && towards) { hunt.homeward = false; saveHunt(); return 'noroute'; }
   if (!r || r.error) return r ? r.error : 'none';
-  hunt.target = { lat: r.lat, lon: r.lon, kind: r.kind, walk: Math.round(r.walk), park: r.parkName || '', bonus: r.radiusBonus };
+  hunt.target = { lat: r.lat, lon: r.lon, kind: r.kind, walk: Math.round(r.walk), park: r.parkName || '', bonus: r.radiusBonus, toGo: r.toGo != null ? Math.round(r.toGo) : null, finalLeg: !!r.finalLeg };
   hunt.activeMs = 0; hunt.resumedAt = Date.now();   // the speed clock starts when the card is hidden
   saveHunt();
   return 'ok';
 }
 // Luck from speed (0..1)
-function speedLuck(ms, walk) {
-  const expected = walk / 1.0 + 20;             // seconds at an easy kids' walking pace
-  const ratio = expected / Math.max(1, ms / 1000);
-  return Math.max(0, Math.min(1, (ratio - 0.9) / 0.8));
+const PACE = { walk: 1.0, bike: 2.5 };            // easy kids' pace, metres per second
+const TOO_FAST = { walk: 3.2, bike: 8 };          // faster than this average doesn't count (car? scooter?)
+const TIRED = [1, 0.7, 0.5, 0.35];                // speed bonus after 0, 1, 2, 3+ fast legs in a row
+function rawSpeed(ms, walk, mode, live) {
+  mode = mode || 'walk';
+  const secs = Math.max(1, ms / 1000);
+  if (!live && walk / secs > TOO_FAST[mode]) return { sp: 0, tooFast: true };   // only judged when the card is found
+  const ratio = (walk / PACE[mode] + 20) / secs;
+  return { sp: Math.max(0, Math.min(1, (ratio - 0.9) / 0.8)), tooFast: false };
+}
+function speedLuck(ms, walk, mode) {   // live value for the bonus bar
+  const r = rawSpeed(ms, walk, mode, true);
+  return r.sp * TIRED[Math.min(session.fastLegs || 0, 3)];
 }
 const streakLuck = st => Math.min(1, st / 4);
 
@@ -965,7 +1465,10 @@ function huntTick() {
     if (res !== 'ok') {
       $('#hint').textContent = res === 'nomap' ? 'No map yet. A grown-up needs to download it.' :
         res === 'far' ? '😕 Can\'t find a street or path near you. Walk to the nearest footpath.' :
-          '😕 Couldn\'t find a spot that far away from here. Try a different length.';
+          res === 'home' ? '🏠 You\'re already home! Tap ⏸️ and choose 🏁 End game.' :
+            res === 'noroute' ? 'Can\'t find a way home from here, so this card goes anywhere nearby…' :
+              '😕 Couldn\'t find a spot that far away from here. Try a different length.';
+      if (res === 'home' && !homeOffered) { homeOffered = true; offerEndAtHome(); }
       return;
     }
     $('#hint').textContent = '';
@@ -992,9 +1495,10 @@ function huntTick() {
   $('#therm div').style.width = (frac * 100) + '%';
   const hue = 220 - 210 * frac;
   $('#hunt').style.background = `linear-gradient(180deg, hsl(${hue},55%,22%), hsl(${hue},60%,32%))`;
-  const sl = speedLuck(activeMs(), t.walk);
+  const sl = speedLuck(activeMs(), t.walk, hunt.mode);
+  const tired = (session.fastLegs || 0) > 0;
   $('#speed div').style.width = (sl * 100) + '%';
-  $('#speedTxt').textContent = sl > 0.66 ? 'Super fast!' : sl > 0.33 ? 'Quick!' : sl > 0 ? 'Hurry!' : 'All gone';
+  $('#speedTxt').textContent = (tired ? '😮‍💨 Tired legs · ' : '') + (sl > 0.66 ? 'Super fast!' : sl > 0.33 ? 'Quick!' : sl > 0 ? 'Hurry!' : 'All gone');
 
   const hd = currentHeading();
   const brg = TH.bearing(p.lat, p.lon, t.lat, t.lon);
@@ -1014,7 +1518,7 @@ function huntTick() {
   let hint = '';
   if (!close && hd.h == null) hint = 'Walk a few steps so the arrow can work out which way you\'re facing.';
   else if (!close && p.acc > 25 && !sim) hint = 'GPS is fuzzy here. Keep going, it\'ll catch up.';
-  else if (!close) hint = t.kind === 'park' ? '🌳 Follow paths and the park, not a straight line!' : 'Follow the footpaths. The arrow points as the bird flies.';
+  else if (!close) hint = hunt.homeward ? (t.finalLeg ? '🏠 This card is right near home!' : '🏠 This card is on the way home.') : t.kind === 'park' ? '🌳 Follow paths and the park, not a straight line!' : 'Follow the footpaths. The arrow points as the bird flies.';
   $('#hint').textContent = hint;
 
   beepGap = d < 60 ? Math.max(120, Math.min(1500, d * 25)) : null;
@@ -1104,9 +1608,13 @@ function foundIt() {
   if (!hunt || !hunt.target) return;
   const t = hunt.target;
   const ms = activeMs();
-  const sp = speedLuck(ms, t.walk), stBefore = session.streak, sk = streakLuck(stBefore);
+  ensureSession();
+  const raw = rawSpeed(ms, t.walk, hunt.mode), tiredBefore = session.fastLegs || 0;
+  const sp = raw.sp * TIRED[Math.min(tiredBefore, 3)], stBefore = session.streak, sk = streakLuck(stBefore);
   const luck = Math.min(1, 0.7 * sp + 0.7 * sk);
-  session.streak = stBefore + 1; session.lastFoundAt = Date.now(); saveSession();
+  session.streak = stBefore + 1; session.lastFoundAt = Date.now();
+  session.fastLegs = raw.sp > 0.5 ? tiredBefore + 1 : raw.sp < 0.2 ? 0 : Math.max(0, tiredBefore - 1);
+  session.dist += t.walk || 0; session.legs = (session.legs || 0) + 1;
   const spots = LS.get('recentSpots', []); spots.push({ lat: t.lat, lon: t.lon }); LS.set('recentSpots', spots.slice(-8));
   reveals = [];
   const hunters = hunt.hunters.map(id => playerById(id)).filter(Boolean);
@@ -1116,10 +1624,12 @@ function foundIt() {
     pl.cards[c.id] = had + 1;
     pl.log = (pl.log || []).concat([{ id: c.id, at: Date.now() }]).slice(-500);
     reveals.push({ pid: pl.id, cid: c.id, isNew: !had, count: had + 1, shown: false });
+    session.finds.push({ pid: pl.id, cid: c.id, isNew: !had });
   }
+  saveSession();
   savePlayers();
   fetchPhotos(reveals.map(r => r.cid)).then(() => reveals.forEach(r => { const ph = photos[r.cid]; if (ph && ph.src) new Image().src = ph.src; }));
-  lastBonus = { sp, streak: session.streak, luck, mins: Math.max(1, Math.round(ms / 60000)), walk: t.walk };
+  lastBonus = { sp, raw: raw.sp, tooFast: raw.tooFast, tired: tiredBefore > 0 && raw.sp > 0.3, streak: session.streak, luck, mins: Math.max(1, Math.round(ms / 60000)), walk: t.walk, mode: hunt.mode, home: t.finalLeg && hunt.homeward };
   const lastSize = hunt.size, lastHunters = hunt.hunters;
   hunt = null; saveHunt();
   LS.set('lastHunt', { size: lastSize, hunters: lastHunters });
@@ -1130,8 +1640,10 @@ function foundIt() {
 }
 function renderReveal() {
   const b = lastBonus;
-  const chips = [`🚶 ${b.walk} m in ${b.mins} min`];
-  if (b.sp > 0.33) chips.push(b.sp > 0.66 ? '⚡ Super speedy!' : '⚡ Speedy!');
+  const chips = [`${b.mode === 'bike' ? '🚲' : '🚶'} ${b.walk} m in ${b.mins} min`];
+  if (b.tooFast) chips.push('🚗 Too fast to count!');
+  else if (b.sp > 0.33) chips.push(b.sp > 0.66 ? '⚡ Super speedy!' : '⚡ Speedy!');
+  if (b.tired) chips.push('😮‍💨 Tired legs: smaller speed bonus');
   if (b.streak > 1) chips.push(`🔥 ${b.streak} in a row!`);
   if (b.luck > 0.15) chips.push(`🍀 Rare cards ${b.luck > 0.6 ? 'much ' : ''}more likely`);
   $('#bonusChips').innerHTML = chips.map(c => `<span>${c}</span>`).join('');
@@ -1159,16 +1671,22 @@ function renderReveal() {
   const nx = more ? playerById(reveals[revealIdx + 1].pid) : null;
   $('#foundBtns').innerHTML = `<button class="speak" id="rSpeak">🔊 Read it to me</button>` + (more
     ? `<button class="gold" id="rNext">Next: ${nx ? nx.em + ' ' + esc(nx.name) : 'next'}'s card ➜</button>`
-    : `<button class="green" id="againBtn">🗺️ Hunt again from here</button><button class="ghost" id="homeBtn">⏸️ Stop for now</button>`);
+    : (b.home ? '<p style="font-weight:900;font-size:20px">🏠 You made it home!</p>' : '') +
+      `<button class="green" id="againBtn">🗺️ Next card from here</button>
+       <button class="gold" id="homeNext">🏠 Next card on the way home${lockMark('homeward')}</button>
+       <button class="${b.home ? 'red' : 'ghost'}" id="homeBtn">🏁 End game${lockMark('endGame')}</button>`);
   $('#rSpeak').onclick = () => speak(cardSpeech(c));
   if (more) $('#rNext').onclick = () => { stopSpeech(); revealIdx++; renderReveal(); };
   else {
-    $('#againBtn').onclick = () => { stopSpeech(); const lh = LS.get('lastHunt', {}); selected = (lh.hunters || selected).filter(id => playerById(id)); beginHunt(lh.size || 'medium'); };
-    $('#homeBtn').onclick = () => { stopSpeech(); session.streak = 0; saveSession(); show('start'); };
+    const again = homeward => { stopSpeech(); const lh = LS.get('lastHunt', {}); selected = (lh.hunters || selected).filter(id => playerById(id)); beginHunt(lh.size || 'medium', homeward); };
+    const sz = (LS.get('lastHunt', {}).size) || 'medium';
+    $('#againBtn').onclick = () => guard(['start', sz], 'Start the next hunt', () => again(false));
+    $('#homeNext').onclick = () => guard(['start', sz, 'homeward'], 'Next card on the way home', () => again(true));
+    $('#homeBtn').onclick = () => guard('endGame', 'End the game', endGame);
   }
 }
-holdButton($('#giveUpBtn'), 1200, () => { if (hunt) { hunt.target = null; saveHunt(); distHist = []; lastTemp = ''; $('#hint').textContent = 'Finding a new spot…'; huntTick(); } });
-holdButton($('#huntParentBtn'), 1200, () => show('parent'));
+$('#giveUpBtn').onclick = () => guard('newSpot', 'Swap to a new spot', () => { if (hunt) { hunt.target = null; saveHunt(); distHist = []; lastTemp = ''; $('#hint').textContent = 'Finding a new spot…'; huntTick(); } });
+$('#huntParentBtn').onclick = () => askPin('Open the grown-up settings', () => show('parent'));
 
 function cardHTML(c, count) {
   const cat = CATS[c.cat], rar = RARITY[c.r], L = labels(c.cat);
@@ -1244,88 +1762,152 @@ $('#albumBack').onclick = () => show('start');
 /* ---------------- quiz ---------------- */
 let Q = null;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Ages grow by themselves: age given + years since it was set
+function ageNow(p) { return p.age == null ? null : p.age + Math.floor((Date.now() - (p.ageAt || Date.now())) / (365.25 * 864e5)); }
+const BANDS = {
+  little: { name: 'Little Explorer (up to 5)', n: 6, opts: 3, mix: { 1: 1 } },
+  middle: { name: 'Explorer (6–8)', n: 10, opts: 3, mix: { 1: 0.3, 2: 0.7 } },
+  big: { name: 'Expert (9–12)', n: 10, opts: 4, mix: { 2: 0.35, 3: 0.65 } }
+};
+function band(p) { const a = ageNow(p); return a == null ? 'middle' : a <= 5 ? 'little' : a <= 8 ? 'middle' : 'big'; }
+// "Kookaburras are famous…" -> "___ are famous…" so the fact doesn't give the answer away
+function maskName(text, name) {
+  let t = text;
+  name.replace(/\(.*?\)/g, '').split(/[\s-]+/).filter(w => w.length >= 3 && !/^(the|and)$/i.test(w)).forEach(w => {
+    t = t.replace(new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(e?s)?\\b', 'gi'), '___');
+  });
+  return t.replace(/(___[\s-]*)+/g, '___ ');
+}
 function openQuiz(pid) {
   show('quiz');
   if (!players.length) { $('#quizWrap').innerHTML = `<button class="ghost sm" id="qBack">← Back</button><p>Add a player first.</p>`; $('#qBack').onclick = () => show('start'); return; }
   if (!playerById(pid)) pid = players[0].id;
-  const p = playerById(pid);
+  const p = playerById(pid), B = BANDS[band(p)];
   const mine = CARDS.filter(c => p.cards[c.id]);
+  const best = (p.quizBestBy || {})[band(p)] || 0;
   $('#quizWrap').innerHTML = `
     <div class="row"><button class="ghost sm" id="qBack" style="flex:0 0 auto">← Back</button><h2 style="text-align:right">❓ Card Quiz</h2></div>
     <div class="tabs" id="quizPlayers"></div>
     <div class="qcard">
       <div class="qem">${p.em}</div>
       <div class="qtext">${esc(p.name)}'s quiz</div>
-      ${mine.length < 3 ? `<p>Find at least 3 cards to unlock the quiz. You have ${mine.length} so far!</p>` :
-      `<p>10 questions about the ${mine.length} cards you've found.</p>
-       <p class="small" style="margin-top:6px">Best score: ${p.quizBest || 0}/10</p>
+      <p style="font-weight:800">Level: ${B.name}</p>
+      ${mine.length < 3 ? `<p style="margin-top:8px">Find at least 3 cards to unlock the quiz. You have ${mine.length} so far!</p>` :
+      `<p style="margin-top:6px">${B.n} questions about the ${mine.length} cards you've found.</p>
+       <p class="small" style="margin-top:6px">Best score: ${best}/${B.n}</p>
        <button class="green" id="qStart" style="width:100%;margin-top:14px">Start quiz ➜</button>`}
+      ${ageNow(p) == null ? '<p class="small" style="margin-top:10px">Tip: a grown-up can add an age in Grown-ups → Players to set the level.</p>' : ''}
     </div>`;
   playerTabs($('#quizPlayers'), pid, id => openQuiz(id));
   $('#qBack').onclick = () => show('start');
   if ($('#qStart')) $('#qStart').onclick = () => startQuiz(p, mine);
 }
+function buildQuestion(it, B, bandKey) {
+  const c = it.c, nOpt = B.opts;
+  if (it.type === 'pic') {   // "Which one is the koala?" - choose the picture
+    const others = shuffle(CARDS.filter(o => o.id !== c.id && (bandKey === 'little' ? o.cat !== c.cat : true))).slice(0, nOpt - 1);
+    return { c, type: 'pic', text: `Which one is the ${c.name}?`, right: String(c.id), opts: shuffle([c, ...others]).map(o => ({ v: String(o.id), card: o })) };
+  }
+  if (it.type === 'fact') {  // "Which card is this about?" + a fact with the name hidden
+    const fact = maskName(c.f[Math.floor(Math.random() * c.f.length)], c.name);
+    const same = shuffle(CARDS.filter(o => o.id !== c.id && o.cat === c.cat));
+    const others = same.concat(shuffle(CARDS.filter(o => o.cat !== c.cat))).slice(0, nOpt - 1);
+    return { c, type: 'fact', text: 'Which card is this about?', quote: fact, right: c.name, opts: shuffle([c.name, ...others.map(o => o.name)]).map(v => ({ v })) };
+  }
+  const q = it.q;
+  return { c, type: 'text', text: q[0], right: q[1], opts: shuffle([q[1], ...shuffle(q.slice(2)).slice(0, nOpt - 1)]).map(v => ({ v })) };
+}
 function startQuiz(p, mine) {
-  let pool = [];
-  for (const c of mine) for (const q of c.q.concat(statQuestions(c))) pool.push({ c, q });
-  pool = shuffle(pool);
-  // spread across cards: at most 2 questions from the same card
-  const per = {}, qs = [];
-  for (const it of pool) { if ((per[it.c.id] || 0) >= 2) continue; per[it.c.id] = (per[it.c.id] || 0) + 1; qs.push(it); if (qs.length === 10) break; }
-  while (qs.length < 10 && pool.length) qs.push(pool[qs.length % pool.length]);
-  Q = { p, qs, i: 0, score: 0, answered: false };
-  withPhotos(qs.map(x => x.c.id));
+  const bandKey = band(p), B = BANDS[bandKey];
+  const pool = [];
+  for (const c of mine) {
+    c.q.forEach(q => pool.push({ c, q, lvl: 2, type: 'text' }));
+    statQuestions(c).forEach(q => pool.push({ c, q, lvl: q.lvl || 2, type: 'text' }));
+    pool.push({ c, lvl: 1, type: 'pic' });
+    pool.push({ c, lvl: 3, type: 'fact' });
+  }
+  const byLvl = { 1: shuffle(pool.filter(x => x.lvl === 1)), 2: shuffle(pool.filter(x => x.lvl === 2)), 3: shuffle(pool.filter(x => x.lvl === 3)) };
+  const lvls = Object.keys(B.mix).map(Number);
+  const per = {}, used = new Set(), qs = [];
+  const take = lv => {
+    const list = byLvl[lv] || [];
+    const k = list.findIndex(it => !used.has(it) && (per[it.c.id] || 0) < 2);
+    if (k < 0) return null;
+    const it = list[k]; used.add(it); per[it.c.id] = (per[it.c.id] || 0) + 1; return it;
+  };
+  for (let n = 0; n < B.n; n++) {
+    let x = Math.random(), lv = lvls[lvls.length - 1];
+    for (const l of lvls) { x -= B.mix[l]; if (x <= 0) { lv = l; break; } }
+    // fall back to the band's other levels, then to anything, if this level has run out
+    const it = take(lv) || lvls.map(take).find(Boolean) || [1, 2, 3].map(take).find(Boolean);
+    if (!it) break;
+    qs.push(buildQuestion(it, B, bandKey));
+  }
+  Q = { p, qs, i: 0, score: 0, answered: false, band: bandKey };
+  withPhotos(qs.flatMap(x => [x.c.id].concat(x.type === 'pic' ? x.opts.map(o => o.card.id) : [])));
   audio();
   renderQ();
 }
 function renderQ() {
   const { qs, i } = Q;
   if (i >= qs.length) return quizEnd();
-  const { c, q } = qs[i];
-  const opts = shuffle(q.slice(1));
+  const q = qs[i], c = q.c, little = Q.band === 'little';
   Q.answered = false;
+  let head;
+  if (q.type === 'pic') head = `<div class="qem">❓</div>`;
+  else if (q.type === 'fact') head = `<div class="qem">🕵️</div><div class="qcard" style="background:#fff7df;font-size:18px;font-style:italic;margin:6px 0">“${esc(q.quote)}”</div>`;
+  else head = `<div style="--cc:${CATS[c.cat].col};border-radius:14px;overflow:hidden;margin-bottom:8px">${photoBox(c, 'tc-photo').replace('<div class="', `<div data-photo="${c.id}" class="`)}</div>
+      <div class="small" style="font-weight:800">${CATS[c.cat].em} ${esc(c.name)}</div>`;
+  const optsHtml = q.type === 'pic'
+    ? `<div class="grid" style="grid-template-columns:repeat(${q.opts.length === 4 ? 2 : 3},1fr)">${q.opts.map(o => `<button class="mcard" data-o="${o.v}" style="--rc:#c9bfa5;--cc:${CATS[o.card.cat].col};padding:6px;box-shadow:0 3px 0 rgba(0,0,0,.15)">${photoBox(o.card, 'ph').replace('<div class="', `<div data-photo="${o.card.id}" style="height:${little ? 110 : 90}px" class="`)}${little ? '' : `<div class="n">${esc(o.card.name)}</div>`}</button>`).join('')}</div>`
+    : `<div class="opts">${q.opts.map(o => `<button data-o="${esc(o.v)}">${esc(o.v)}</button>`).join('')}</div>`;
   $('#quizWrap').innerHTML = `
     <div class="row"><button class="ghost sm" id="qQuit" style="flex:0 0 auto">✖ Quit</button><b style="text-align:right">Question ${i + 1} of ${qs.length} · ⭐ ${Q.score}</b></div>
     <div class="prog"><div style="width:${i / qs.length * 100}%"></div></div>
-    <div class="qcard">
-      <div style="--cc:${CATS[c.cat].col};border-radius:14px;overflow:hidden;margin-bottom:8px">${photoBox(c, 'tc-photo').replace('<div class="', `<div data-photo="${c.id}" class="`)}</div>
-      <div class="small" style="font-weight:800">${CATS[c.cat].em} ${esc(c.name)}</div>
-      <div class="qtext">${esc(q[0])}</div>
+    <div class="qcard">${head}
+      <div class="qtext">${esc(q.text)}</div>
       <button class="speak" id="qSpeak">🔊 Read it</button>
     </div>
-    <div class="opts">${opts.map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+    ${optsHtml}
     <div id="qAfter"></div>`;
-  const say = () => speak(q[0] + ' ... ' + opts.map((o, k) => o).join('? ... ') + '?');
+  const say = () => speak(q.type === 'pic' ? q.text : q.type === 'fact' ? `${q.text} ... ${q.quote.replace(/___/g, 'blank')} ... ${q.opts.map(o => o.v).join('? ... ')}?` : q.text + ' ... ' + q.opts.map(o => o.v).join('? ... ') + '?');
   $('#qSpeak').onclick = say;
   refreshPhotosOnScreen();
-  if (S.readAloud) setTimeout(say, 250);
+  if (S.readAloud || little) setTimeout(say, 250);
   $('#qQuit').onclick = () => { stopSpeech(); openQuiz(Q.p.id); };
   $$('[data-o]').forEach(b => b.onclick = () => {
     if (Q.answered) return; Q.answered = true;
-    const right = b.dataset.o === q[1];
-    $$('[data-o]').forEach(x => { if (x.dataset.o === q[1]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+    const right = b.dataset.o === q.right;
+    $$('[data-o]').forEach(x => {
+      if (x.dataset.o === q.right) { x.classList.add('right'); if (q.type === 'pic') x.style.borderColor = 'var(--green)'; }
+      else if (x === b) { x.classList.add('wrong'); if (q.type === 'pic') x.style.borderColor = 'var(--red)'; }
+    });
     if (right) { Q.score++; tune([784, 1047], 110); } else if (S.sound) beep(200, 0.3, 0.15, 'square');
-    const fact = c.f[Math.floor(Math.random() * c.f.length)];
-    const msg = right ? '✅ Correct!' : `❌ Not quite. The answer is: ${q[1]}`;
+    const answerText = q.type === 'pic' ? `this is the ${c.name}` : q.right;
+    const fact = q.type === 'fact' ? `It's the ${c.name}!` : c.f[Math.floor(Math.random() * c.f.length)];
+    const msg = right ? '✅ Correct!' : `❌ Not quite. ${q.type === 'pic' ? 'The green one is the ' + c.name : 'The answer is: ' + q.right}`;
     $('#qAfter').innerHTML = `<div class="qcard" style="margin-top:12px;text-align:left"><b style="font-size:19px">${esc(msg)}</b><p style="margin-top:6px">💡 ${esc(fact)}</p></div>
       <button class="gold" id="qNext" style="width:100%;margin-top:12px">${Q.i + 1 < qs.length ? 'Next question ➜' : 'See my score ➜'}</button>`;
-    if (S.readAloud) speak((right ? 'Correct! ' : 'Not quite. The answer is ' + q[1] + '. ') + fact);
+    if (S.readAloud || little) speak((right ? 'Correct! ' : `Not quite. ${q.type === 'pic' ? 'The green one is the ' + c.name : 'The answer is ' + q.right}. `) + fact);
     $('#qNext').onclick = () => { Q.i++; renderQ(); };
     $('#qNext').scrollIntoView({ behavior: 'smooth', block: 'end' });
   });
 }
 function quizEnd() {
   const { p, score, qs } = Q;
-  const best = score > (p.quizBest || 0);
-  if (best) p.quizBest = score;
+  p.quizBestBy = p.quizBestBy || {};
+  const best = score > (p.quizBestBy[Q.band] || 0);
+  if (best) p.quizBestBy[Q.band] = score;
+  p.quizBest = Math.max(p.quizBest || 0, score);
   p.quizPlays = (p.quizPlays || 0) + 1; savePlayers();
-  const stars = score >= 9 ? 3 : score >= 6 ? 2 : score >= 3 ? 1 : 0;
+  const pct = score / qs.length;
+  const stars = pct >= 0.85 ? 3 : pct >= 0.6 ? 2 : pct >= 0.3 ? 1 : 0;
   $('#quizWrap').innerHTML = `
     <div class="qcard" style="margin-top:20px">
       <div class="qem">${p.em}</div>
       <div class="qtext">${esc(p.name)} got ${score} out of ${qs.length}!</div>
       <div style="font-size:54px">${'⭐'.repeat(stars) || '🙂'}</div>
-      ${best ? '<p style="font-weight:900;color:var(--green)">🏆 New best score!</p>' : `<p class="small">Best score: ${p.quizBest}/10</p>`}
+      ${best ? '<p style="font-weight:900;color:var(--green)">🏆 New best score!</p>' : `<p class="small">Best score: ${p.quizBestBy[Q.band]}/${qs.length}</p>`}
       <p class="small" style="margin-top:8px">Find more cards to get new questions.</p>
     </div>
     <button class="green" id="qAgain">🔁 Play again</button>
@@ -1342,13 +1924,15 @@ function onParentEnter() {
   startGps();
   $('#radius').value = S.radius;
   ['sound', 'vibe', 'parksOn', 'practice', 'readAloud'].forEach(k => $('#' + k).checked = !!S[k]);
-  $('#szShort').value = S.sizes.short.join('-'); $('#szMedium').value = S.sizes.medium.join('-'); $('#szLong').value = S.sizes.long.join('-');
+  fillSizes(); $('#homeGoal').value = S.homeGoal;
+  $('#previewInfo').textContent = '';
   peek = false; $('#peekBtn').textContent = '👀 Show card spot';
   $('#foundOverride').disabled = !(hunt && hunt.target);
   refreshAreaText(); $('#areaDlStatus').textContent = '';
-  renderPlayerList();
+  renderPlayerList(); renderZoneList(); renderKidList();
+  $('#verTag').textContent = 'v' + VERSION; $('#verFoot').textContent = VERSION + ' · engine v' + (TH.VERSION || 1);
   const age = mapStore ? Math.round((Date.now() - mapStore.fetchedAt) / 86400000) : null;
-  $('#mapInfo').textContent = mapStore ? `Map downloaded ${age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago'}: ${mapStore.wayCount} streets & paths, ${mapStore.parks.length} park areas. Card Hunter ${VERSION}.` : 'No map downloaded.';
+  $('#mapInfo').textContent = mapStore ? `Downloaded ${age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago'} · ${mapStore.wayCount} streets & paths · ${mapStore.parks.length} parks` : 'No map downloaded yet';
   if (!window.L) { $('#map').innerHTML = '<p class="small" style="padding:12px">Map view needs internet.</p>'; return; }
   if (!pMap) {
     pMap = L.map('map').setView(home ? [home.lat, home.lon] : [-33.8688, 151.2093], home ? 14 : 11);
@@ -1359,7 +1943,7 @@ function onParentEnter() {
 }
 function updateParentMap(fit) {
   if (!pMap) return;
-  Object.values(pLayers).forEach(l => l.remove()); pLayers = {};
+  Object.entries(pLayers).forEach(([k, l]) => { if (k !== 'prev') l.remove(); }); pLayers = { prev: pLayers.prev };
   if (home) { pLayers.home = L.marker([home.lat, home.lon], { icon: emojiIcon('🏠') }).addTo(pMap); drawArea(pMap, pLayers); }
   const p = here(), sim = S.practice && simPos;
   if (p) pLayers.me = L.circleMarker([p.lat, p.lon], { radius: 9, color: '#fff', weight: 3, fillColor: '#2a7de1', fillOpacity: 1 }).addTo(pMap);
@@ -1376,6 +1960,41 @@ function updateParentMap(fit) {
     else pMap.setView([-33.8688, 151.2093], 11);
   }
 }
+function previewSpots() {
+  const info = $('#previewInfo');
+  if (!G || !home) { info.textContent = 'Download a map first.'; return; }
+  if (!pMap) return;
+  (pLayers.prev || []).forEach(l => l.remove());
+  const layers = [];
+  // every stretch of path a card could be hidden on, inside the area
+  const segs = [];
+  for (let e = 0; e < G.m && segs.length < 25000; e++) {
+    if (G.ek[e] < 2) continue;
+    const a = G.ea[e], b = G.eb[e];
+    if (inArea(G.lat[a], G.lon[a]) && inArea(G.lat[b], G.lon[b])) segs.push([[G.lat[a], G.lon[a]], [G.lat[b], G.lon[b]]]);
+  }
+  layers.push(L.polyline(segs, { color: '#3aa772', weight: 3, opacity: 0.7 }).addTo(pMap));
+  // sample hunts from here (or home) for each length, current walking/riding setting
+  const from = here() || home;
+  const cols = { short: '#2a7de1', medium: '#f2b632', long: '#e4572e' };
+  let n = 0, out = 0, inZone = 0;
+  for (const size of ['short', 'medium', 'long']) {
+    const { minD, maxD } = sizeRange(size, S.mode);
+    for (let k = 0; k < 10; k++) {
+      const r = TH.placeTreasure(G, from, { minD, maxD, inArea, parkShare: S.parksOn ? 0.35 : 0, openZones: zones('open'), zoneShare: 0.2 });
+      if (!r || r.error) continue;
+      n++; if (!inArea(r.lat, r.lon)) out++;
+      if (r.kind === 'zone') inZone++;
+      layers.push(L.circleMarker([r.lat, r.lon], { radius: 7, color: '#fff', weight: 2, fillColor: cols[size], fillOpacity: 1 }).addTo(pMap));
+    }
+  }
+  pLayers.prev = layers;
+  pMap.fitBounds(L.latLngBounds(segs.flat().concat([[from.lat, from.lon]])).pad(0.05));
+  const eng = (TH.VERSION || 0) < 4 ? ' ⚠️ engine.js on the website is out of date. Upload the new one.' : '';
+  info.innerHTML = `Green lines are every path a card can go on. Dots are ${n} sample ${S.mode === 'bike' ? 'riding' : 'walking'} hunts from ${here() ? 'where you are' : 'home'}: <span style="color:#2a7de1">●</span> short <span style="color:#d9951a">●</span> medium <span style="color:#e4572e">●</span> long. ` +
+    (inZone ? `${inZone} are off-path in open zones. ` : '') + (out ? `<b class="err">${out} landed outside the area!</b>` : '<b class="ok">✅ All inside the area and out of no-go zones.</b>') + eng;
+}
+$('#previewBtn').onclick = previewSpots;
 $('#peekBtn').onclick = () => {
   if (!(hunt && hunt.target)) { $('#peekBtn').textContent = 'No card hidden yet'; return; }
   peek = !peek; $('#peekBtn').textContent = peek ? '🙈 Hide card spot' : '👀 Show card spot';
@@ -1384,10 +2003,14 @@ $('#peekBtn').onclick = () => {
 $('#foundOverride').onclick = () => { if (hunt && hunt.target) { if (hunt.paused) { hunt.paused = false; hunt.resumedAt = Date.now(); } foundIt(); } };
 $('#radius').onchange = e => { S.radius = Math.max(2, Math.min(30, +e.target.value || 5)); saveSettings(); };
 ['sound', 'vibe', 'parksOn', 'practice', 'readAloud'].forEach(k => $('#' + k).onchange = e => { S[k] = e.target.checked; if (k === 'practice' && !S[k]) simPos = null; saveSettings(); updateParentMap(); });
-[['szShort', 'short'], ['szMedium', 'medium'], ['szLong', 'long']].forEach(([id, k]) => $('#' + id).onchange = e => {
-  const m = e.target.value.match(/(\d+)\s*[-–]\s*(\d+)/);
-  if (m && +m[2] > +m[1]) { S.sizes[k] = [+m[1], +m[2]]; saveSettings(); } else e.target.value = S.sizes[k].join('-');
-});
+const SZ_IDS = [['w', 'sizesWalk'], ['b', 'sizesBike']];
+function fillSizes() { SZ_IDS.forEach(([x, key]) => ['Short', 'Medium', 'Long'].forEach(n => $('#sz' + x + n).value = S[key][n.toLowerCase()].join('-'))); }
+SZ_IDS.forEach(([x, key]) => ['Short', 'Medium', 'Long'].forEach(n => $('#sz' + x + n).onchange = e => {
+  const k = n.toLowerCase(), m = e.target.value.match(/(\d+)\s*[-–]\s*(\d+)/);
+  if (m && +m[2] > +m[1]) { S[key] = Object.assign({}, S[key], { [k]: [+m[1], +m[2]] }); saveSettings(); } else e.target.value = S[key][k].join('-');
+}));
+$('#szReset').onclick = e => { e.preventDefault(); S.sizesWalk = SIZE_DEFAULTS.walk; S.sizesBike = SIZE_DEFAULTS.bike; saveSettings(); fillSizes(); };
+$('#homeGoal').onchange = e => { S.homeGoal = e.target.value; saveSettings(); };
 $('#areaDownload').onclick = async () => { const b = $('#areaDownload'); b.disabled = true; await downloadMap($('#areaDlStatus')); b.disabled = false; updateParentMap(true); };
 $('#savePhotos').onclick = async () => {
   const b = $('#savePhotos'), st = $('#photoStatus');

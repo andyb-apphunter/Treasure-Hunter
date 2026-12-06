@@ -1,6 +1,7 @@
 {
-  "name": "Treasure Hunter",
-  "short_name": "Treasure",
+  "name": "Card Hunter",
+  "short_name": "Card Hunter",
+  "description": "Follow the arrow, find hidden fact cards, collect them all.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
