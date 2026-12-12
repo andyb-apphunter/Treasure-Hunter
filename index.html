@@ -539,7 +539,7 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
       <div class="group">
         <details><summary class="prow tap"><span class="pic" style="background:#e0a000">★</span><div class="pt"><b>Speed, streaks and tired legs</b></div><span class="chev">›</span></summary>
           <div class="note" style="padding-top:2px">Every card is Common, Uncommon, Rare, Epic or Legendary. Two things make rare cards more likely:<br>
-          <b>⚡ Speed:</b> getting there faster than an easy pace (1 m/s walking, 2.5 m/s riding). The bonus bar drains as time passes. Each fast leg in a row tires the legs, so the bonus drops to 70%, then 50%, then 35%. A slower leg or a break resets it. Impossible speeds (car, scooter) don't count.<br>
+          <b>⚡ Speed:</b> getting there fast (walking earns nothing, jogging earns some, running the whole way earns it all. On bikes: easy riding earns nothing, fast riding earns it all). The bonus bar drains as time passes. Each fast leg in a row tires the legs, so the bonus drops to 70%, then 50%, then 35%. A slower leg or a break resets it. Impossible speeds (car, scooter) don't count.<br>
           <b>🔥 Streak:</b> finding cards one after another (each new hunt within 15 minutes of the last find). Full bonus at 5 in a row. Stopping or ending the game resets it.<br>
           With no bonus, a Legendary is about 1 in 100. With everything maxed, about 1 in 15.</div>
         </details>
@@ -571,7 +571,7 @@ input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16p
 <script src="cards.js"></script>
 <script>
 'use strict';
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1122,7 +1122,7 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 function stopSpeech() { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
-function cardSpeech(c) { const L = labels(c.cat); const lab = s => s.replace(/^\S+\s/, ''); return `${c.name}. ${RARITY[c.r].name} card. ${lab(L.lv)}: ${c.lv}. ${lab(L.ea)}: ${c.ea}. ${c.f.join(' ')}`; }
+function cardSpeech(c) { const L = labels(c.cat); const lab = s => { const t = s.replace(/^\S+\s/, ''); return t === 'Lives' ? 'Where it lives' : t; }; return `${c.name}. ${RARITY[c.r].name} card. ${lab(L.lv)}: ${c.lv}. ${lab(L.ea)}: ${c.ea}. ${c.f.join(' ')}`; }
 
 /* ---------------- map data ---------------- */
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
@@ -1394,7 +1394,8 @@ function onHuntEnter() {
   const who = hunt.hunters.map(id => playerById(id)).filter(Boolean);
   $('#giveUpBtn').innerHTML = '🔄 New spot' + lockMark('newSpot');
   $('#hunters').textContent = who.map(w => w.em).join(' ') + (hunt.mode === 'bike' ? ' 🚲' : '') + (hunt.homeward ? ' 🏠' : '');
-  $('#hint').textContent = hunt.target ? '' : 'Finding where you are…';
+  $('#hint').textContent = hunt.target ? '' : 'Hiding the next card…';
+  if (!hunt.target) { $('#dist').innerHTML = '—'; $('#closeMsg').style.display = 'none'; $('#temp').textContent = ''; $('#therm div').style.width = '0%'; $('#arrow').classList.add('faded'); }
   clearInterval(huntTimer); huntTimer = setInterval(huntTick, 250);
   huntTick();
 }
@@ -1422,6 +1423,17 @@ function makeTarget(p) {
     if (r && !r.error) break;
     if (r && ['far', 'home', 'noroute'].includes(r.error)) break;
   }
+  // still nothing: forget recently used spots and widen the range further, so the hunt never stalls
+  if (r && r.error && !['far', 'home', 'noroute'].includes(r.error)) {
+    for (const f of [2.2, 3, 4]) {
+      for (let k = 0; k < 6; k++) {
+        r = TH.placeTreasure(G, p, { minD: Math.max(30, minD / f), maxD: maxD * f, inArea, towards, avoid: [], parkShare: 0, openZones: zones('open'), zoneShare: 0.2 });
+        if (!r || r.error || inArea(r.lat, r.lon)) break;
+        r = { error: 'none' };
+      }
+      if (r && !r.error) break;
+    }
+  }
   if (r && r.error === 'noroute' && towards) { hunt.homeward = false; saveHunt(); return 'noroute'; }
   if (!r || r.error) return r ? r.error : 'none';
   hunt.target = { lat: r.lat, lon: r.lon, kind: r.kind, walk: Math.round(r.walk), park: r.parkName || '', bonus: r.radiusBonus, toGo: r.toGo != null ? Math.round(r.toGo) : null, finalLeg: !!r.finalLeg };
@@ -1430,15 +1442,19 @@ function makeTarget(p) {
   return 'ok';
 }
 // Luck from speed (0..1)
-const PACE = { walk: 1.0, bike: 2.5 };            // easy kids' pace, metres per second
-const TOO_FAST = { walk: 3.2, bike: 8 };          // faster than this average doesn't count (car? scooter?)
+// Speed bonus from your average speed along the route (metres per second).
+// Walking earns nothing, a jog earns some, running all the way earns the full bonus.
+const PACE = { walk: [1.4, 2.8], bike: [3.5, 6.5] };   // [no bonus at or below, full bonus at or above]
+const TOO_FAST = { walk: 4.5, bike: 10 };              // faster than this average doesn't count (car? scooter?)
 const TIRED = [1, 0.7, 0.5, 0.35];                // speed bonus after 0, 1, 2, 3+ fast legs in a row
 function rawSpeed(ms, walk, mode, live) {
   mode = mode || 'walk';
   const secs = Math.max(1, ms / 1000);
   if (!live && walk / secs > TOO_FAST[mode]) return { sp: 0, tooFast: true };   // only judged when the card is found
-  const ratio = (walk / PACE[mode] + 20) / secs;
-  return { sp: Math.max(0, Math.min(1, (ratio - 0.9) / 0.8)), tooFast: false };
+  const dist = Math.max(10, walk - (S.radius || 10));      // you stop when you're close enough, not at the spot
+  const v = dist / Math.max(1, secs - 5);                   // 5 seconds to get going
+  const [lo, hi] = PACE[mode];
+  return { sp: Math.max(0, Math.min(1, (v - lo) / (hi - lo))), tooFast: false };
 }
 function speedLuck(ms, walk, mode) {   // live value for the bonus bar
   const r = rawSpeed(ms, walk, mode, true);
@@ -1459,15 +1475,18 @@ function huntTick() {
   else setGpsChip(`GPS ±${Math.round(p.acc)}m`, p.acc <= 8 ? 'good' : p.acc <= 20 ? 'meh' : 'bad');
 
   if (!hunt.target) {
+    $('#closeMsg').style.display = 'none'; $('#dist').innerHTML = '—';
+    if (hunt.failAt && Date.now() - hunt.failAt < 3000) return;   // retry every few seconds, not every tick
     if (p.acc > 35 && !sim) { $('#hint').textContent = 'Waiting for a better GPS signal… (step outside if you can)'; return; }
     if (distToArea(p.lat, p.lon) > 150) { $('#hint').textContent = '😕 You\'re outside the hunting area. Head back towards home.'; return; }
     const res = makeTarget(p);
+    if (res !== 'ok') hunt.failAt = Date.now();
     if (res !== 'ok') {
       $('#hint').textContent = res === 'nomap' ? 'No map yet. A grown-up needs to download it.' :
         res === 'far' ? '😕 Can\'t find a street or path near you. Walk to the nearest footpath.' :
           res === 'home' ? '🏠 You\'re already home! Tap ⏸️ and choose 🏁 End game.' :
             res === 'noroute' ? 'Can\'t find a way home from here, so this card goes anywhere nearby…' :
-              '😕 Couldn\'t find a spot that far away from here. Try a different length.';
+              '😕 Still looking for a good spot… keep walking along the footpath and it will pop up.';
       if (res === 'home' && !homeOffered) { homeOffered = true; offerEndAtHome(); }
       return;
     }
@@ -1523,7 +1542,11 @@ function huntTick() {
 
   beepGap = d < 60 ? Math.max(120, Math.min(1500, d * 25)) : null;
   const accOk = sim || p.acc <= Math.max(20, findR * 2);
-  if (d <= findR && accOk) foundIt();
+  // fuzzy GPS: if you've stayed right on the spot for a few seconds, it still counts
+  if (d <= findR + 3) { if (!hunt.closeSince) hunt.closeSince = Date.now(); } else hunt.closeSince = null;
+  const heldClose = hunt.closeSince && Date.now() - hunt.closeSince > 5000 && p.acc <= 60;
+  if (d <= findR && !accOk && !heldClose) $('#hint').textContent = 'Right here! Hold still for a few seconds…';
+  if ((d <= findR && accOk) || heldClose) foundIt();
 }
 
 /* ---------------- card photos (Wikipedia / Wikimedia Commons) ---------------- */

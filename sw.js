@@ -1,5 +1,5 @@
 // Network-first so updates arrive straight away; cached copy used when offline.
-const CACHE = 'card-hunter-2.4.0';
+const CACHE = 'card-hunter-2.5.0';
 const SHELL = ['./', 'index.html', 'engine.js', 'cards.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'];
